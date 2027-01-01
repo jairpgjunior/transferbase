@@ -17,5 +17,10 @@ Falta: scaffold Next.js + shadcn, ligar Supabase e PostHog via MCP.
    - NEXT_PUBLIC_POSTHOG_KEY (project key, pública por design)
 
 ## Deploy
-Confirmado pelo Jair a 1 Jan 2027: Vercel para a app Next.js (preview por branch/PR,
-o que também serve para validar protótipos) + Supabase para DB/Auth/Storage/Edge Functions.
+Confirmado pelo Jair a 1 Jan 2027: Vercel para produção da app Next.js +
+Supabase para DB/Auth/Storage/Edge Functions. Previews Vercel esgotados
+(1 Jan 2027): validação de branches, protótipos e QA é local-first em
+`http://localhost:3000` (dev server + Playwright + screenshots), GTM testa
+como cliente no clone `~/workspace/transferbase-gtm/repo` em localhost, PR só
+abre depois do gate local e CI verde é condição de pronto. Jair faz merge.
+Ver `AGENTS.md`, secção Workflow local-first.

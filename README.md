@@ -31,11 +31,16 @@ crasha e o login avisa). Nunca commitar segredos.
   admin → despesas de combustível → dados/analytics.
 - Toda a issue declara Depends on / Blocked by / Blocks + labels de
   prioridade/tipo/estado (`ready`/`blocked`); só se trabalha a frontier.
-- Intake de bugs/feedback: comentários Vercel, feedback PostHog na
-  plataforma e chat viram issue classificada (bug/chore/feature, prioridade,
-  bloqueios). Bug reproduz-se primeiro (Playwright, mocks de rede).
-- Antes de entregar preview: Playwright E2E + unit/lint/typecheck/build
-  verdes e relatório QA no PR com screenshots desktop+mobile.
+- Intake de bugs/feedback: GitHub, feedback PostHog na plataforma e chat
+  viram issue classificada (bug/chore/feature, prioridade, bloqueios).
+  Bug reproduz-se primeiro (Playwright, mocks de rede).
+- **Sem dependência de preview Vercel (previews esgotados, 1 Jan 2027).**
+  Validação é local-first: unit/lint/typecheck/build verdes, dev server em
+  `http://localhost:3000`, gate E2E Playwright desktop+mobile em localhost
+  (build+start local) e screenshots desktop+mobile do dev server localhost. GTM testa como cliente no
+  clone `~/workspace/transferbase-gtm/repo`, também em localhost.
+- PR só abre depois desse gate local completo e do relatório QA pronto;
+  depois de aberto, CI verde antes de declarar pronto. Jair faz merge.
 - Decisões importantes/arriscadas: ADR visual em `docs/adr/`.
   Regras completas de trabalho em `AGENTS.md`; design em `DESIGN.md`.
 - Dores, delight, validação com clientes e priorização: `docs/roadmap.md`.

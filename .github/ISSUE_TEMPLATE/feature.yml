@@ -23,7 +23,7 @@ body:
       label: Critérios de aceitação
       value: |
         - [ ]
-        - [ ] E2E Playwright desktop+mobile verde antes do preview; QA no PR com screenshots
+        - [ ] Gate local verde antes de abrir PR: unit/lint/typecheck/build + dev server localhost + E2E Playwright desktop+mobile em localhost (build+start); screenshots do dev server localhost; QA no PR com screenshots do localhost; CI verde depois de abrir
     validations:
       required: true
   - type: dropdown
@@ -54,6 +54,6 @@ body:
     attributes:
       label: Regras
       options:
-        - label: Dúvida de design/estado/fluxo → prototype 3 opções + preview para o Jair escolher; apagar lixo após escolha
+        - label: Dúvida de design/estado/fluxo → prototype 3 opções em localhost + screenshots para o Jair escolher; apagar lixo após escolha
         - label: Decisão importante/arriscada → ADR visual em docs/adr/ + OK do Jair antes de implementar
         - label: Labels priority:*/type:*/ready|blocked aplicadas (blocked ⇔ Blocked by não vazio)

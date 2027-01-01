@@ -1,6 +1,10 @@
-## Preview
-<!-- Link do preview Vercel atual. Atualizar a cada push relevante. -->
-Preview:
+## Localhost (sem preview Vercel)
+<!-- Previews Vercel esgotados: nenhum gate depende de preview deploy/link/SSO.
+PR só abre depois do gate local completo. Registar comandos e URL exatos. -->
+- [ ] Dev server local: `npm run dev -- --port 3000`
+- [ ] URL local testada: http://localhost:3000
+- [ ] Gate E2E em localhost: `npm run test:e2e` (build+start local, desktop+mobile)
+- [ ] Screenshots desktop + mobile tirados do localhost, julgados visualmente
 
 ## Roteiro de teste
 <!-- Link obrigatório para docs/qa/roteiro.md. Checklist - [ ] por passo,
@@ -8,6 +12,7 @@ com resultado esperado em cada passo. -->
 Roteiro: docs/qa/roteiro.md
 
 ## Validação manual (Jair)
+<!-- Passos numerados a partir do localhost acima. Sem link de preview. -->
 - [ ] Passo 1. Esperado:
 - [ ] Passo 2. Esperado:
 - [ ] Passo 3. Esperado:
@@ -31,8 +36,11 @@ Sintaxe e render validados antes de publicar. -->
 
 ## QA
 <!-- Testes exatos, features para QA, edge cases. Screenshots desktop e
-mobile atuais apenas. Apagar imagens QA anteriores substituídas. -->
+mobile atuais apenas, tirados do localhost. Apagar imagens QA anteriores
+substituídas. Gate local verde ANTES de abrir o PR; CI verde depois de
+abrir, antes de declarar pronto. Jair faz merge. -->
 - [ ] Unit. Comando e contagem:
-- [ ] E2E desktop + mobile, cliques reais. Comando e contagem:
+- [ ] E2E desktop + mobile em localhost (build+start), cliques reais. Comando e contagem:
 - [ ] Lint, typecheck, build. Comandos:
 - [ ] Consola zero erros. Esperado: sem console.error nem pageerror.
+- [ ] CI do GitHub verde (lint/typecheck/unit/build + Playwright E2E).
