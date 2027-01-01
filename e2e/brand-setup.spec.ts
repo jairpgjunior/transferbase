@@ -313,4 +313,21 @@ test.describe("brand setup #22 (screen 07)", () => {
     // Preview still shows the initial avatar, no broken logo image.
     await expect(page.getByAltText("Seu logo")).toHaveCount(0);
   });
+  test("session persists across reload and navigation, no re-login", async ({ page }) => {
+    await mockSession(page);
+    await mockRest(page, { existingSite: null });
+    await page.goto("/studio");
+    await expect(page.getByRole("heading", { name: "Deixe com a sua cara" })).toBeVisible();
+    await page.reload();
+    await expect(page).toHaveURL(/\/studio$/);
+    await expect(page.getByRole("heading", { name: "Deixe com a sua cara" })).toBeVisible();
+    await page.goto("/dashboard");
+    await expect(page).toHaveURL(/\/dashboard$/);
+    await page.goto("/");
+    await page.goto("/studio");
+    await expect(page).toHaveURL(/\/studio$/);
+    const cookies = await page.context().cookies();
+    expect(cookies.some((c) => c.name.includes("auth-token"))).toBe(true);
+  });
+
 });

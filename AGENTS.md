@@ -1,5 +1,7 @@
 # Transferbase — instruções do projeto
 
+- **Sessão persiste, sem login repetido (Jair, 1 Jan 2027).** `proxy.ts` combina next-intl com refresh de sessão Supabase (`@supabase/ssr` getUser + cookies persistentes maxAge 1 ano, path /, sameSite lax). Callback grava cookies de sessão. Teste crítico E2E sessão persiste reload/navegação.
+
 ## GOVERNANÇA. Decisões de arquitetura validadas com o Jair primeiro (1 Jan 2027)
 - **Toda a decisão de arquitetura de alto nível é discutida e validada com o
   Jair no chat ANTES de implementar.** Inclui páginas novas, secções novas,
