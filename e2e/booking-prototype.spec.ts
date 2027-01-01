@@ -10,7 +10,7 @@ test("booking variant A operator points map waitlist copy feedback", async ({pag
   await expect(page.getByText(/Conceição de Jacareí/)).toBeVisible();
   await expect(page.getByText(/R\$ 480/)).toBeVisible();
   await page.getByLabel("Horário").selectOption("14:00");
-  await expect(page.getByText(/Lista de espera/).first()).toBeVisible();
+  await expect(page.locator("aside").getByText(/Lista de espera/).first()).toBeVisible();
   await expect(page.getByText(/13:00 a 14:30/)).toBeVisible();
   await page.getByRole("button",{name:"Copiar link"}).click();
   await expect(page.getByRole("button",{name:/Link copiado/})).toBeVisible();
