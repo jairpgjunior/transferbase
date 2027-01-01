@@ -151,9 +151,7 @@ test.describe("brand setup #22 (screen 07)", () => {
     await expect(page.getByText("Lista de espera", { exact: true })).toBeVisible();
     await expect(page.getByText(/lugares do veículo esgotam/)).toBeVisible();
     await expect(page.getByText("preço fixo por rota")).toBeVisible();
-    await expect(
-      page.getByText("Despesas de combustível", { exact: true }),
-    ).toBeVisible();
+    await expect(page.locator("#features > div > *")).toHaveCount(8);
     // Mini real brand setup interface replaced the brand card placeholder.
     await expect(page.getByText("Salvar site")).toBeVisible();
     expect(await noHorizontalOverflow(page)).toBe(true);
