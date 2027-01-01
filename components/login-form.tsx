@@ -26,6 +26,7 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { createClient } from "@/lib/supabase/client";
 import { parseIdentifier, type Identifier } from "@/lib/auth/identifier";
+import { loginErrorKey } from "@/lib/auth/errors";
 import { Link } from "@/i18n/navigation"; // TODO(issue #20): + useRouter
 
 type Step = "identifier" | "sent"; // TODO(issue #20): | "otp"
@@ -84,7 +85,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
       },
     });
     if (error) {
-      fail("sendError");
+      fail(loginErrorKey(error));
       return false;
     }
     setCooldown(RESEND_COOLDOWN_S);
