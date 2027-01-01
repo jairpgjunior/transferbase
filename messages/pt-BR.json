@@ -66,7 +66,7 @@
     "rateLimitError": "Limite de e-mails atingido por agora. Tente novamente em alguns minutos ou entre com Google.",
     "sendError": "Não foi possível enviar o link. Tente de novo.",
     "sendingCode": "Enviando link…",
-    "subtitle": "Entre com link no e-mail ou com Google — sem senha.",
+    "subtitle": "Entre com link no e-mail ou com Google.",
     "success": "Login feito. Redirecionando…",
     "title": "Entrar na transferbase",
     "verify": "Validar e entrar",

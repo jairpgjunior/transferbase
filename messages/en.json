@@ -66,7 +66,7 @@
     "rateLimitError": "Email limit reached for now. Try again in a few minutes or sign in with Google.",
     "sendError": "Could not send the link. Try again.",
     "sendingCode": "Sending link…",
-    "subtitle": "Sign in with an email link or Google — no password.",
+    "subtitle": "Sign in with an email link or Google.",
     "success": "Signed in. Redirecting…",
     "title": "Sign in to transferbase",
     "verify": "Verify and sign in",

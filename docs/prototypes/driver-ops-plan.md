@@ -1,7 +1,7 @@
 # Protótipo — Driver operations: check-in e navegação (#15)
 
 > **Prep apenas (1 Jan 2027).** Sem build final, sem escolha de variante.
-> Fontes: issue #15, `docs/backlog.md` (features 8 e 10), `AGENTS.md`,
+> Fontes: issue #15, backlog por feature (AGENTS.md/README), `AGENTS.md`,
 > `DESIGN.md`, `docs/screens/` (03 rota/pickups, 04 ticket, 06 live tracking).
 > Não existe board do motorista na exploração — esta spec nasce do pedido do
 > Jair: vista do motorista com check-in de passageiros, links de navegação

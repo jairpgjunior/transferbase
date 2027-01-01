@@ -147,16 +147,16 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 ## Dependências/bloqueios nas issues (1 Jan 2027)
 - Toda a issue declara `## Depends on` / `## Blocked by` / `## Blocks` (usar `—` se
   vazio) e labels `priority:P0|P1|P2`, `type:research|prototype|grilling|implementation|task`
-  e `ready` ou `blocked` (`blocked` ⇔ Blocked by não vazio). Padrão completo e grafo
-  atual em `docs/backlog.md` (§ Padrão de dependências/bloqueios).
+  e `ready` ou `blocked` (`blocked` ⇔ Blocked by não vazio). Depends on = todos os
+  pré-requisitos; Blocked by = só os abertos que bloqueiam agora. P0 = bloqueia
+  login/lançamento ou pedido explícito do Jair; P1 = core v1; P2 = posterior.
 - Manter os dois lados do grafo (Blocked by ⇄ Blocks), sem ciclos; ao fechar um
   bloqueador, atualizar as issues que ele bloqueava e trocar `blocked`→`ready`
   quando o último bloqueio cai. Só trabalhar a frontier (`ready`), salvo pedido do Jair.
 
 ## Triage de bugs/chores/features (1 Jan 2027)
-- Processo completo em `docs/process/bug-triage.md`; templates em
-  `.github/ISSUE_TEMPLATE/` (bug/chore/feature); snapshot do dia em
-  `docs/triage-2027-01-01.md`. Skills Matt Pocock: `triage` +
+- Sem docs de bug/triage separados (Jair): processo vive aqui; templates em
+  `.github/ISSUE_TEMPLATE/` (bug/chore/feature). Skills Matt Pocock: `triage` +
   `diagnosing-bugs` instaladas (`.agents/skills/`); não há skill `qa` —
   QA = Playwright + `docs/qa-report-template.md`.
 - **Intake:** comentários Vercel (polling horário, respostas `By muse:`,

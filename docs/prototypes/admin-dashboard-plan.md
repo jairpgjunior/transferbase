@@ -1,7 +1,7 @@
 # Protótipo — Admin dashboard & operational intelligence (#16)
 
 > **Prep apenas (1 Jan 2027).** Sem build final, sem escolha de variante.
-> Fontes: issue #16, `docs/backlog.md` (feature 9), `AGENTS.md`, `DESIGN.md`,
+> Fontes: issue #16, backlog por feature (AGENTS.md/README), `AGENTS.md`, `DESIGN.md`,
 > `docs/screens/` (01 landing, 03 rota/pickups, 07 brand, 08 Stripe).
 > Não existe board de admin na exploração — esta spec nasce do pedido do Jair:
 > métricas-chave, capacidade, inteligência operacional e gerar link de
