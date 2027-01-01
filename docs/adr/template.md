@@ -21,8 +21,9 @@ Nunca participante vago tipo "operators e sites".
 Diagrama de sequência verdadeiro. Nunca flowchart como substituto. Sem boxes
 de agrupamento. Os participantes em si têm a cor. Como o Mermaid
 sequenceDiagram não colore participantes individualmente, gerar SVG em
-`docs/diagrams/` com caixas de participante coloridas (verde novo, laranja
-alterado, vermelho removido, neutro existente), lifelines e setas ordenadas.
+`docs/diagrams/` com caixas de participante, lifelines, barras de ativação e setas de
+mensagem coloridas pelo estado do participante (verde novo, laranja
+alterado, vermelho removido, neutro existente), pontas de seta na mesma cor.
 Embutir a imagem no PR ou ADR.
 
 ![Sequência](docs/diagrams/exemplo-sequencia.svg)

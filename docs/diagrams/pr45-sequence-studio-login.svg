@@ -1,20 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1940" height="832" viewBox="0 0 1940 832" font-family="Inter, Arial, sans-serif">
 <rect width="100%" height="100%" fill="#FFFFFF"/>
-<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#17191F"/></marker></defs>
+<defs><marker id="arrow-new" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2E7D32"/></marker><marker id="arrow-changed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#E65100"/></marker><marker id="arrow-neutral" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#555C69"/></marker><marker id="arrow-removed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#B02A37"/></marker></defs>
 <text x="20" y="32" font-size="20" font-weight="700" fill="#17191F">Sequência. Create your site, login e Studio</text>
 <rect x="20" y="42" width="14" height="14" rx="3" fill="#C8E6C9" stroke="#2E7D32"/><text x="40" y="54" font-size="13" fill="#17191F">Novo</text>
 <rect x="130" y="42" width="14" height="14" rx="3" fill="#FFE0B2" stroke="#E65100"/><text x="150" y="54" font-size="13" fill="#17191F">Alterado</text>
 <rect x="240" y="42" width="14" height="14" rx="3" fill="#E6EEF4" stroke="#555C69"/><text x="260" y="54" font-size="13" fill="#17191F">Existente</text>
-<line x1="115.0" y1="134" x2="115.0" y2="762" stroke="#8A919D" stroke-dasharray="5 5"/>
-<line x1="305.0" y1="134" x2="305.0" y2="762" stroke="#8A919D" stroke-dasharray="5 5"/>
-<line x1="495.0" y1="134" x2="495.0" y2="762" stroke="#8A919D" stroke-dasharray="5 5"/>
-<line x1="685.0" y1="134" x2="685.0" y2="762" stroke="#8A919D" stroke-dasharray="5 5"/>
-<line x1="875.0" y1="134" x2="875.0" y2="762" stroke="#8A919D" stroke-dasharray="5 5"/>
-<line x1="1065.0" y1="134" x2="1065.0" y2="762" stroke="#8A919D" stroke-dasharray="5 5"/>
-<line x1="1255.0" y1="134" x2="1255.0" y2="762" stroke="#8A919D" stroke-dasharray="5 5"/>
-<line x1="1445.0" y1="134" x2="1445.0" y2="762" stroke="#8A919D" stroke-dasharray="5 5"/>
-<line x1="1635.0" y1="134" x2="1635.0" y2="762" stroke="#8A919D" stroke-dasharray="5 5"/>
-<line x1="1825.0" y1="134" x2="1825.0" y2="762" stroke="#8A919D" stroke-dasharray="5 5"/>
+<line x1="115.0" y1="134" x2="115.0" y2="762" stroke="#555C69" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="305.0" y1="134" x2="305.0" y2="762" stroke="#E65100" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="495.0" y1="134" x2="495.0" y2="762" stroke="#2E7D32" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="685.0" y1="134" x2="685.0" y2="762" stroke="#2E7D32" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="875.0" y1="134" x2="875.0" y2="762" stroke="#E65100" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="1065.0" y1="134" x2="1065.0" y2="762" stroke="#E65100" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="1255.0" y1="134" x2="1255.0" y2="762" stroke="#E65100" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="1445.0" y1="134" x2="1445.0" y2="762" stroke="#2E7D32" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="1635.0" y1="134" x2="1635.0" y2="762" stroke="#2E7D32" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="1825.0" y1="134" x2="1825.0" y2="762" stroke="#2E7D32" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="110" y="166" width="10" height="388" rx="3" fill="#E6EEF4" stroke="#555C69" stroke-width="1.6"/>
+<rect x="300" y="166" width="10" height="66" rx="3" fill="#FFE0B2" stroke="#E65100" stroke-width="1.6"/>
+<rect x="490" y="212" width="10" height="296" rx="3" fill="#C8E6C9" stroke="#2E7D32" stroke-width="1.6"/>
+<rect x="680" y="258" width="10" height="480" rx="3" fill="#C8E6C9" stroke="#2E7D32" stroke-width="1.6"/>
+<rect x="870" y="304" width="10" height="112" rx="3" fill="#FFE0B2" stroke="#E65100" stroke-width="1.6"/>
+<rect x="1060" y="396" width="10" height="66" rx="3" fill="#FFE0B2" stroke="#E65100" stroke-width="1.6"/>
+<rect x="1250" y="442" width="10" height="66" rx="3" fill="#FFE0B2" stroke="#E65100" stroke-width="1.6"/>
+<rect x="1440" y="580" width="10" height="20" rx="3" fill="#C8E6C9" stroke="#2E7D32" stroke-width="1.6"/>
+<rect x="1630" y="626" width="10" height="20" rx="3" fill="#C8E6C9" stroke="#2E7D32" stroke-width="1.6"/>
+<rect x="1820" y="672" width="10" height="66" rx="3" fill="#C8E6C9" stroke="#2E7D32" stroke-width="1.6"/>
 <rect x="27.0" y="70" width="176" height="64" rx="10" fill="#E6EEF4" stroke="#555C69" stroke-width="2"/>
 <text x="115.0" y="94" text-anchor="middle" font-size="15" font-weight="700" fill="#17191F">Operador</text>
 <rect x="217.0" y="70" width="176" height="64" rx="10" fill="#FFE0B2" stroke="#E65100" stroke-width="2"/>
@@ -75,30 +85,30 @@
 <rect x="1737.0" y="762" width="176" height="64" rx="10" fill="#C8E6C9" stroke="#2E7D32" stroke-width="2"/>
 <text x="1825.0" y="786" text-anchor="middle" font-size="15" font-weight="700" fill="#17191F">sites</text>
 <text x="1825.0" y="804" text-anchor="middle" font-size="10.5" fill="#333A45">(tabela sites)</text>
-<line x1="115.0" y1="176" x2="301.0" y2="176" stroke="#17191F" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="115.0" y1="176" x2="301.0" y2="176" stroke="#E65100" stroke-width="2.2" marker-end="url(#arrow-changed)"/>
 <text x="210.0" y="169" text-anchor="middle" font-size="13" fill="#17191F" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="4">1. clica Create your site</text>
-<line x1="305.0" y1="222" x2="491.0" y2="222" stroke="#17191F" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="305.0" y1="222" x2="491.0" y2="222" stroke="#2E7D32" stroke-width="2.2" marker-end="url(#arrow-new)"/>
 <text x="400.0" y="215" text-anchor="middle" font-size="13" fill="#17191F" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="4">2. navega para /studio</text>
-<line x1="495.0" y1="268" x2="681.0" y2="268" stroke="#17191F" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="495.0" y1="268" x2="681.0" y2="268" stroke="#2E7D32" stroke-width="2.2" marker-end="url(#arrow-new)"/>
 <text x="590.0" y="261" text-anchor="middle" font-size="13" fill="#17191F" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="4">3. verifica sessão</text>
-<line x1="685.0" y1="314" x2="871.0" y2="314" stroke="#17191F" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<line x1="685.0" y1="314" x2="871.0" y2="314" stroke="#E65100" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrow-changed)"/>
 <text x="780.0" y="307" text-anchor="middle" font-size="13" fill="#17191F" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="4">4. sem sessão. Redirect /login?next=/studio</text>
-<line x1="115.0" y1="360" x2="871.0" y2="360" stroke="#17191F" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="115.0" y1="360" x2="871.0" y2="360" stroke="#E65100" stroke-width="2.2" marker-end="url(#arrow-changed)"/>
 <text x="495.0" y="353" text-anchor="middle" font-size="13" fill="#17191F" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="4">5. Google ou magic link</text>
-<line x1="875.0" y1="406" x2="1061.0" y2="406" stroke="#17191F" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="875.0" y1="406" x2="1061.0" y2="406" stroke="#E65100" stroke-width="2.2" marker-end="url(#arrow-changed)"/>
 <text x="970.0" y="399" text-anchor="middle" font-size="13" fill="#17191F" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="4">6. redirectTo origem atual. next studio</text>
-<line x1="1065.0" y1="452" x2="1251.0" y2="452" stroke="#17191F" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<line x1="1065.0" y1="452" x2="1251.0" y2="452" stroke="#E65100" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrow-changed)"/>
 <text x="1160.0" y="445" text-anchor="middle" font-size="13" fill="#17191F" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="4">7. code</text>
-<line x1="1255.0" y1="498" x2="499.0" y2="498" stroke="#17191F" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<line x1="1255.0" y1="498" x2="499.0" y2="498" stroke="#2E7D32" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrow-new)"/>
 <text x="875.0" y="491" text-anchor="middle" font-size="13" fill="#17191F" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="4">8. redirect next. Aterra no Studio</text>
-<line x1="115.0" y1="544" x2="681.0" y2="544" stroke="#17191F" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="115.0" y1="544" x2="681.0" y2="544" stroke="#2E7D32" stroke-width="2.2" marker-end="url(#arrow-new)"/>
 <text x="400.0" y="537" text-anchor="middle" font-size="13" fill="#17191F" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="4">9. edita nome, slug, cor e logo</text>
-<line x1="685.0" y1="590" x2="1441.0" y2="590" stroke="#17191F" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="685.0" y1="590" x2="1441.0" y2="590" stroke="#2E7D32" stroke-width="2.2" marker-end="url(#arrow-new)"/>
 <text x="1065.0" y="583" text-anchor="middle" font-size="13" fill="#17191F" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="4">10. upload logo na pasta do dono</text>
-<line x1="685.0" y1="636" x2="1631.0" y2="636" stroke="#17191F" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="685.0" y1="636" x2="1631.0" y2="636" stroke="#2E7D32" stroke-width="2.2" marker-end="url(#arrow-new)"/>
 <text x="1160.0" y="629" text-anchor="middle" font-size="13" fill="#17191F" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="4">11. upsert com RLS</text>
-<line x1="685.0" y1="682" x2="1821.0" y2="682" stroke="#17191F" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="685.0" y1="682" x2="1821.0" y2="682" stroke="#2E7D32" stroke-width="2.2" marker-end="url(#arrow-new)"/>
 <text x="1255.0" y="675" text-anchor="middle" font-size="13" fill="#17191F" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="4">12. upsert com RLS</text>
-<line x1="1825.0" y1="728" x2="689.0" y2="728" stroke="#17191F" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<line x1="1825.0" y1="728" x2="689.0" y2="728" stroke="#2E7D32" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrow-new)"/>
 <text x="1255.0" y="721" text-anchor="middle" font-size="13" fill="#17191F" style="paint-order:stroke" stroke="#FFFFFF" stroke-width="4">13. Saved</text>
 </svg>
