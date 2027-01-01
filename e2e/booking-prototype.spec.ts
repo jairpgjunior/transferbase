@@ -5,7 +5,7 @@ test("booking variant A operator points map waitlist copy feedback", async ({pag
   await expect(page.getByText(/\{origin\}|\{destination\}|Variante B|Variante C/)).toHaveCount(0);
   await expect(page.getByLabel("De onde")).toHaveValue("copacabana");
   await page.getByLabel("De onde").selectOption("ipanema");
-  await expect(page.getByText(/Ipanema/).first()).toBeVisible();
+  await expect(page.locator("li strong",{hasText:"Ipanema"})).toBeVisible();
   await expect(page.getByTitle("Rota e pontos")).toBeVisible();
   await expect(page.getByText(/Conceição de Jacareí/)).toBeVisible();
   await expect(page.getByText(/R\$ 480/)).toBeVisible();
