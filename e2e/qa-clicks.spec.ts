@@ -266,3 +266,21 @@ test.describe("launch consistency", () => {
     await expect(page).toHaveTitle(/Page not found/);
   });
 });
+
+test.describe("GTM launch medium low", () => {
+  test("mock CTA price info footer switcher legal pricing contact", async ({ page }) => {
+    await page.goto("/en");
+    await expect(page.getByText("R$ 240 per person")).toBeVisible();
+    await expect(page.getByText("Book", { exact: true }).first()).toBeVisible();
+    await page.goto("/en/info/pricing");
+    await expect(page.getByText(/announced during onboarding/)).toBeVisible();
+    await expect(page.getByRole("link", { name: /Terms/ })).toBeVisible();
+    await page.goto("/info/terms");
+    await expect(page.getByText(/Entidade legal e data de vigência pendentes/)).toBeVisible();
+    await page.goto("/es/info/contact");
+    await expect(page.getByRole("link", { name: "jjunior@muse.ai" })).toHaveAttribute("href", "mailto:jjunior@muse.ai");
+    const rb = await page.request.get("/robots.txt"); const txt = await rb.text();
+    for (const u of ["/studio","/en/studio","/es/studio","/login","/en/login","/es/login"]) expect(txt).toContain(`Disallow: ${u}`);
+    await page.goto("/es/xyz"); await expect(page).toHaveTitle(/Página no encontrada\. transferbase/);
+  });
+});

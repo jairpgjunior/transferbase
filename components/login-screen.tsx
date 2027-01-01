@@ -41,7 +41,7 @@ export async function LoginScreen() {
           aria-hidden
           className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-ink/30"
         />
-        <div className="tb-rise tb-delay-1 absolute top-8 left-8">
+        <div className="tb-rise tb-delay-1 absolute top-8 left-8 rounded-full bg-ink/70 px-4 py-2 backdrop-blur">
           <Logo variant="white" />
         </div>
         <p className="absolute right-8 bottom-4 text-[11px] text-white/70">{t("photoCredit")}</p>

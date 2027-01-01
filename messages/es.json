@@ -78,7 +78,8 @@
     "contactTitle": "Contacto",
     "pricingTitle": "Precio de la plataforma",
     "copyright": "© 2027 transferbase. Todos los derechos reservados.",
-    "notFoundDocTitle": "Página no encontrada. transferbase"
+    "notFoundDocTitle": "Página no encontrada. transferbase",
+    "mockBook": "Reservar"
   },
   "login": {
     "backHome": "Volver al inicio",
@@ -150,7 +151,7 @@
     "paymentsSoon": "Pagos. Muy pronto.",
     "poweredBy": "powered by",
     "poweredNote": "Cada sitio lleva una pequeña etiqueta “powered by transferbase” en el pie.",
-    "previewBook": "Reservar este viaje",
+    "previewBook": "Reservar",
     "previewHeadline": "Descubre tu próxima escapada",
     "previewRoute": "Rio → Ilha Grande",
     "retry": "Intentar de nuevo",
@@ -218,12 +219,14 @@
       "transferbase es una plataforma por suscripción para operadores de transfers turísticos que crean su sitio de reservas.",
       "El operador es responsable de rutas, precios, horarios, recogidas y del servicio al viajero.",
       "El dinero de las reservas va directo a la cuenta Stripe del operador. transferbase no cobra comisión sobre las reservas.",
-      "Al crear una cuenta, aceptas usar la plataforma de forma lícita y mantener correctos los datos de tu sitio."
+      "Al crear una cuenta, aceptas usar la plataforma de forma lícita y mantener correctos los datos de tu sitio.",
+      "Documento en elaboración. Entidad legal y fecha de vigencia pendientes de confirmación."
     ],
     "privacyBody": [
       "Guardamos los datos necesarios para operar tu cuenta, tu sitio y tus rutas.",
       "No vendemos datos personales. Usamos proveedores de infraestructura y pago solo para prestar el servicio.",
-      "Puedes pedir acceso, corrección o eliminación de tus datos por el contacto de esta página."
+      "Puedes pedir acceso, corrección o eliminación de tus datos por el contacto de esta página.",
+      "Documento en elaboración. Entidad legal y fecha de vigencia pendientes de confirmación."
     ],
     "contactBody": [
       "Contacta con transferbase por el correo siguiente. Respondemos en días laborables.",
@@ -232,7 +235,8 @@
     "pricingBody": [
       "transferbase funciona por suscripción SaaS. Pagas por la plataforma, no por reserva.",
       "Sin comisión sobre reservas. El dinero del viajero va directo a tu cuenta Stripe.",
-      "El precio del plan se confirma antes de cualquier cobro. Sin sorpresas."
+      "El precio del plan se confirma antes de cualquier cobro. Sin sorpresas.",
+      "El precio de la suscripción se anuncia en el onboarding y se confirma por contacto antes de cualquier cobro."
     ],
     "contactEmail": "jjunior@muse.ai",
     "backHome": "Volver a la página inicial"

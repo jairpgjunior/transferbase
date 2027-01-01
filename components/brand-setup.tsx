@@ -7,7 +7,7 @@
  * the operator-logos storage bucket. Unauthenticated visitors go to login.
  */
 import { useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Logo } from "@/components/logo";
 import { Link, useRouter } from "@/i18n/navigation";
 import { BRAND_COLORS, brandInitial, onAccentColor } from "@/lib/brand";
@@ -39,6 +39,7 @@ type LoadState = "loading" | "ready" | "loadError" | "notConfigured";
 
 export function BrandSetup() {
   const t = useTranslations("studio");
+  const locale = useLocale();
   const router = useRouter();
   const slugRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -74,7 +75,7 @@ export function BrandSetup() {
       if (!active) return;
       const user = data.session?.user;
       if (!user) {
-        router.replace({ pathname: "/login", query: { next: "/studio" } });
+        router.replace({ pathname: "/login", query: { next: locale === "pt-BR" ? "/studio" : `/${locale}/studio` } });
         return;
       }
       setUserId(user.id);
@@ -106,7 +107,7 @@ export function BrandSetup() {
     return () => {
       active = false;
     };
-  }, [router, reloadKey]);
+  }, [router, reloadKey, locale]);
 
   function edited() {
     setSaved(false);
@@ -227,6 +228,7 @@ export function BrandSetup() {
     "h-[52px] w-full rounded-2xl border border-input bg-white px-4 text-base text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 aria-[invalid=true]:border-[#B3261E]";
   const errorClass = "text-sm font-medium text-[#B3261E]";
 
+  if (loadState === "loading" && !showSkeleton) return <main aria-busy="true" className="min-h-screen bg-background" />;
   return (
     <main className="min-h-[900px] bg-background px-[clamp(20px,4vw,56px)] py-7 text-ink">
       <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-7">
@@ -248,7 +250,7 @@ export function BrandSetup() {
               title={t("paymentsSoon")}
               className="flex h-12 cursor-not-allowed items-center rounded-3xl bg-white px-6 font-bold text-ink opacity-60"
             >
-              {t("paymentsSoon")}
+              {t("tabPayments")} · {t("paymentsSoon").split(". ")[1] ?? t("paymentsSoon")}
             </button>
           </nav>
         </header>

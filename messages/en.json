@@ -71,14 +71,15 @@
     "notFoundCopy": "This address does not exist or has moved.",
     "notFoundHome": "Back to homepage",
     "heroRoute": "Rio de Janeiro → Ilha Grande",
-    "heroPrice": "R$240 per person",
+    "heroPrice": "R$ 240 per person",
     "heroWindow": "Pickup 06:30–08:00. Van and boat",
     "termsTitle": "Terms",
     "privacyTitle": "Privacy",
     "contactTitle": "Contact",
     "pricingTitle": "Platform pricing",
     "copyright": "© 2027 transferbase. All rights reserved.",
-    "notFoundDocTitle": "Page not found. transferbase"
+    "notFoundDocTitle": "Page not found. transferbase",
+    "mockBook": "Book"
   },
   "login": {
     "backHome": "Back to home",
@@ -150,7 +151,7 @@
     "paymentsSoon": "Payments. Coming soon.",
     "poweredBy": "powered by",
     "poweredNote": "Every site carries a small “powered by transferbase” tag in the footer.",
-    "previewBook": "Book this ride",
+    "previewBook": "Book",
     "previewHeadline": "Discover your next escape",
     "previewRoute": "Rio → Ilha Grande",
     "retry": "Try again",
@@ -218,12 +219,14 @@
       "transferbase is a subscription platform for tourism transfer operators to create their booking site.",
       "The operator is responsible for routes, prices, schedules, pickups and the service provided to travellers.",
       "Booking money goes direct to the operator Stripe account. transferbase charges no commission on bookings.",
-      "By creating an account, you agree to use the platform lawfully and keep your site data accurate."
+      "By creating an account, you agree to use the platform lawfully and keep your site data accurate.",
+      "Draft document. Legal entity and effective date pending confirmation."
     ],
     "privacyBody": [
       "We store the data needed to run your account, your site and your routes.",
       "We do not sell personal data. We use infrastructure and payment providers only to provide the service.",
-      "You can request access, correction or deletion of your data through the contact on this page."
+      "You can request access, correction or deletion of your data through the contact on this page.",
+      "Draft document. Legal entity and effective date pending confirmation."
     ],
     "contactBody": [
       "Contact transferbase by email below. We reply on business days.",
@@ -232,7 +235,8 @@
     "pricingBody": [
       "transferbase is a SaaS subscription. You pay for the platform, not per booking.",
       "No commission on bookings. Traveller money goes direct to your Stripe account.",
-      "The plan price is confirmed before any charge. No surprises."
+      "The plan price is confirmed before any charge. No surprises.",
+      "The subscription price is announced during onboarding and confirmed by contact before any charge."
     ],
     "contactEmail": "jjunior@muse.ai",
     "backHome": "Back to homepage"

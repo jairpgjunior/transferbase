@@ -115,7 +115,7 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
               <p className="mt-3 text-2xl font-bold">{t("heroRoute")}</p>
               <p className="mt-2 text-muted-foreground">{t("heroWindow")}</p>
               <p className="mt-5 text-4xl font-bold">{t("heroPrice")}</p>
-              <p className="mt-5 flex h-12 items-center justify-center rounded-full bg-accent font-bold text-white">{t("createSite")}</p>
+              <p className="mt-5 flex h-12 items-center justify-center rounded-full bg-accent font-bold text-white">{t("mockBook")}</p>
               <div className="tb-eta-pulse mt-5 rounded-3xl bg-white px-5 py-4">
                 <p className="text-[13px] text-muted-foreground">{t("driverOnWay")}</p>
                 <p className="text-[24px] font-bold">07:10–07:25</p>

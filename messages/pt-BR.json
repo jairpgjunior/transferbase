@@ -78,7 +78,8 @@
     "contactTitle": "Contato",
     "pricingTitle": "Preço da plataforma",
     "copyright": "© 2027 transferbase. Todos os direitos reservados.",
-    "notFoundDocTitle": "Página não encontrada. transferbase"
+    "notFoundDocTitle": "Página não encontrada. transferbase",
+    "mockBook": "Reservar"
   },
   "login": {
     "backHome": "Voltar para a página inicial",
@@ -150,7 +151,7 @@
     "paymentsSoon": "Pagamentos. Em breve.",
     "poweredBy": "powered by",
     "poweredNote": "Todo site leva um pequeno selo “powered by transferbase” no rodapé.",
-    "previewBook": "Reservar esta viagem",
+    "previewBook": "Reservar",
     "previewHeadline": "Descubra sua próxima escapada",
     "previewRoute": "Rio → Ilha Grande",
     "retry": "Tentar de novo",
@@ -218,12 +219,14 @@
       "A transferbase é uma plataforma por assinatura para operadores de transfers turísticos criarem o seu site de reservas.",
       "O operador é responsável pelas rotas, preços, horários, embarques e pelo serviço prestado ao viajante.",
       "O dinheiro das reservas vai direto para a conta Stripe do operador. A transferbase não cobra comissão sobre as reservas.",
-      "Ao criar conta, você concorda em usar a plataforma de forma lícita e em manter os dados do seu site corretos."
+      "Ao criar conta, você concorda em usar a plataforma de forma lícita e em manter os dados do seu site corretos.",
+      "Documento em elaboração. Entidade legal e data de vigência pendentes de confirmação."
     ],
     "privacyBody": [
       "Guardamos os dados necessários para operar a sua conta, o seu site e as suas rotas.",
       "Não vendemos dados pessoais. Usamos fornecedores de infraestrutura e pagamento apenas para prestar o serviço.",
-      "Você pode pedir acesso, correção ou exclusão dos seus dados pelo contato desta página."
+      "Você pode pedir acesso, correção ou exclusão dos seus dados pelo contato desta página.",
+      "Documento em elaboração. Entidade legal e data de vigência pendentes de confirmação."
     ],
     "contactBody": [
       "Fale com a transferbase pelo e-mail abaixo. Respondemos em dias úteis.",
@@ -232,7 +235,8 @@
     "pricingBody": [
       "A transferbase funciona por assinatura SaaS. Você paga pela plataforma, não por reserva.",
       "Sem comissão sobre reservas. O dinheiro do viajante cai direto na sua conta Stripe.",
-      "O valor do plano é confirmado antes de qualquer cobrança. Sem surpresas."
+      "O valor do plano é confirmado antes de qualquer cobrança. Sem surpresas.",
+      "O preço da assinatura é anunciado no onboarding e confirmado por contato antes de qualquer cobrança."
     ],
     "contactEmail": "jjunior@muse.ai",
     "backHome": "Voltar à página inicial"

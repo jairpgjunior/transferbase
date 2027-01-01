@@ -71,3 +71,13 @@ resultado esperado em cada passo. Vale neste ficheiro e no comentário da PR.
 - [ ] Home sem botão viajante em breve e sem placeholder visível. Esperado só CTAs que funcionam.
 - [ ] Sitemap contém info todos locales. Esperado robots bloqueia login e studio todos locales.
 - [ ] Hero rota com seta, embarque e recogida traduzidos, preço ES 240 R$. Esperado consistente.
+
+## GTM launch medium/low
+- [ ] Robots bloqueia studio e login pt/en/es. Esperado Disallow localizado.
+- [ ] Studio sem sessão em /es/studio. Esperado login es com next /es/studio, sem flash skeleton.
+- [ ] Tab Pagos. Esperado Pagos · Muy pronto, consistente nos 3 locales.
+- [ ] Mock hero CTA Reservar/Book e EN R$ 240 com espaço. Esperado consistente.
+- [ ] Login logo sobre foto. Esperado contraste legível.
+- [ ] Info pages switcher e footer links discretos. Esperado troca idioma e navega sem 404.
+- [ ] 404 title específico localizado. Esperado Page not found/Página no encontrada transferbase.
+- [ ] Pricing sem preço inventado, legal draft entidade/data pendentes, contato mailto real. Esperado honesto.
