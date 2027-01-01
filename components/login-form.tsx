@@ -4,7 +4,7 @@
 // Facilitated login: email + 6-digit validation code (OTP) and Google OAuth
 // only (Jair, 1 Jan 2027). No password, no phone in the UI.
 import { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
@@ -42,6 +42,7 @@ function GoogleIcon() {
 
 export function LoginForm({ className, ...props }: React.ComponentProps<"form">) {
   const t = useTranslations("login");
+  const locale = useLocale();
   const router = useRouter();
   const [step, setStep] = useState<Step>("identifier");
   const [identifierInput, setIdentifierInput] = useState("");
@@ -65,7 +66,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
 
   function done() {
     setStatus("success");
-    router.push("/");
+    router.push("/dashboard");
     router.refresh();
   }
 
@@ -120,7 +121,9 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
     setStatus("loading");
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: `${window.location.origin}/auth/callback` },
+      options: {
+        redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(locale === "pt-BR" ? "/dashboard" : `/${locale}/dashboard`)}`,
+      },
     });
     if (error) fail("googleError");
   }
