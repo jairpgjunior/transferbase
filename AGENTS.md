@@ -1,5 +1,19 @@
 # Transferbase — instruções do projeto
 
+## GOVERNANÇA. Decisões de arquitetura validadas com o Jair primeiro (1 Jan 2027)
+- **Toda a decisão de arquitetura de alto nível é discutida e validada com o
+  Jair no chat ANTES de implementar.** Inclui páginas novas, secções novas,
+  tabelas, relações, campos e migrations.
+- **Nada é aplicado diretamente ao Supabase sem validação dele.** Migration
+  proposta vai no PR para revisão. Só aplicar depois do OK explícito.
+- **Todo o PR com mudança de arquitetura contém diagramas visuais** como no
+  template ADR (`docs/adr/template.md`): sequência, ER e navegação, com
+  cores 🟩 novo, 🟨 alterado e 🟥 removido.
+- **ADR só contém o que já está implementado.** Propostas vivem no PR e na
+  conversa. Depois do merge e da implementação, registar no ADR.
+- Secção nova da homepage é decisão de arquitetura. Apresentar como proposta
+  no PR e esperar validação do Jair antes do merge.
+
 ## Stack decidida (1 Jan 2027)
 - Next.js (App Router) + React + TypeScript
 - shadcn/ui + Tailwind
@@ -91,6 +105,11 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   Sem e-mail+senha, sem telefone na UI (SMS adiado; helper de identificador
   mantido para futuro). Keys do Supabase salvas na Vercel e Google adicionado
   pelo Jair; testar o fluxo.
+- **Redirect pós-login fica na origem atual** (preview ou produção): código usa
+  `window.location.origin` em `emailRedirectTo`/`redirectTo`. Se cair sempre em
+  produção, é a allow list do Supabase Auth: manter `https://**-jair-juniors-projects.vercel.app/auth/callback`
+  (wildcard `**` para aliases de preview com hífens) mais produção e localhost.
+  E2E crítico afirma origem atual e nunca produção.
 
 ## Skills — quando usar cada uma
 | Skill | Quando |
@@ -127,11 +146,11 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 - **Preço fixo por rota é o default.** Preço variável/smart price é uma
   opção avançada futura; não complicar agora (sem motor de preços dinâmicos
   na v1).
-- **Homepage vende a lista de features e a lista cresce**: cada feature nova
-  entra na lista da homepage (site com a marca, rotas/pickups, lista de
-  espera, pagamentos para o operador, alterar/cancelar, tracking ao vivo,
-  check-in do motorista, painel/links de pagamento, despesas de combustível,
-  SEO, e as seguintes), nos 3 idiomas, sem travessões.
+- **Homepage: secção de features em cards com mockup, máximo 8** (Jair,
+  1 Jan 2027). Mesmo padrão visual dos cards principais: título, copy e
+  mockup de interface dentro do telemóvel. Nada de lista de checks longa.
+  Ao entrar feature nova, trocar/agrupar para manter 8. Nos 3 idiomas,
+  sem travessões. Lista de espera incluída.
 - **Placeholders da homepage são substituídos pela interface real** à medida
   que cada feature é construída (ex.: card da marca mostra a interface real
   do Studio/brand setup em miniatura, #22), em vez de ilustrações genéricas.

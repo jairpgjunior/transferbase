@@ -65,7 +65,9 @@ test.describe("integration + contract (Supabase Auth mocks)", () => {
     await expect(page.getByText("Verifique seu e-mail")).toBeVisible();
     expect(await page.title()).not.toContain("—");
     expect(body.email).toBe(QA_TEST_USER.email);
-    expect(decodeURIComponent(String(body.__url))).toContain("/auth/callback?next=");
+    const otpUrl = decodeURIComponent(String(body.__url));
+    expect(otpUrl).toContain(`${new URL(page.url()).origin}/auth/callback?next=`);
+    expect(otpUrl).not.toContain("transferbase-blue.vercel.app");
     expect(headers.apikey).toBeTruthy();
   });
 
@@ -76,9 +78,12 @@ test.describe("integration + contract (Supabase Auth mocks)", () => {
       await route.fulfill({ status: 200, contentType: "text/html", body: "<title>mock google</title>" });
     });
     await page.goto("/login");
+    const origin = new URL(page.url()).origin;
     await page.getByRole("button", { name: "Continuar com Google" }).click();
     await expect.poll(() => authorize).toContain("provider=google");
-    expect(decodeURIComponent(authorize)).toContain("/auth/callback?next=");
+    const authorizeUrl = decodeURIComponent(authorize);
+    expect(authorizeUrl).toContain(`${origin}/auth/callback?next=`);
+    expect(authorizeUrl).not.toContain("transferbase-blue.vercel.app");
   });
 
   test("callback contract: no code -> dashboard; bad next -> dashboard (no open redirect)", async ({ page }) => {
@@ -118,6 +123,10 @@ test.describe("highlighted QA screenshots (critical only)", () => {
     await page.waitForTimeout(600);
     await highlight(page.getByRole("button", { name: /Idioma/ }));
     await page.screenshot({ path: `${dir}/landing-es-highlight-${s}.jpg`, type: "jpeg", quality: 72 });
+    await page.goto("/en#features");
+    await page.waitForTimeout(600);
+    await expect(page.locator("#features > h2")).toHaveText("Everything your site does");
+    await page.locator("#features").screenshot({ path: `${dir}/features-8cards-${s}.jpg`, type: "jpeg", quality: 72 });
     await page.goto("/es/login");
     await page.waitForTimeout(600);
     await page.screenshot({ path: `${dir}/login-es-${s}.jpg`, type: "jpeg", quality: 72 });
