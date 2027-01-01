@@ -63,6 +63,9 @@ cooldown, trocar e-mail, estados loading/erro/sucesso com motion.
   3 raios (esquerda/direita/baixo), **cantos arredondados** em todas as
   junções e **sem círculo central** — cubo sólido, nunca parecer uma
   pokebola. O tile mantém-se em todos os fundos (claro/dark/foto).
+  **Padding do tile:** volante a ~64% do tile (scale 0.64, centrado) —
+  respiro generoso entre símbolo e quadrado azul (Jair, 1 Jan 2027:
+  espaçamento inicial era pouco); aplicar igual em logo e favicon.
   Rejeitados: rota com pontos pequenos, variante 6 "Base" e o primeiro
   volante solto ("ficou feio"). Explorações ficam em `/prototype/logo`.
 - **Regra de legibilidade:** o mark tem de ler-se a **16px** (favicon/aba do

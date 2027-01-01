@@ -30,14 +30,14 @@ export function LogoMark({
         stroke="#FFFFFF"
         strokeLinecap="round"
         strokeLinejoin="round"
-        transform="translate(24 24) scale(0.78) translate(-24 -24)"
+        transform="translate(24 24) scale(0.64) translate(-24 -24)"
       >
         <circle cx="24" cy="24" r="19.5" strokeWidth="6.5" />
         <path d="M24 24 H5" strokeWidth="6" />
         <path d="M24 24 H43" strokeWidth="6" />
         <path d="M24 24 V43" strokeWidth="6" />
       </g>
-      <circle cx="24" cy="24" r="4.7" fill="#FFFFFF" />
+      <circle cx="24" cy="24" r="3.9" fill="#FFFFFF" />
     </svg>
   );
 }
