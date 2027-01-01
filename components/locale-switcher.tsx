@@ -68,7 +68,17 @@ export function LocaleSwitcher() {
         {LOCALES.map((l) => (
           <DropdownMenuItem
             key={l.code}
-            onClick={() => router.replace(pathname, { locale: l.code })}
+            onClick={() =>
+              router.replace(
+                {
+                  pathname,
+                  query: Object.fromEntries(
+                    new URLSearchParams(window.location.search),
+                  ),
+                },
+                { locale: l.code },
+              )
+            }
             className="flex cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-semibold"
           >
             <Flag code={l.code} />
