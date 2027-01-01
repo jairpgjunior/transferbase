@@ -87,7 +87,7 @@
     "codeError": "Código no válido o caducado. Inténtalo de nuevo.",
     "codeSentEmail": "Enviamos un código de 6 dígitos a {destination}.",
     "codeTitle": "Introduce el código",
-    "destinationAlt": "Río Duero, Pinhão, Portugal",
+    "destinationAlt": "Bahía de Vila do Abraão, Ilha Grande, con barcos y bosque",
     "email": "Correo electrónico",
     "google": "Continuar con Google",
     "googleError": "No se pudo iniciar sesión con Google. Inténtalo de nuevo.",
@@ -118,7 +118,8 @@
     "callbackError": "No se pudo completar el inicio de sesión. Inténtalo de nuevo.",
     "terms": "Términos",
     "privacy": "Privacidad",
-    "docTitle": "Crea tu sitio. Entrar en transferbase"
+    "docTitle": "Crea tu sitio. Entrar en transferbase",
+    "photoCredit": "Foto. Dave Lonsdale, CC BY 2.0, Wikimedia Commons"
   },
   "metadata": {
     "description": "Tu propio sitio de reservas de transfers turísticos. Tu marca, tu cuenta de Stripe, listo para cualquier cliente. Reserva 2x más viajes con la mitad del trabajo de soporte y operación.",

@@ -87,7 +87,7 @@
     "codeError": "Código inválido ou expirado. Tente de novo.",
     "codeSentEmail": "Enviamos um código de 6 dígitos para {destination}.",
     "codeTitle": "Digite o código",
-    "destinationAlt": "Rio Douro, Pinhão, Portugal",
+    "destinationAlt": "Baía da Vila do Abraão, Ilha Grande, com barcos e floresta",
     "email": "E-mail",
     "google": "Continuar com Google",
     "googleError": "Não foi possível entrar com Google. Tente de novo.",
@@ -118,7 +118,8 @@
     "callbackError": "Não foi possível concluir o login. Tente de novo.",
     "terms": "Termos",
     "privacy": "Privacidade",
-    "docTitle": "Crie seu site. Entrar na transferbase"
+    "docTitle": "Crie seu site. Entrar na transferbase",
+    "photoCredit": "Foto. Dave Lonsdale, CC BY 2.0, Wikimedia Commons"
   },
   "metadata": {
     "description": "Seu site de reservas de transfers turísticos. Sua marca, sua conta Stripe, pronto para qualquer cliente. Reserve 2x mais viagens com metade do trabalho de suporte e operação.",

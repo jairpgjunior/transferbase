@@ -87,7 +87,7 @@
     "codeError": "Invalid or expired code. Try again.",
     "codeSentEmail": "We sent a 6-digit code to {destination}.",
     "codeTitle": "Enter the code",
-    "destinationAlt": "Douro River, Pinhão, Portugal",
+    "destinationAlt": "Vila do Abraão bay, Ilha Grande, with boats and forest",
     "email": "Email",
     "google": "Continue with Google",
     "googleError": "Could not sign in with Google. Try again.",
@@ -118,7 +118,8 @@
     "callbackError": "Could not finish sign in. Try again.",
     "terms": "Terms",
     "privacy": "Privacy",
-    "docTitle": "Create your site. Sign in to transferbase"
+    "docTitle": "Create your site. Sign in to transferbase",
+    "photoCredit": "Photo. Dave Lonsdale, CC BY 2.0, Wikimedia Commons"
   },
   "metadata": {
     "description": "Your own booking site for tourism transfers. Your brand, your Stripe account, ready for any client. Book 2x more trips with half the support and operation work.",

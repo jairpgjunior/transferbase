@@ -7,9 +7,9 @@ import { Logo } from "@/components/logo";
 
 /**
  * Login final — split foto destino (variante A escolhida pelo Jair, 1 Jan 2027) (shadcn login-02, photography-led).
- * Right panel: Douro/Pinhão photo, Ken Burns slow zoom, gradient overlay,
+ * Right panel: Ilha Grande Vila do Abraão photo, Dave Lonsdale CC BY 2.0 Wikimedia Commons, Ken Burns slow zoom, gradient overlay,
  * white logo + headline. Form left with entrance stagger.
- * Photo: public image bank (prototype); licensed source in production.
+ * Photo licensed CC BY 2.0, local optimized WebP, credit overlay.
  */
 export async function LoginScreen() {
   const t = await getTranslations("login");
@@ -30,7 +30,7 @@ export async function LoginScreen() {
       </div>
       <div className="relative hidden overflow-hidden lg:block">
         <Image
-          src="https://blog.tauck.com/wp-content/uploads/2021/06/Pinhao_banner.jpg"
+          src="/images/ilha-grande-abraao.webp"
           alt={t("destinationAlt")}
           fill
           priority
@@ -44,6 +44,7 @@ export async function LoginScreen() {
         <div className="tb-rise tb-delay-1 absolute top-8 left-8">
           <Logo variant="white" />
         </div>
+        <p className="absolute right-8 bottom-4 text-[11px] text-white/70">{t("photoCredit")}</p>
         <div className="absolute right-8 bottom-24 left-8 text-white">
           <p className="tb-rise tb-delay-2 max-w-md text-[40px] leading-[1.08] font-semibold tracking-[-0.02em]">
             {t("heroHeadline")}
