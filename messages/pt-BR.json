@@ -22,7 +22,7 @@
     "brandCopy": "Seu logo e suas cores, com um discreto “powered by transferbase”.",
     "brandTitle": "Sua marca",
     "callsCopy": "Os viajantes alteram reservas e acompanham o motorista ao vivo.",
-    "callsTitle": "Menos ligações",
+    "callsTitle": "Menos suporte",
     "createSite": "Crie seu site",
     "driverDetail": "Rui · Van branca · AA-00-AA",
     "driverOnWay": "Seu motorista está a caminho",
@@ -36,7 +36,7 @@
     "pickupPoint": "Chegadas, porta de saída B",
     "pickupsCopy": "Rotas, pontos de encontro e janelas de 10–20 minutos.",
     "pickupsTitle": "Embarques claros",
-    "subcopy": "Seu site de reservas de transfers turísticos. Sua marca, sua conta Stripe, pronto para qualquer celular.",
+    "subcopy": "Seu site de reservas de transfers turísticos. Sua marca, sua conta Stripe, pronto para qualquer cliente.",
     "tryTraveller": "Veja a visão do viajante"
   },
   "login": {
@@ -76,7 +76,7 @@
     "linkHint": "Não encontrou? Confira o spam ou reenvie o link."
   },
   "metadata": {
-    "description": "Seu site de reservas de transfers turísticos. Sua marca, sua conta Stripe, pronto para qualquer celular. Reserve 2x mais viagens com metade do trabalho de suporte e operação.",
+    "description": "Seu site de reservas de transfers turísticos. Sua marca, sua conta Stripe, pronto para qualquer cliente. Reserve 2x mais viagens com metade do trabalho de suporte e operação.",
     "ogTitle": "transferbase — reserve 2x mais viagens com metade do trabalho de suporte",
     "title": "transferbase — seu site de reservas de transfers turísticos"
   },

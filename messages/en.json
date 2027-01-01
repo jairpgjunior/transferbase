@@ -22,7 +22,7 @@
     "brandCopy": "Your logo and colours, with a discreet “powered by transferbase”.",
     "brandTitle": "Your brand",
     "callsCopy": "Travellers change bookings and follow the driver live.",
-    "callsTitle": "Fewer calls",
+    "callsTitle": "Less support",
     "createSite": "Create your site",
     "driverDetail": "Rui · White van · AA-00-AA",
     "driverOnWay": "Your driver is on the way",
@@ -36,7 +36,7 @@
     "pickupPoint": "Arrivals, exit door B",
     "pickupsCopy": "Routes, meeting points and 10–20 minute time windows.",
     "pickupsTitle": "Clear pickups",
-    "subcopy": "Your own booking site for tourism transfers. Your brand, your Stripe account, ready for any phone.",
+    "subcopy": "Your own booking site for tourism transfers. Your brand, your Stripe account, ready for any client.",
     "tryTraveller": "Try the traveller view"
   },
   "login": {
@@ -76,7 +76,7 @@
     "linkHint": "Cannot find it? Check spam or resend the link."
   },
   "metadata": {
-    "description": "Your own booking site for tourism transfers. Your brand, your Stripe account, ready for any phone. Book 2x more trips with half the support and operation work.",
+    "description": "Your own booking site for tourism transfers. Your brand, your Stripe account, ready for any client. Book 2x more trips with half the support and operation work.",
     "ogTitle": "transferbase — book 2x more trips with half the support work",
     "title": "transferbase — your own booking site for tourism transfers"
   },
