@@ -254,6 +254,15 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 - **PR sempre com preview e passos manuais (Jair, 1 Jan 2027):** todo o PR
   inclui link do preview Vercel atual e passos numerados de validação manual
   para o Jair. Usar `.github/pull_request_template.md`.
+- **Preview certo, verificado por nós (Jair, 1 Jan 2027):** antes de enviar
+  um preview, confirmar com `vercel inspect <url>` que o alias
+  `transferbase-git-<branch>-...` corresponde à branch da PR. Nunca enviar
+  preview de outra branch. Testar network/consola por conta própria
+  (Playwright/CDP) antes de pedir ao Jair para testar. Nota PostHog:
+  browser headless parece bot e o PostHog descarta eventos antes do request
+  `/e/` (config/flags disparam na mesma). Em E2E usar
+  `NEXT_PUBLIC_POSTHOG_OPT_OUT_UA_FILTER=true` com key mock e network
+  intercetada. Nunca essa flag em produção.
 - **Remover sempre o lixo de protótipo após a escolha:** variantes
   rejeitadas, switchers, páginas `/prototype/*` e componentes de exploração
   são apagados na mesma fatia em que a variante vencedora vira final

@@ -31,11 +31,17 @@ export function posthogConfig(env?: Record<string, string | undefined>) {
     ? env.NEXT_PUBLIC_POSTHOG_ENABLED
     : process.env.NEXT_PUBLIC_POSTHOG_ENABLED;
   const host = env ? env.NEXT_PUBLIC_POSTHOG_HOST : process.env.NEXT_PUBLIC_POSTHOG_HOST;
+  const optOutUa = env
+    ? env.NEXT_PUBLIC_POSTHOG_OPT_OUT_UA_FILTER
+    : process.env.NEXT_PUBLIC_POSTHOG_OPT_OUT_UA_FILTER;
   const enabled = flag === "true" && Boolean(key);
   return {
     enabled,
     key: key ?? "",
     host: host || "https://eu.i.posthog.com",
+    // E2E only. Headless browsers look like bots to PostHog and events are
+    // dropped before any /e/ request. Never set this in production.
+    optOutUserAgentFilter: optOutUa === "true",
   };
 }
 
