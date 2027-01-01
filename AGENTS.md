@@ -110,6 +110,12 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   shadcn (`npx shadcn@latest add <block>`, ex. `login-02`) e adaptar a
   tokens/i18n, em vez de criar do zero.
 
+## Decisões de negócio/infra (Jair, 1 Jan 2027)
+- **Modelo: subscrição SaaS, sem comissão por transação Stripe.** Dinheiro das
+  reservas direto para a conta Stripe do operador; ajudamos a gerir a conta
+  (onboarding guiado, estado/KYC, payouts, payment links, webhooks).
+- **Supabase fica na Europa (eu-west-1)** — não recriar em São Paulo.
+
 ## Visual, protótipos e escolha (Jair, 1 Jan 2027)
 - **Customizar sempre o visual** — cores, mood e motion da marca (DESIGN.md)
   em cada tela, incluindo blocks prontos do shadcn; logo (`components/logo.tsx`)

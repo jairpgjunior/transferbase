@@ -11,10 +11,15 @@ cliente a ranquear no Google para o viajante comprar. Primeiro mercado: Brasil
 
 ## Decisão
 1. **Next.js (App Router) + shadcn/ui na Vercel** — SSR/SSG para SEO, preview por branch.
-2. **Supabase** — Postgres + Auth + Storage (fotos) + RLS por operador.
+2. **Supabase** — Postgres + Auth + Storage (fotos) + RLS por operador. **Região: Europa eu-west-1 fica** (decisão Jair, 1 Jan 2027 — não recriar em São Paulo).
 3. **Multi-tenancy**: `operator_id` em tudo; site resolvido por host
    (subdomínio ou domínio próprio verificado via DNS na Vercel).
-4. **Stripe Connect** — pagamentos para a conta do operador; payment links rápidos.
+4. **Modelo de negócio: subscrição SaaS, sem comissão por transação**
+   (decisão Jair, 1 Jan 2027). Dinheiro das reservas vai direto para a conta
+   Stripe do operador; a Transferbase ajuda a gerir essa conta (onboarding
+   guiado, estado/KYC, payouts, payment links, webhooks) — sem application
+   fee, o que resolve o bloqueio de comissão Stripe BR para entidade fora do
+   Brasil. Receita = subscrição do operador à Transferbase.
 5. **i18n pt-BR primeiro** (next-intl, default sem prefixo, `/en`), hreflang completo.
 6. **SEO core**: páginas públicas do operador/rota indexáveis, JSON-LD, sitemap, CWV.
 7. **Login facilitado** (Jair, 1 Jan 2027): SÓ código de validação OTP de 6
@@ -23,7 +28,7 @@ cliente a ranquear no Google para o viajante comprar. Primeiro mercado: Brasil
    (provider tem custo); helper de identificador mantido para futuro.
 
 ⚠️ **Decisões arriscadas a validar:** domínio próprio na v1 (DNS/SSL/suporte),
-Stripe Connect (comissão, reembolsos, KYC), RLS como fronteira de tenant.
+gestão da conta Stripe do operador (reembolsos, KYC), RLS como fronteira de tenant.
 
 ## Diagramas
 Legenda: 🟩 novo · 🟨 alterado · 🟥 removido · ⬜ existente.
@@ -168,7 +173,7 @@ flowchart TD
 ## Consequências
 - SEO e previews fortes; custo: complexidade multi-tenant desde o dia 1.
 - RLS mal feita = fuga entre operadores: testes de isolamento obrigatórios.
-- Domínio próprio implica suporte DNS; Stripe Connect implica KYC/comissão.
+- Domínio próprio implica suporte DNS; gestão Stripe implica KYC do operador.
 
 ## Riscos e mitigação
 | Risco | Impacto | Mitigação |
@@ -176,7 +181,7 @@ flowchart TD
 | Fuga de dados entre operadores | Alto | RLS + testes por tenant |
 | Domínio próprio bloqueia onboarding | Médio | Subdomínio funciona sem domínio |
 | Páginas do cliente não ranqueiam | Alto | SEO/AEO desde a fundação, medir no PostHog |
-| Comissão/reembolso Stripe mal definidos | Médio | Ticket research antes de implementar |
+| Reembolso Stripe mal definido | Médio | Políticas #12 antes de implementar; sem comissão (subscrição SaaS) |
 
 ## Validação
 - [ ] Jair viu este ADR e aprovou as decisões arriscadas
