@@ -322,3 +322,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Security gate
+
+- CI workflows declare least-privilege `permissions:` (default `contents: read`). CodeQL Analyze actions + javascript-typescript must pass; open code-scanning alerts block merge unless triaged with written reason.
+- Use eresus-pr-security-review and eresus-codeql-heuristics skills for PR security review and CodeQL triage. Never suppress without reason in PR.
