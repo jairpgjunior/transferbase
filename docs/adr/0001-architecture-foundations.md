@@ -17,11 +17,10 @@ cliente a ranquear no Google para o viajante comprar. Primeiro mercado: Brasil
 4. **Stripe Connect** — pagamentos para a conta do operador; payment links rápidos.
 5. **i18n pt-BR primeiro** (next-intl, default sem prefixo, `/en`), hreflang completo.
 6. **SEO core**: páginas públicas do operador/rota indexáveis, JSON-LD, sitemap, CWV.
-7. **Login facilitado** (Jair, 1 Jan 2027): e-mail OU telefone (+55 default)
-   com código de validação OTP de 6 dígitos, Google OAuth, senha secundária.
-   ⚠️ **Validar:** provider SMS no Supabase tem custo por mensagem e exige
-   configuração (Twilio/etc.); Google OAuth exige consent screen + redirect
-   URLs no dashboard. Sem isso, só OTP por e-mail funciona.
+7. **Login facilitado** (Jair, 1 Jan 2027): SÓ código de validação OTP de 6
+   dígitos por e-mail e Google OAuth — sem e-mail+senha, sem telefone na UI.
+   Keys salvas na Vercel e Google adicionado pelo Jair (testar). SMS adiado
+   (provider tem custo); helper de identificador mantido para futuro.
 
 ⚠️ **Decisões arriscadas a validar:** domínio próprio na v1 (DNS/SSL/suporte),
 Stripe Connect (comissão, reembolsos, KYC), RLS como fronteira de tenant.
@@ -59,9 +58,9 @@ sequenceDiagram
   participant Auth as Supabase Auth
   participant DB as Supabase (operators/sites)
   participant DNS as DNS do operador
-  O->>Web: login /login (e-mail/telefone ou Google)
+  O->>Web: login /login (OTP e-mail ou Google)
   Web->>Auth: signInWithOtp / signInWithOAuth(google)
-  Auth-->>O: código de 6 dígitos (e-mail/SMS)
+  Auth-->>O: código de 6 dígitos (e-mail)
   O->>Web: código
   Web->>Auth: verifyOtp
   O->>Web: marca, textos, fotos, domínio

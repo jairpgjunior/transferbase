@@ -50,9 +50,9 @@ Tokens em `app/globals.css`: `--motion-fast 150ms`, `--motion-base 260ms`,
 ## Blocks prontos
 Usar blocks do shadcn sempre que possível (ex.: login = `login-02` split-screen)
 e adaptar a tokens/i18n/motion daqui, em vez de desenhar do zero.
-Login facilitado: e-mail ou telefone → código de 6 dígitos (`input-otp`),
-botão Google, senha como opção secundária; reenviar com cooldown, trocar
-identificador, estados loading/erro/sucesso com motion.
+Login facilitado (Jair, 1 Jan 2027): SÓ código OTP de 6 dígitos por e-mail
+(`input-otp`) e botão Google — sem senha, sem telefone na UI; reenviar com
+cooldown, trocar e-mail, estados loading/erro/sucesso com motion.
 
 ## Logo
 - Wordmark: "transfer" ink / "base" accent (sobre foto/dark: "transfer"
@@ -74,7 +74,7 @@ identificador, estados loading/erro/sucesso com motion.
 
 ## Login: moods em protótipo (escolher 1)
 Protótipo visual (skill `prototype`): mesmo formulário funcional
-(OTP e-mail/telefone + Google + senha secundária), 3 moods em
+(OTP por e-mail + Google, sem senha), 3 moods em
 `/login?variant=a|b|c` (default `a`), switcher flutuante removível
 "Protótipo — escolhe o visual":
 - **A · Foto destino**: split `login-02`, foto Douro/Pinhão com Ken Burns

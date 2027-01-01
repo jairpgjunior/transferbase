@@ -1,8 +1,8 @@
 "use client";
 
 // Based on shadcn block login-02, adapted to Transferbase tokens/i18n/Supabase.
-// Facilitated login: email or phone + 6-digit validation code (OTP),
-// Google OAuth, password as secondary option.
+// Facilitated login: email + 6-digit validation code (OTP) and Google OAuth
+// only (Jair, 1 Jan 2027). No password, no phone in the UI.
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
@@ -24,7 +24,6 @@ import { createClient } from "@/lib/supabase/client";
 import { parseIdentifier, type Identifier } from "@/lib/auth/identifier";
 import { Link, useRouter } from "@/i18n/navigation";
 
-type Mode = "code" | "password";
 type Step = "identifier" | "otp";
 type Status = "idle" | "loading" | "error" | "success";
 
@@ -44,12 +43,10 @@ function GoogleIcon() {
 export function LoginForm({ className, ...props }: React.ComponentProps<"form">) {
   const t = useTranslations("login");
   const router = useRouter();
-  const [mode, setMode] = useState<Mode>("code");
   const [step, setStep] = useState<Step>("identifier");
   const [identifierInput, setIdentifierInput] = useState("");
   const [identifier, setIdentifier] = useState<Identifier | null>(null);
   const [code, setCode] = useState("");
-  const [password, setPassword] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [errorKey, setErrorKey] = useState<string>("error");
   const [cooldown, setCooldown] = useState(0);
@@ -74,10 +71,9 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
 
   async function sendCode(target: Identifier) {
     if (!supabase) return false;
-    const { error } =
-      target.kind === "email"
-        ? await supabase.auth.signInWithOtp({ email: target.value })
-        : await supabase.auth.signInWithOtp({ phone: target.value });
+    const { error } = await supabase.auth.signInWithOtp({
+      email: target.value,
+    });
     if (error) {
       fail("sendError");
       return false;
@@ -89,7 +85,8 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
   async function onIdentifierSubmit(e: React.FormEvent) {
     e.preventDefault();
     const parsed = parseIdentifier(identifierInput);
-    if (!parsed) return fail("invalidIdentifier");
+    if (!parsed || parsed.kind !== "email")
+      return fail("invalidIdentifier");
     setStatus("loading");
     if (await sendCode(parsed)) {
       setIdentifier(parsed);
@@ -103,18 +100,11 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
     e.preventDefault();
     if (!supabase || !identifier || code.length !== 6) return;
     setStatus("loading");
-    const { error } =
-      identifier.kind === "email"
-        ? await supabase.auth.verifyOtp({
-            email: identifier.value,
-            token: code,
-            type: "email",
-          })
-        : await supabase.auth.verifyOtp({
-            phone: identifier.value,
-            token: code,
-            type: "sms",
-          });
+    const { error } = await supabase.auth.verifyOtp({
+      email: identifier.value,
+      token: code,
+      type: "email",
+    });
     if (error) return fail("codeError");
     done();
   }
@@ -135,30 +125,15 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
     if (error) fail("googleError");
   }
 
-  async function onPasswordSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!supabase) return;
-    const parsed = parseIdentifier(identifierInput);
-    if (!parsed || parsed.kind !== "email") return fail("invalidIdentifier");
-    setStatus("loading");
-    const { error } = await supabase.auth.signInWithPassword({
-      email: parsed.value,
-      password,
-    });
-    if (error) return fail("error");
-    done();
-  }
 
   const header = (
     <div className="flex flex-col items-center gap-1 text-center">
       <h1 className="text-2xl font-semibold tracking-[-0.02em]">
-        {step === "otp" && mode === "code" ? t("codeTitle") : t("title")}
+        {step === "otp" ? t("codeTitle") : t("title")}
       </h1>
       <p className="text-sm text-balance text-muted-foreground">
-        {step === "otp" && mode === "code" && identifier
-          ? t(identifier.kind === "email" ? "codeSentEmail" : "codeSentPhone", {
-              destination: identifier.value,
-            })
+        {step === "otp" && identifier
+          ? t("codeSentEmail", { destination: identifier.value })
           : t("subtitle")}
       </p>
     </div>
@@ -210,7 +185,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
     </>
   );
 
-  if (mode === "code" && step === "otp") {
+  if (step === "otp") {
     return (
       <form onSubmit={onOtpSubmit} className={cn("flex flex-col gap-6", className)} {...props}>
         <FieldGroup>
@@ -273,45 +248,27 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
 
   return (
     <form
-      onSubmit={mode === "code" ? onIdentifierSubmit : onPasswordSubmit}
+      onSubmit={onIdentifierSubmit}
       className={cn("flex flex-col gap-6", className)}
       {...props}
     >
       <FieldGroup>
         {header}
         <Field>
-          <FieldLabel htmlFor="identifier">
-            {mode === "code" ? t("identifier") : t("email")}
-          </FieldLabel>
+          <FieldLabel htmlFor="identifier">{t("email")}</FieldLabel>
           <Input
             id="identifier"
-            type="text"
-            inputMode={mode === "code" ? "email" : "email"}
+            type="email"
+            inputMode="email"
             placeholder={t("identifierPlaceholder")}
             required
-            autoComplete="username"
+            autoComplete="email"
             value={identifierInput}
             onChange={(e) => setIdentifierInput(e.target.value)}
             className="h-12 rounded-2xl bg-white px-4 text-base"
           />
-          {mode === "code" && (
-            <FieldDescription>{t("identifierHint")}</FieldDescription>
-          )}
+          <FieldDescription>{t("identifierHint")}</FieldDescription>
         </Field>
-        {mode === "password" && (
-          <Field>
-            <FieldLabel htmlFor="password">{t("password")}</FieldLabel>
-            <Input
-              id="password"
-              type="password"
-              required
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="h-12 rounded-2xl bg-white px-4 text-base"
-            />
-          </Field>
-        )}
         {feedback}
         <Field>
           <Button
@@ -319,26 +276,10 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
             disabled={status === "loading"}
             className="tb-press h-14 rounded-[28px] bg-accent text-[17px] font-bold text-white hover:bg-accent/90"
           >
-            {status === "loading"
-              ? mode === "code"
-                ? t("sendingCode")
-                : t("submitting")
-              : mode === "code"
-                ? t("sendCode")
-                : t("submit")}
+            {status === "loading" ? t("sendingCode") : t("sendCode")}
           </Button>
           {googleButton}
-          <FieldDescription className="flex items-center justify-between">
-            <button
-              type="button"
-              onClick={() => {
-                setMode(mode === "code" ? "password" : "code");
-                setStatus("idle");
-              }}
-              className="underline underline-offset-4"
-            >
-              {mode === "code" ? t("usePassword") : t("useCode")}
-            </button>
+          <FieldDescription className="flex items-center justify-end">
             <Link href="/" className="underline underline-offset-4">
               {t("backHome")}
             </Link>
