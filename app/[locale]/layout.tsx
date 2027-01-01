@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Figtree } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -55,7 +56,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={`${figtree.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider><Suspense>{children}</Suspense></NextIntlClientProvider>
       </body>
     </html>
   );
