@@ -7,6 +7,7 @@
 // configured — free-tier Supabase blocks editing the email template to
 // include {{ .Token }}, so the email currently only carries the link.
 import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -27,6 +28,7 @@ import { Separator } from "@/components/ui/separator";
 import { createClient } from "@/lib/supabase/client";
 import { parseIdentifier, type Identifier } from "@/lib/auth/identifier";
 import { loginErrorKey } from "@/lib/auth/errors";
+import { safeNext } from "@/lib/auth/session";
 import { Link } from "@/i18n/navigation"; // TODO(issue #20): + useRouter
 
 type Step = "identifier" | "sent"; // TODO(issue #20): | "otp"
@@ -48,6 +50,8 @@ function GoogleIcon() {
 export function LoginForm({ className, ...props }: React.ComponentProps<"form">) {
   const t = useTranslations("login");
   const locale = useLocale();
+  const searchParams = useSearchParams();
+  const next = safeNext(searchParams.get("next"), locale);
   // TODO(issue #20): const router = useRouter();
   const [step, setStep] = useState<Step>("identifier");
   const [identifierInput, setIdentifierInput] = useState("");
@@ -81,7 +85,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
     const { error } = await supabase.auth.signInWithOtp({
       email: target.value,
       options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(locale === "pt-BR" ? "/dashboard" : `/${locale}/dashboard`)}`,
+        emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`,
       },
     });
     if (error) {
@@ -132,7 +136,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(locale === "pt-BR" ? "/dashboard" : `/${locale}/dashboard`)}`,
+        redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`,
       },
     });
     if (error) fail("googleError");

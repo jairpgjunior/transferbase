@@ -72,7 +72,7 @@ export function BrandSetup() {
       if (!active) return;
       const user = data.session?.user;
       if (!user) {
-        router.replace("/login");
+        router.replace({ pathname: "/login", query: { next: "/studio" } });
         return;
       }
       setUserId(user.id);

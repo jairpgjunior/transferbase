@@ -74,7 +74,7 @@ test.describe("integration + contract (Supabase Auth mocks)", () => {
       body = route.request().postDataJSON(); headers = route.request().headers(); body.__url = route.request().url();
       await route.fulfill({ status: 200, contentType: "application/json", body: "{}" });
     });
-    await page.goto("/login");
+    await page.goto("/login?next=/studio");
     await expect(page.getByRole("button", { name: "Continuar com Google" })).toHaveCSS("cursor", "pointer");
     await page.getByLabel("E-mail").fill(QA_TEST_USER.email);
     await page.getByRole("button", { name: "Enviar link de acesso" }).click();
@@ -82,7 +82,7 @@ test.describe("integration + contract (Supabase Auth mocks)", () => {
     expect(await page.title()).not.toContain("—");
     expect(body.email).toBe(QA_TEST_USER.email);
     const otpUrl = decodeURIComponent(String(body.__url));
-    expect(otpUrl).toContain(`${new URL(page.url()).origin}/auth/callback?next=`);
+    expect(otpUrl).toContain(`${new URL(page.url()).origin}/auth/callback?next=/studio`);
     expect(otpUrl).not.toContain("transferbase-blue.vercel.app");
     expect(headers.apikey).toBeTruthy();
   });
@@ -93,12 +93,12 @@ test.describe("integration + contract (Supabase Auth mocks)", () => {
       authorize = route.request().url();
       await route.fulfill({ status: 200, contentType: "text/html", body: "<title>mock google</title>" });
     });
-    await page.goto("/login");
+    await page.goto("/login?next=/studio");
     const origin = new URL(page.url()).origin;
     await page.getByRole("button", { name: "Continuar com Google" }).click();
     await expect.poll(() => authorize).toContain("provider=google");
     const authorizeUrl = decodeURIComponent(authorize);
-    expect(authorizeUrl).toContain(`${origin}/auth/callback?next=`);
+    expect(authorizeUrl).toContain(`${origin}/auth/callback?next=/studio`);
     expect(authorizeUrl).not.toContain("transferbase-blue.vercel.app");
   });
 
@@ -108,6 +108,8 @@ test.describe("integration + contract (Supabase Auth mocks)", () => {
     await expect(page).toHaveURL(/\/dashboard$/);
     await page.goto("/auth/callback?next=https://evil.example.com");
     await expect(page).toHaveURL(/\/dashboard$/);
+    await page.goto("/auth/callback?next=/studio");
+    await expect(page).toHaveURL(/\/login\?next=%2Fstudio$/); // studio exists, signed-out keeps destination, no 404
   });
 
   test("session contract: dashboard renders mocked session user shape", async ({ page }) => {

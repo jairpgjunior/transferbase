@@ -156,7 +156,7 @@ test.describe("brand setup #22 (screen 07)", () => {
     await expect(page.getByText("Salvar site")).toBeVisible();
     expect(await noHorizontalOverflow(page)).toBe(true);
     await page.getByRole("link", { name: "Crie seu site" }).first().click();
-    await expect(page).toHaveURL(/\/login$/); // /studio redirects signed-out
+    await expect(page).toHaveURL(/\/login\?next=%2Fstudio$/);
   });
 
   test("unauthenticated visitor is redirected to login", async ({ page }) => {
@@ -168,7 +168,7 @@ test.describe("brand setup #22 (screen 07)", () => {
       }),
     );
     await page.goto("/studio");
-    await expect(page).toHaveURL(/\/login$/);
+    await expect(page).toHaveURL(/\/login\?next=%2Fstudio$/);
   });
 
   test("dashboard link opens studio, existing site loads, edit + logo + save succeeds", async ({
