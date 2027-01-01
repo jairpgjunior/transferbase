@@ -55,7 +55,7 @@
     "pickupsCopy": "Routes, meeting points and 10–20 minute time windows.",
     "pickupsTitle": "Clear pickups",
     "subcopy": "Your own booking site for tourism transfers. Your brand, your Stripe account, ready for any client.",
-    "tryTraveller": "Try the traveller view",
+    "tryTraveller": "Traveller view. Coming soon",
     "mockWaitlistBadge": "Vehicle full",
     "mockWaitlistSeat": "1 seat opened",
     "mockWaitlistCta": "Join the waitlist",
@@ -171,8 +171,7 @@
     "addDeparture": "Add departure",
     "headline": "Site headline",
     "description": "Site description",
-    "saveTexts": "Save texts",
-    "importSeed": "Import Rio Ilha Grande draft"
+    "saveTexts": "Save texts"
   },
   "publicSite": {
     "draftPreview": "Private preview. Draft",
@@ -184,6 +183,21 @@
     "waitlist": "Full. Waitlist available",
     "seeRoute": "See route",
     "book": "Book",
-    "comingSoon": "Coming soon"
+    "comingSoon": "Coming soon",
+    "to": "to",
+    "seoTitle": "{origin} to {destination} transfer",
+    "seoDescription": "Fixed price, clear pickup window and included legs from {origin} to {destination}.",
+    "faqTitle": "Frequently asked questions",
+    "faqPriceQ": "How much does it cost?",
+    "faqPriceA": "The price is fixed per person and shown before you book.",
+    "faqPickupQ": "How does pickup work?",
+    "faqPickupA": "You get a clear pickup window and the exact time before the trip.",
+    "faqLegsQ": "What is included?",
+    "faqLegsA": "Every leg shows whether it is included or not, with no surprises.",
+    "routeHeadline": "{origin} to {destination}, with no surprises.",
+    "routeDescription": "Fixed price per person. Clear pickup window. Waitlist when full.",
+    "van": "Van",
+    "boat": "Boat",
+    "comingSoonTraveller": "Traveller view. Coming soon"
   }
 }

@@ -313,4 +313,5 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+- **Seed é tarefa do GTM (Jair, 1 Jan 2027).** DEV não faz seed de operadores, rotas nem drafts. Exemplo real Rio Ilha Grande vive só em fixtures de teste (`e2e/fixtures-data/`), gated por `E2E_FIXTURES=1`, nunca na base nem em produção. Ao terminar trabalho, enviar para o chat GTM testar com visão do cliente.
 - **GTM screenshots (ferramenta interna, não feature do produto):** `node scripts/gtm-screenshots.mjs <client> <url>` gera PNG desktop + mobile 390x844 por cliente e reporta overflow e touch targets <44px. Achados GTM reforçam draft privado, van+barco, total completo, janela pickup visível e políticas antes do pagamento.

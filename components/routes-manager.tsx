@@ -9,9 +9,9 @@ export function RoutesManager() {
   const t = useTranslations("studio");
   const [site, setSite] = useState<Site | null>(null);
   const [routes, setRoutes] = useState<Route[]>([]);
-  const [origin, setOrigin] = useState("Rio de Janeiro");
-  const [destination, setDestination] = useState("Ilha Grande, Vila do Abraão");
-  const [price, setPrice] = useState("200");
+  const [origin, setOrigin] = useState("");
+  const [destination, setDestination] = useState("");
+  const [price, setPrice] = useState("");
   const [capacity, setCapacity] = useState("14");
   const [departure, setDeparture] = useState("");
   const [headline, setHeadline] = useState("");
@@ -27,18 +27,14 @@ export function RoutesManager() {
     setRoutes(rs ?? []);
   }
   useEffect(() => { const id = setTimeout(() => void load(), 0); return () => clearTimeout(id); }, []);
-  async function addRoute(seed = false) {
+  async function addRoute() {
     const sb = createClient(); if (!sb || !site) return;
-    const o = seed ? "Rio de Janeiro" : origin, d = seed ? "Ilha Grande, Vila do Abraão" : destination;
     const { error } = await sb.from("routes").insert({
-      site_id: site.id, slug: sanitizeSlug(`${o}-${d}`), origin: o, destination: d,
-      price_cents: Math.round(Number(seed ? 200 : price) * 100), currency: seed ? "BRL" : "EUR",
-      duration_minutes: seed ? 240 : null, pickup_window_minutes: seed ? 90 : 20, status: "published",
-      legs: seed ? [
-        { mode: "Van", from: "Rio de Janeiro", to: "Conceição de Jacareí", included: true },
-        { mode: "Barco", from: "Conceição de Jacareí", to: "Vila do Abraão", included: true },
-      ] : [{ mode: "Van", from: o, to: d, included: true }],
-      pickup_points: seed ? [{ name: "Zona Sul e Centro", window: "05:45–07:15" }, { name: "Zona Sul e Centro", window: "08:45–10:15" }] : [],
+      site_id: site.id, slug: sanitizeSlug(`${origin}-${destination}`), origin, destination,
+      price_cents: Math.round(Number(price) * 100), currency: "EUR",
+      duration_minutes: null, pickup_window_minutes: 20, status: "published",
+      legs: [{ mode: "Van", from: origin, to: destination, included: true }],
+      pickup_points: [],
     });
     setMsg(error ? t("routeError") : t("savedRoute")); if (!error) load();
   }
@@ -83,8 +79,7 @@ export function RoutesManager() {
           <label>{t("price")}<input className={input} inputMode="decimal" value={price} onChange={e => setPrice(e.target.value)} /></label>
         </div>
         <div className="mt-4 flex flex-wrap gap-3">
-          <button className={btn} onClick={() => addRoute(false)}>{t("addRoute")}</button>
-          <button className={btn} onClick={() => addRoute(true)}>{t("importSeed")}</button>
+          <button className={btn} onClick={addRoute}>{t("addRoute")}</button>
         </div>
         {msg && <p className="mt-3 font-medium">{msg}</p>}
         <ul className="mt-5 space-y-3">

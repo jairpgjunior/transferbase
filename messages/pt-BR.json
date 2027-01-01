@@ -55,7 +55,7 @@
     "pickupsCopy": "Rotas, pontos de encontro e janelas de 10–20 minutos.",
     "pickupsTitle": "Embarques claros",
     "subcopy": "Seu site de reservas de transfers turísticos. Sua marca, sua conta Stripe, pronto para qualquer cliente.",
-    "tryTraveller": "Veja a visão do viajante",
+    "tryTraveller": "Visão do viajante. Em breve",
     "mockWaitlistBadge": "Veículo lotado",
     "mockWaitlistSeat": "1 vaga abriu",
     "mockWaitlistCta": "Entrar na lista",
@@ -171,8 +171,7 @@
     "addDeparture": "Adicionar saída",
     "headline": "Título do site",
     "description": "Descrição do site",
-    "saveTexts": "Salvar textos",
-    "importSeed": "Importar rascunho Rio Ilha Grande"
+    "saveTexts": "Salvar textos"
   },
   "publicSite": {
     "draftPreview": "Prévia privada. Rascunho",
@@ -184,6 +183,21 @@
     "waitlist": "Lotado. Lista de espera disponível",
     "seeRoute": "Ver rota",
     "book": "Reservar",
-    "comingSoon": "Em breve"
+    "comingSoon": "Em breve",
+    "to": "para",
+    "seoTitle": "Transfer {origin} para {destination}",
+    "seoDescription": "Preço fixo, janela de pickup clara e trechos incluídos de {origin} para {destination}.",
+    "faqTitle": "Perguntas frequentes",
+    "faqPriceQ": "Quanto custa?",
+    "faqPriceA": "O preço é fixo por pessoa e aparece antes de reservar.",
+    "faqPickupQ": "Como funciona o pickup?",
+    "faqPickupA": "Recebe uma janela de pickup clara e a hora exata antes da viagem.",
+    "faqLegsQ": "O que está incluído?",
+    "faqLegsA": "Cada trecho mostra se está incluído ou não, sem surpresas.",
+    "routeHeadline": "{origin} para {destination}, sem surpresas.",
+    "routeDescription": "Preço fixo por pessoa. Janela de pickup clara. Lista de espera quando lota.",
+    "van": "Van",
+    "boat": "Barco",
+    "comingSoonTraveller": "Visão do viajante. Em breve"
   }
 }

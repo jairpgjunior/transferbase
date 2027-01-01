@@ -49,3 +49,9 @@ resultado esperado em cada passo. Vale neste ficheiro e no comentário da PR.
 - [ ] Abrir draft com token secreto. Esperado: prévia privada com van e barco.
 - [ ] Botão Reservar. Esperado: inativo em breve, sem 404.
 - [ ] Studio criar rota, saída com capacidade e publicar. Esperado: salvo com RLS owner.
+
+## Site público e rota SEO localizada (fixture Ilha Grande, sem seed)
+- [ ] Abrir `/en/s/easy-transfer/routes/rio-ilha-grande` em E2E. Esperado: tudo em inglês, Boat, FAQ em inglês, zero strings em português.
+- [ ] Abrir rota pt-BR e es. Esperado: copy completa no idioma, sem mistura.
+- [ ] Ver title, canonical, hreflang pt-BR en es x-default e JSON-LD Trip mais FAQPage. Esperado: presentes e localizados.
+- [ ] Confirmar base sem operadores seed. Esperado: só sites reais do Jair, seed é do GTM.

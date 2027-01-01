@@ -1,17 +1,32 @@
 import { expect, test } from "./fixtures";
-test("public site, route SEO page, draft secret, no broken traveller link", async ({ page }) => {
-  await page.goto("/");
-  await page.locator('a[href="/s/vagalume"]').first().click();
-  await page.waitForURL(/\/s\/vagalume/);
-  await expect(page.getByRole("heading", { name: /Vagalume|Porto/i }).first()).toBeVisible();
-  await expect(page.getByText(/76/)).toBeVisible();
-  await page.getByRole("link", { name: /Ver rota/i }).click();
-  await page.waitForURL(/routes\/porto-pinhao/);
-  await expect(page.getByText(/São Bento/).first()).toBeVisible();
-  await page.goto("/s/easy-transfer");
+test("Ilha Grande fixture route page is fully localized, SEO organized", async ({ page }) => {
+  await page.goto("/en/s/easy-transfer/routes/rio-ilha-grande");
+  await expect(page.getByRole("heading", { name: /Rio de Janeiro to Ilha Grande/ })).toBeVisible();
+  await expect(page.getByText(/Boat\. Conceição de Jacareí/)).toBeVisible();
+  await expect(page.getByText(/Frequently asked questions/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /Book\. Coming soon/ })).toBeDisabled();
+  const body = await page.locator("body").innerText();
+  expect(body).not.toMatch(/preço fixo|Barco|incluídos|lista de espera|Ver rota|Reservar|Perguntas frequentes/i);
+  await expect(page).toHaveTitle(/Rio de Janeiro to Ilha Grande.*transfer/i);
+  const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+  expect(canonical).toContain("/en/s/easy-transfer/routes/rio-ilha-grande");
+  for (const lang of ["pt-BR", "en", "es", "x-default"]) {
+    await expect(page.locator(`link[rel="alternate"][hreflang="${lang}"]`)).toHaveCount(1);
+  }
+  const ld = await page.locator('script[type="application/ld+json"]').innerText();
+  expect(ld).toContain("FAQPage");
+  expect(ld).toContain("Trip");
+
+  await page.goto("/s/easy-transfer/routes/rio-ilha-grande");
+  await expect(page.getByText(/preço fixo/i).first()).toBeVisible();
+  await expect(page.getByText(/Perguntas frequentes/)).toBeVisible();
+
+  await page.goto("/es/s/easy-transfer/routes/rio-ilha-grande");
+  await expect(page.getByText(/Precio fijo/i).first()).toBeVisible();
+  await expect(page.getByText(/Preguntas frecuentes/)).toBeVisible();
+  const esBody = await page.locator("body").innerText();
+  expect(esBody).not.toMatch(/Fixed price|Frequently asked/i);
+
+  await page.goto("/s/nao-existe");
   await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
-  await page.goto("/s/easy-transfer?draft=gtm-easy-transfer-preview");
-  await expect(page.getByText(/Easy Transfer Brazil/)).toBeVisible();
-  await expect(page.getByText(/Barco/)).toBeVisible();
-  await expect(page.getByRole("button", { name: /Reservar/ })).toBeDisabled();
 });

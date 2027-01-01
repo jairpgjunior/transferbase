@@ -1,6 +1,7 @@
 import { Link } from "@/i18n/navigation";
 import { formatPrice, seatsLeft, type PublicSite } from "@/lib/public-site";
 export function PublicSiteView({ site, locale, t }: { site: PublicSite; locale: string; t: Record<string,string> }) {
+  const faq = [[t.faqPriceQ,t.faqPriceA],[t.faqPickupQ,t.faqPickupA],[t.faqLegsQ,t.faqLegsA]];
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 py-10">
       <header className="rounded-[36px] p-8 text-white" style={{ background: site.brand_color }}>
@@ -30,6 +31,12 @@ export function PublicSiteView({ site, locale, t }: { site: PublicSite; locale: 
             </div>
           </article>
         ))}
+      </section>
+      <section className="rounded-[28px] bg-white p-6 shadow-sm">
+        <h2 className="text-2xl font-semibold">{t.faqTitle}</h2>
+        <div className="mt-4 space-y-4">
+          {faq.map(([q,a]) => <div key={q}><h3 className="font-semibold">{q}</h3><p className="text-muted-foreground">{a}</p></div>)}
+        </div>
       </section>
       <footer className="text-center text-sm text-muted-foreground">powered by transferbase</footer>
     </main>
