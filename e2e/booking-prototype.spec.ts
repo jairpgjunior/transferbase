@@ -99,7 +99,7 @@ test("booking A B C bottom nav, live summary, map, validation, waitlist, share U
 test("mobile switcher, touch targets, full addresses, map route", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/prototype/booking?variant=a&from=galeao&to=abraao&date=2027-06-12&time=07:00&pax=2");
-  await expect(page.getByText(/Av\. Vinte de Janeiro, s\/n, Terminal 2, Ilha do Governador, Rio de Janeiro/).first()).toBeVisible();
+  await expect(page.getByText(/Av\. Vinte de Janeiro, s\/n, Terminal 2, Ilha do Governador, Rio de Janeiro/).filter({visible:true}).first()).toBeVisible();
   await expect(page.getByTestId("route-line")).toBeVisible();
   const small = await page.evaluate(() => [...document.querySelectorAll("button,select,input,a")]
     .filter((el) => { const r = el.getBoundingClientRect(); const st = getComputedStyle(el);
@@ -112,4 +112,32 @@ test("mobile switcher, touch targets, full addresses, map route", async ({ page 
     return !(sw.right < buscar.left || sw.left > buscar.right || sw.bottom < buscar.top || sw.top > buscar.bottom);
   });
   expect(overlap).toBe(false);
+  // All 3 markers framed inside the map on mobile, route not cropped.
+  await page.goto("/prototype/booking?variant=a&from=copacabana&to=abraao&date=2027-06-12&time=07:00&pax=2");
+  await expect(page.getByTestId("route-line")).toBeVisible();
+  const framed = await page.evaluate(() => {
+    const svg = document.querySelector('svg[role="img"]')!.getBoundingClientRect();
+    return [...document.querySelectorAll('svg g[role="button"]')].map((g) => {
+      const r = g.getBoundingClientRect();
+      return r.left >= svg.left - 1 && r.right <= svg.right + 1 && r.top >= svg.top - 1 && r.bottom <= svg.bottom + 1;
+    });
+  });
+  expect(framed).toEqual([true, true, true]);
+  // Select options carry the complete address, date label is unambiguous.
+  const opt = await page.locator("#from option[value=copacabana]").innerText();
+  expect(opt).toContain("Av. Atlântica, 1702");
+  await expect(page.getByTestId("date-label")).toHaveText(/12 de jun\. de 2027/);
+  // C mobile: Continuar is clickable, not under summary or ABC bar.
+  await page.goto("/prototype/booking?variant=c&from=copacabana&to=abraao&date=2027-06-12&time=07:00&pax=2");
+  const cont = page.getByRole("button", { name: "Continuar" });
+  await expect(cont).toBeVisible();
+  const hit = await cont.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return { hit: top === el || el.contains(top), bottom: r.bottom, vh: innerHeight };
+  });
+  expect(hit.hit).toBe(true);
+  expect(hit.bottom).toBeLessThanOrEqual(hit.vh - 56);
+  await cont.click();
+  await expect(page.getByLabel(/Data/)).toBeVisible();
 });

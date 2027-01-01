@@ -27,7 +27,7 @@ export function PublicSiteView({ site, locale, t }: { site: PublicSite; locale: 
             ))}
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href={`/s/${site.slug}/routes/${r.slug}`} className="inline-flex min-h-11 items-center rounded-full border border-input px-5 py-3 font-semibold">{t.seeRoute}</Link>
-              <Link href={`/prototype/booking?variant=a&from=copacabana&to=abraao&date=2027-06-12&time=07%3A00&pax=2`} className="inline-flex min-h-11 items-center rounded-full px-5 py-3 font-semibold text-white" style={{ background: site.brand_color }}>{t.book}</Link>
+              <Link href={`/prototype/booking?variant=a&from=copacabana&to=abraao&date=2027-06-12&time=07%3A00&pax=2&operator=${encodeURIComponent(site.company_name)}&price=${r.price_cents/100}${r.pickup_points[0]?.window ? `&window=${encodeURIComponent(r.pickup_points[0].window)}` : ""}`} className="inline-flex min-h-11 items-center rounded-full px-5 py-3 font-semibold text-white" style={{ background: site.brand_color }}>{t.book}</Link>
             </div>
           </article>
         ))}
