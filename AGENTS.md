@@ -131,6 +131,7 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 - **Comentários Vercel (Jair, 1 Jan 2027):** verificar sempre os comentários
   (toolbar threads via MCP Vercel) e responder começando com `By muse:`.
   Polling de hora em hora (não há webhook de comentários na Vercel).
+- **Vercel CLI** instalada em `~/workspace/tools/node_modules/.bin/vercel` — usar CLI para evitar prompts de autorização (login pendente do Jair).
 
 ## Testes E2E + QA no PR (Jair, 1 Jan 2027) — obrigatório
 - **Antes de entregar qualquer preview ao Jair**, correr Playwright E2E
