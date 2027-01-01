@@ -58,10 +58,10 @@ export function LocaleSwitcher() {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label="Idioma / Language / Idioma"
-        className="flex cursor-pointer items-center gap-2 rounded-full bg-white px-3 py-2 text-sm font-bold shadow-sm transition hover:shadow focus-visible:outline-2 focus-visible:outline-accent"
+        className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-white px-2.5 py-2 text-sm font-bold whitespace-nowrap shadow-sm transition hover:shadow focus-visible:outline-2 focus-visible:outline-accent sm:gap-2 sm:px-3"
       >
         <Flag code={current.code} />
-        <span>{current.label}</span>
+        <span className="hidden sm:inline">{current.label}</span>
         <ChevronDown className="size-4 opacity-60" aria-hidden="true" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-44 rounded-2xl p-1.5">
