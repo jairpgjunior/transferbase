@@ -94,8 +94,18 @@ function LocaleSwitcherInner() {
 }
 
 export function LocaleSwitcher() {
+  const locale = useLocale();
+  const current = LOCALES.find((l) => l.code === locale) ?? LOCALES[0];
   return (
-    <Suspense fallback={null}>
+    <Suspense
+      fallback={
+        <span className="flex items-center gap-2 rounded-full bg-white px-3 py-2 text-sm font-bold shadow-sm">
+          <Flag code={current.code} />
+          <span>{current.label}</span>
+          <ChevronDown className="size-4 opacity-60" aria-hidden="true" />
+        </span>
+      }
+    >
       <LocaleSwitcherInner />
     </Suspense>
   );

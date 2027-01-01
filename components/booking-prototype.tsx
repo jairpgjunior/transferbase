@@ -76,13 +76,13 @@ function RouteMap({from,to,labels,highlight,onSelect}:{from:Point;to:Point;label
   const tiles:{x:number;y:number}[]=[];
   for(let tx=Math.floor(minX/256);tx<=Math.floor((minX+spanX)/256);tx++)
     for(let ty=Math.floor(minY/256);ty<=Math.floor((minY+spanY)/256);ty++) tiles.push({x:tx,y:ty});
-  const pin=(p:{x:number;y:number},color:string,point:Point)=>(<g key={point.id} role="button" aria-label={`${point.label}. ${point.address}`} tabIndex={0} onClick={()=>onSelect(point.id)} onKeyDown={e=>{if(e.key==="Enter")onSelect(point.id);}} className="cursor-pointer"><circle cx={p.x} cy={p.y} r={(highlight===point.id?1700:1050)*scale} fill={color} stroke={highlight===point.id?"#17191F":"#fff"} strokeWidth={(highlight===point.id?620:340)*scale}/><title>{point.label}. {point.address}</title></g>);
+  const pin=(p:{x:number;y:number},color:string,point:Point)=>(<g key={point.id} role="button" aria-label={`${point.label}. ${point.address}`} tabIndex={0} onClick={()=>onSelect(point.id)} onKeyDown={e=>{if(e.key==="Enter")onSelect(point.id);}} className="cursor-pointer"><circle cx={p.x} cy={p.y} r={(highlight===point.id?300:210)*scale} fill={color} stroke={highlight===point.id?"#17191F":"#fff"} strokeWidth={(highlight===point.id?110:70)*scale}/><title>{point.label}. {point.address}</title></g>);
   const popup=points[ids.indexOf(highlight)];
   const controlBtn="flex h-10 w-10 items-center justify-center rounded-full bg-white text-lg font-bold shadow-md transition hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-40";
   return <div className="relative">
     <svg role="img" aria-label={labels.route} viewBox={`${minX} ${minY} ${spanX} ${spanY}`} className="h-[320px] w-full bg-[#E4ECEA] transition-all duration-500 md:h-[380px]" preserveAspectRatio="xMidYMid slice">
       {!tileError && tiles.map(tl=><image key={`${zoom}-${tl.x}-${tl.y}`} href={`https://tile.openstreetmap.org/${zoom}/${tl.x}/${tl.y}.png`} x={tl.x*256} y={tl.y*256} width={256} height={256} onError={()=>{if(mountedRef.current)setTileError(true);}}/>)}
-      <polyline points={pts.map(p=>`${p.x},${p.y}`).join(" ")} fill="none" stroke="#0B6FC2" strokeWidth={650*scale} strokeLinejoin="round" strokeDasharray={`${1700*scale} ${850*scale}`}/>
+      <polyline points={pts.map(p=>`${p.x},${p.y}`).join(" ")} fill="none" stroke="#0B6FC2" strokeWidth={110*scale} strokeLinejoin="round" strokeDasharray={`${420*scale} ${240*scale}`}/>
       {pin(pts[0],"#0B6FC2",from)}{pin(pts[1],"#B4460F",PIER)}{pin(pts[2],"#0F766E",to)}
     </svg>
     <div className="absolute right-3 top-3 flex flex-col gap-2">
