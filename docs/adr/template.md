@@ -18,20 +18,14 @@ com referência entre parênteses (ficheiro, tabela ou rota do endpoint).
 Nunca participante vago tipo "operators e sites".
 
 ### Sequência (atores, módulos, tabelas, serviços externos)
-```mermaid
-sequenceDiagram
-  actor V as Viajante
-  box rgb(255,243,205) Alterado
-    participant Page as Página (app/[locale]/page.tsx)
-  end
-  box rgb(200,230,201) Novo
-    participant Table as bookings (tabela bookings)
-    participant Ext as Stripe (POST /v1/checkout/sessions)
-  end
-  V->>Page: ação
-  Page->>Table: insert
-  Page->>Ext: chamada
-```
+Diagrama de sequência verdadeiro. Nunca flowchart como substituto. Sem boxes
+de agrupamento. Os participantes em si têm a cor. Como o Mermaid
+sequenceDiagram não colore participantes individualmente, gerar SVG em
+`docs/diagrams/` com caixas de participante coloridas (verde novo, laranja
+alterado, vermelho removido, neutro existente), lifelines e setas ordenadas.
+Embutir a imagem no PR ou ADR.
+
+![Sequência](docs/diagrams/exemplo-sequencia.svg)
 
 ### Base de dados (ER)
 ```mermaid
