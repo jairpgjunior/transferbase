@@ -1,22 +1,22 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Transferbase logo — steering wheel, chosen by Jair 1 Jan 2027 from his
- * reference image (original SVG drawn here): SINGLE COLOUR blue accent
- * (white on dark/photo), thick outer ring, three spokes (left/right/bottom)
- * with rounded corners/joins everywhere, solid filled hub — NO centre
- * circle/hole, so it never reads as a pokeball. Bold geometry, readable at
- * 16px (favicon/thumbnail). Wordmark: "transfer" ink/white, "base"
- * accent/light-blue. Same mark in app/icon.svg for consistency.
+ * Transferbase logo — steering-wheel option 6 "Tile", chosen by Jair
+ * 1 Jan 2027 from the refined wheel variations in /prototype/logo:
+ * white wheel on blue accent rounded-square tile, thick ring, three
+ * spokes (left/right/bottom), rounded corners/joins everywhere, solid
+ * hub — NO centre circle/hole, so it never reads as a pokeball. The tile
+ * is kept on every background (light/dark/photo) for consistency; `tone`
+ * is retained for API compatibility and no longer changes the mark.
+ * Wordmark: "transfer" ink/white, "base" accent/light-blue. Same tile in
+ * app/icon.svg (favicon) for consistency.
  */
 export function LogoMark({
   className,
-  tone = "color",
 }: {
   className?: string;
   tone?: "color" | "white";
 }) {
-  const color = tone === "white" ? "#FFFFFF" : "#0B6FC2";
   return (
     <svg
       viewBox="0 0 48 48"
@@ -24,19 +24,20 @@ export function LogoMark({
       aria-hidden="true"
       className={cn("size-10 shrink-0", className)}
     >
+      <rect x="2" y="2" width="44" height="44" rx="13" fill="#0B6FC2" />
       <g
         fill="none"
-        stroke={color}
-        strokeWidth="7"
+        stroke="#FFFFFF"
         strokeLinecap="round"
         strokeLinejoin="round"
+        transform="translate(24 24) scale(0.78) translate(-24 -24)"
       >
-        <circle cx="24" cy="24" r="18.5" />
-        <path d="M24 24 H6.5" />
-        <path d="M24 24 H41.5" />
-        <path d="M24 24 V41.5" />
+        <circle cx="24" cy="24" r="19.5" strokeWidth="6.5" />
+        <path d="M24 24 H5" strokeWidth="6" />
+        <path d="M24 24 H43" strokeWidth="6" />
+        <path d="M24 24 V43" strokeWidth="6" />
       </g>
-      <circle cx="24" cy="24" r="6.5" fill={color} />
+      <circle cx="24" cy="24" r="4.7" fill="#FFFFFF" />
     </svg>
   );
 }

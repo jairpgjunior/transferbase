@@ -58,12 +58,13 @@ cooldown, trocar e-mail, estados loading/erro/sucesso com motion.
 - Wordmark: "transfer" ink / "base" accent (sobre foto/dark: "transfer"
   branco / "base" `#7FC1EE`), via `Logo` em `components/logo.tsx`. Nunca
   recriar o wordmark em texto solto.
-- **Ícone/mark escolhido (Jair, 1 Jan 2027): volante (steering wheel)
-  single color azul** accent (branco sobre dark/foto), aro grosso, 3 raios
-  (esquerda/direita/baixo) com **cantos arredondados** em todas as junções e
-  **sem círculo central** — cubo sólido, nunca parecer uma pokebola.
-  Rejeitados: rota com pontos pequenos (ilegível thumbnail/favicon) e a
-  variante 6 "Base". As 6 opções exploradas ficam em `/prototype/logo`.
+- **Ícone/mark escolhido (Jair, 1 Jan 2027): volante opção 6 "Tile"** —
+  volante branco sobre tile azul accent de cantos arredondados, aro grosso,
+  3 raios (esquerda/direita/baixo), **cantos arredondados** em todas as
+  junções e **sem círculo central** — cubo sólido, nunca parecer uma
+  pokebola. O tile mantém-se em todos os fundos (claro/dark/foto).
+  Rejeitados: rota com pontos pequenos, variante 6 "Base" e o primeiro
+  volante solto ("ficou feio"). Explorações ficam em `/prototype/logo`.
 - **Regra de legibilidade:** o mark tem de ler-se a **16px** (favicon/aba do
   browser) e em thumbnail — traço mínimo 6/48 (≈2px a 16px), pontos com
   raio ≥5/48, sem tracejados nem detalhe fino. Testar sempre 96/48/32/16px
@@ -97,7 +98,6 @@ licenciada (Unsplash/Pexels) — registar crédito/licença ao trocar.
 - `prefers-reduced-motion` desliga tudo, sempre. Motion nunca bloqueia
   leitura, foco ou toque (alvos ≥48px intactos).
 
-- Logo v2 (1 Jan 2027): primeiro volante aplicado foi rejeitado pelo Jair
-  ("ficou feio"); 6 variações refinadas de volante em `/prototype/logo`
-  (clássico/slim/aberto/sport/geométrico/tile), single color azul, cantos
-  arredondados, sem círculo central. Atual fica na app até ele escolher.
+- Logo v2 (1 Jan 2027): primeiro volante rejeitado ("ficou feio"); das 6
+  variações refinadas em `/prototype/logo` o Jair escolheu a **opção 6
+  Tile**, aplicada em logo + favicon (`app/icon.svg`).

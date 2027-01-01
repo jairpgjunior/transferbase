@@ -15,7 +15,7 @@ const COPY = {
     title: "Protótipo — logo / ícone",
     intro:
       "6 variações de volante refinadas: single color azul, cantos arredondados, sem círculo central. Cada opção a 96/48/32/16px, fundo claro/escuro/accent, aba do browser e thumbnail. Escolhe uma — aplico no login, landing e favicon.",
-    current: "Atual na app (rejeitado — \"ficou feio\", 1 jan 2027), fica até escolheres",
+    current: "Atual na app — opção 6 Tile, escolhida e aplicada (1 jan 2027)",
     chosen: "✓ Escolhida (1 jan 2027)",
     sizes: "Tamanhos",
     backgrounds: "Fundos",
@@ -31,7 +31,7 @@ const COPY = {
     title: "Prototype — logo / icon",
     intro:
       "6 refined steering-wheel variations: single-colour blue, rounded corners, no centre circle. Each at 96/48/32/16px, light/dark/accent backgrounds, browser tab and thumbnail. Pick one — it goes into login, landing and favicon.",
-    current: "Currently in app (rejected — \"ficou feio\", 1 Jan 2027), stays until you choose",
+    current: "Currently in app — option 6 Tile, chosen and applied (1 Jan 2027)",
     chosen: "✓ Chosen (1 Jan 2027)",
     sizes: "Sizes",
     backgrounds: "Backgrounds",
@@ -98,6 +98,11 @@ export default async function LogoPrototypePage({
               >
                 <h2 className="flex flex-wrap items-center gap-2 text-xl font-bold tracking-[-0.01em]">
                   {locale === "en" ? option.nameEn : option.namePt}
+                  {option.id === "wheel-6-tile" ? (
+                    <span className="rounded-full bg-[#E3F4EA] px-2.5 py-1 text-xs font-semibold text-[#1B6B3A]">
+                      {t.chosen}
+                    </span>
+                  ) : null}
                 </h2>
                 <p className="mt-1 min-h-10 text-sm leading-snug text-[#555C69]">
                   {locale === "en" ? option.rationaleEn : option.rationalePt}
