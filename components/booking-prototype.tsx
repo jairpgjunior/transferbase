@@ -100,9 +100,37 @@ function RouteMap({from,to,labels,highlight,onSelect}:{from:Point;to:Point;label
   </div>;
 }
 
+/**
+ * Deterministic money/date formatting. Intl output differs between the
+ * Node ICU on the server and Chromium ICU on the client (e.g. the space
+ * after R$ in pt-BR), which caused React hydration error #418 in CI.
+ */
+const WEEKDAYS = {
+  "pt-BR": ["dom.","seg.","ter.","qua.","qui.","sex.","sáb."],
+  en: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
+  es: ["dom","lun","mar","mié","jue","vie","sáb"],
+} as const;
+const MONTHS = {
+  "pt-BR": ["jan.","fev.","mar.","abr.","mai.","jun.","jul.","ago.","set.","out.","nov.","dez."],
+  en: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+  es: ["ene","feb","mar","abr","may","jun","jul","ago","sept","oct","nov","dic"],
+} as const;
+function formatMoney(locale:string,v:number){
+  const sep=locale==="en" ? "," : ".";
+  const grouped=String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,sep);
+  return locale==="en" ? `R$${grouped}` : locale==="es" ? `${grouped} BRL` : `R$ ${grouped}`;
+}
+function formatDate(locale:string,iso:string){
+  const [y,m,d]=iso.split("-").map(Number);
+  const weekday=new Date(Date.UTC(y,m-1,d)).getUTCDay();
+  const loc=(locale==="en"||locale==="es" ? locale : "pt-BR") as keyof typeof WEEKDAYS;
+  if(loc==="en") return `${WEEKDAYS.en[weekday]}, ${MONTHS.en[m-1]} ${d}, ${y}`;
+  if(loc==="es") return `${WEEKDAYS.es[weekday]}, ${d} ${MONTHS.es[m-1]} ${y}`;
+  return `${WEEKDAYS["pt-BR"][weekday]}, ${d} de ${MONTHS["pt-BR"][m-1]} de ${y}`;
+}
+
 export function BookingPrototype({locale,initial}:{locale:string;initial?:Record<string,string|undefined>}) {
   const t = COPY[locale as keyof typeof COPY] ?? COPY["pt-BR"];
-  const intlLocale = locale==="en" ? "en-US" : locale==="es" ? "es-ES" : "pt-BR";
   const [sel,setSel]=useState<Sel>(()=>validSel(initial??{}));
   const [copied,setCopied]=useState<"idle"|"ok"|"fail">("idle");
   const [done,setDone]=useState(false);
@@ -120,14 +148,13 @@ export function BookingPrototype({locale,initial}:{locale:string;initial?:Record
   const unit=PRICE+fromPoint.surcharge;
   const total=unit*sel.pax+BAG_PRICE*sel.bags;
   const waitlist=selected.seats===0;
-  const today=new Date(); today.setHours(0,0,0,0);
-  const dateObj=new Date(`${sel.date}T00:00:00`);
-  const pastDate=!sel.date || Number.isNaN(dateObj.getTime()) || dateObj<today;
+  const todayStr=new Date().toISOString().slice(0,10);
+  const pastDate=!sel.date || sel.date<todayStr;
   const overCapacity=selected.seats>0 && sel.pax>selected.seats;
   const minPax=sel.pax<1;
   const invalid=pastDate||overCapacity||minPax;
-  const money=(v:number)=>new Intl.NumberFormat(intlLocale,{style:"currency",currency:"BRL",maximumFractionDigits:0}).format(v);
-  const dateLabel=pastDate && !sel.date ? "" : new Intl.DateTimeFormat(intlLocale,{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(`${sel.date || DEFAULTS.date}T12:00:00Z`));
+  const money=(v:number)=>formatMoney(locale,v);
+  const dateLabel=pastDate && !sel.date ? "" : formatDate(locale,sel.date || DEFAULTS.date);
   const windowLabel=`${selected.windowStart} ${t.windowSep} ${selected.windowEnd}`;
   const durationLabel=`${selected.durationStart} ${t.windowSep} ${selected.durationEnd}`;
 
@@ -174,7 +201,7 @@ export function BookingPrototype({locale,initial}:{locale:string;initial?:Record
       </>}
       {showWhen && <>
         <div className={field}><label className={label} htmlFor="date">{t.date}</label>
-          <input id="date" type="date" min={today.toISOString().slice(0,10)} aria-invalid={pastDate} className={control} value={sel.date} onChange={e=>update({date:e.target.value})}/></div>
+          <input id="date" type="date" min={todayStr} aria-invalid={pastDate} className={control} value={sel.date} onChange={e=>update({date:e.target.value})}/></div>
         {variant!=="b" && <div className={field}><label className={label} htmlFor="time">{t.time}</label>
           <select id="time" className={control} value={sel.time} onChange={e=>update({time:e.target.value})}>{TIMES.map(x=><option key={x.time} value={x.time}>{x.time}{x.seats===0?` · ${t.waitlist}`:` · ${x.seats} ${t.seats}`}</option>)}</select></div>}
         <div className={field}><label className={label} htmlFor="pax">{t.pax}</label>
