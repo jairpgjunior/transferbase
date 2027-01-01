@@ -498,9 +498,7 @@ export function BrandSetup() {
                   <path d="M0 292 C70 262 120 316 190 292 C240 276 272 296 300 284 L300 380 L0 380 Z" fill="#0B6FC2" opacity="0.55" />
                   <path d="M18 188 H282 M34 224 H266 M52 258 H248" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" opacity="0.5" />
                 </svg>
-                <span className="absolute top-3 left-3 rounded-full bg-white/85 px-3 py-1 text-[11px] font-bold text-muted-foreground">
-                  {t("previewRoute")}
-                </span>
+                
                 <div className="absolute right-2.5 bottom-2.5 left-2.5 flex flex-col gap-2.5 rounded-[20px] bg-white p-3.5">
                   <span className="font-bold">{t("previewRoute")}</span>
                   <span
