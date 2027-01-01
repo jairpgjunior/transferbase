@@ -72,13 +72,13 @@ test("booking A B C bottom nav, live summary, map, validation, waitlist, share U
   await expect(page.getByLabel("De onde")).toHaveValue("ipanema", { timeout: 15_000 });
 
   // B: time cards only, no duplicate time dropdown.
-  await page.getByRole("navigation", { name: "Variants" }).getByRole("button", { name: "B" }).click();
+  await page.getByRole("navigation", { name: "Variants" }).filter({ visible: true }).getByRole("button", { name: "B" }).click();
   await expect(page.getByRole("combobox", { name: "Horário" })).toHaveCount(0);
   await page.getByRole("button", { name: /07:00/ }).click();
   await expect(page.getByText(/Sinal de 50%/)).toBeVisible();
 
   // C: functional steps gate fields and advance.
-  await page.getByRole("navigation", { name: "Variants" }).getByRole("button", { name: "C" }).click();
+  await page.getByRole("navigation", { name: "Variants" }).filter({ visible: true }).getByRole("button", { name: "C" }).click();
   await expect(page.getByLabel("De onde")).toBeVisible();
   await expect(page.getByLabel("Data").filter({ visible: true })).toHaveCount(0);
   await page.getByRole("button", { name: "Continuar" }).click();
@@ -87,7 +87,7 @@ test("booking A B C bottom nav, live summary, map, validation, waitlist, share U
   await expect(page.getByText(/revisar e reservar/i).filter({ visible: true }).first()).toBeVisible();
   await page.getByRole("button", { name: "Voltar" }).click();
   await expect(page.getByLabel("Data")).toBeVisible();
-  await page.getByRole("navigation", { name: "Variants" }).getByRole("button", { name: "A" }).click();
+  await page.getByRole("navigation", { name: "Variants" }).filter({ visible: true }).getByRole("button", { name: "A" }).click();
 
   // Galeão flight field, surcharge, complete address.
   await page.getByLabel("De onde").selectOption("galeao");
