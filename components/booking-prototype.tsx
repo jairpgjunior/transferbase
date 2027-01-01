@@ -118,7 +118,7 @@ const MONTHS = {
 function formatMoney(locale:string,v:number){
   const sep=locale==="en" ? "," : ".";
   const grouped=String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,sep);
-  return locale==="en" ? `R$${grouped}` : locale==="es" ? `${grouped} BRL` : `R$ ${grouped}`;
+  return locale==="en" ? `R$${grouped}` : locale==="es" ? `${grouped} R$` : `R$ ${grouped}`;
 }
 function formatDate(locale:string,iso:string){
   const [y,m,d]=iso.split("-").map(Number);

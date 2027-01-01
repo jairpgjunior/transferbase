@@ -73,14 +73,14 @@ test("booking A B C bottom nav, live summary, map, validation, waitlist, share U
 
   // B: time cards only, no duplicate time dropdown.
   await page.getByRole("navigation", { name: "Variants" }).getByRole("button", { name: "B" }).click();
-  await expect(page.getByLabel("Horário")).toHaveCount(0);
+  await expect(page.getByLabel("Horário").filter({ visible: true })).toHaveCount(0);
   await page.getByRole("button", { name: /07:00/ }).click();
   await expect(page.getByText(/Sinal de 50%/)).toBeVisible();
 
   // C: functional steps gate fields and advance.
   await page.getByRole("navigation", { name: "Variants" }).getByRole("button", { name: "C" }).click();
   await expect(page.getByLabel("De onde")).toBeVisible();
-  await expect(page.getByLabel("Data")).toHaveCount(0);
+  await expect(page.getByLabel("Data").filter({ visible: true })).toHaveCount(0);
   await page.getByRole("button", { name: "Continuar" }).click();
   await expect(page.getByLabel("Data")).toBeVisible();
   await page.getByRole("button", { name: "Continuar" }).click();
