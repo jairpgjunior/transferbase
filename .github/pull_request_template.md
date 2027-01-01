@@ -2,10 +2,15 @@
 <!-- Link do preview Vercel atual. Atualizar a cada push relevante. -->
 Preview:
 
+## Roteiro de teste
+<!-- Link obrigatório para docs/qa/roteiro.md. Checklist - [ ] por passo,
+com resultado esperado em cada passo. -->
+Roteiro: docs/qa/roteiro.md
+
 ## Validação manual (Jair)
-1.
-2.
-3.
+- [ ] Passo 1. Esperado:
+- [ ] Passo 2. Esperado:
+- [ ] Passo 3. Esperado:
 
 ## Arquitetura. Validação do Jair
 <!-- Decisões high level discutidas e validadas com o Jair antes de implementar.
@@ -27,7 +32,7 @@ Sintaxe e render validados antes de publicar. -->
 ## QA
 <!-- Testes exatos, features para QA, edge cases. Screenshots desktop e
 mobile atuais apenas. Apagar imagens QA anteriores substituídas. -->
-- Unit:
-- E2E:
-- Lint, typecheck, build:
-- Consola:
+- [ ] Unit. Comando e contagem:
+- [ ] E2E desktop + mobile, cliques reais. Comando e contagem:
+- [ ] Lint, typecheck, build. Comandos:
+- [ ] Consola zero erros. Esperado: sem console.error nem pageerror.

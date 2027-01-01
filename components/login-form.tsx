@@ -32,7 +32,8 @@ import { safeNext } from "@/lib/auth/session";
 import { Link } from "@/i18n/navigation"; // TODO(issue #20): + useRouter
 
 type Step = "identifier" | "sent"; // TODO(issue #20): | "otp"
-type Status = "idle" | "loading" | "error" | "success";
+type Status = "idle" | "error" | "success";
+type PendingMethod = "email" | "google" | "resend" | null;
 
 const RESEND_COOLDOWN_S = 30;
 
@@ -57,8 +58,13 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
   const [identifierInput, setIdentifierInput] = useState("");
   const [identifier, setIdentifier] = useState<Identifier | null>(null);
   // TODO(issue #20): const [code, setCode] = useState("");
-  const [status, setStatus] = useState<Status>("idle");
-  const [errorKey, setErrorKey] = useState<string>("error");
+  const [status, setStatus] = useState<Status>(
+    searchParams.get("error") === "callback" ? "error" : "idle",
+  );
+  const [pending, setPending] = useState<PendingMethod>(null);
+  const [errorKey, setErrorKey] = useState<string>(
+    searchParams.get("error") === "callback" ? "callbackError" : "error",
+  );
   const [cooldown, setCooldown] = useState(0);
   const supabase = createClient();
 
@@ -71,6 +77,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
   function fail(key: string) {
     setErrorKey(key);
     setStatus("error");
+    setPending(null);
   }
 
   // TODO(issue #20): OTP success handler.
@@ -101,11 +108,11 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
     const parsed = parseIdentifier(identifierInput);
     if (!parsed || parsed.kind !== "email")
       return fail("invalidIdentifier");
-    setStatus("loading");
+    setPending("email");
     if (await sendLink(parsed)) {
       setIdentifier(parsed);
       setStep("sent");
-      setStatus("idle");
+      setPending(null);
     }
   }
 
@@ -126,13 +133,13 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
 
   async function onResend() {
     if (!identifier || cooldown > 0) return;
-    setStatus("loading");
-    if (await sendLink(identifier)) setStatus("idle");
+    setPending("resend");
+    if (await sendLink(identifier)) setPending(null);
   }
 
   async function onGoogle() {
     if (!supabase) return;
-    setStatus("loading");
+    setPending("google");
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
@@ -193,11 +200,13 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
         type="button"
         variant="outline"
         onClick={onGoogle}
-        disabled={status === "loading"}
+        disabled={pending !== null}
+        aria-busy={pending === "google"}
+        data-pending={pending === "google" || undefined}
         className="tb-press h-14 rounded-[28px] bg-white text-[16px] font-bold"
       >
         <GoogleIcon />
-        {t("google")}
+        {pending === "google" ? t("googleLoading") : t("google")}
       </Button>
     </>
   );
@@ -216,7 +225,8 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
               <button
                 type="button"
                 onClick={onResend}
-                disabled={cooldown > 0 || status === "loading"}
+                disabled={cooldown > 0 || pending !== null}
+                aria-busy={pending === "resend"}
                 className="font-bold text-accent disabled:text-muted-foreground"
               >
                 {cooldown > 0 ? t("resendIn", { seconds: cooldown }) : t("resend")}
@@ -225,7 +235,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
                 type="button"
                 onClick={() => {
                   setStep("identifier");
-                  setStatus("idle");
+                  setPending(null);
                 }}
                 className="underline underline-offset-4"
               >
@@ -278,7 +288,8 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
 //               <button
 //                 type="button"
 //                 onClick={onResend}
-//                 disabled={cooldown > 0 || status === "loading"}
+//                 disabled={cooldown > 0 || pending !== null}
+//                 aria-busy={pending === "resend"}
 //                 className="font-bold text-accent disabled:text-muted-foreground"
 //               >
 //                 {cooldown > 0 ? t("resendIn", { seconds: cooldown }) : t("resend")}
@@ -328,10 +339,11 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
         <Field>
           <Button
             type="submit"
-            disabled={status === "loading"}
+            disabled={pending !== null}
+            aria-busy={pending === "email"}
             className="tb-press h-14 rounded-[28px] bg-accent text-[17px] font-bold text-white hover:bg-accent/90"
           >
-            {status === "loading" ? t("sendingCode") : t("sendCode")}
+            {pending === "email" ? t("sendingCode") : t("sendCode")}
           </Button>
           {googleButton}
           <FieldDescription className="flex items-center justify-end">

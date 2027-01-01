@@ -137,8 +137,14 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   pelo Jair; testar o fluxo.
 - **Redirect pós-login fica na origem atual** (preview ou produção): código usa
   `window.location.origin` em `emailRedirectTo`/`redirectTo`. Se cair sempre em
-  produção, é a allow list do Supabase Auth: manter `https://**-jair-juniors-projects.vercel.app/auth/callback`
-  (wildcard `**` para aliases de preview com hífens) mais produção e localhost.
+  produção, é a allow list do Supabase Auth. O glob casa a URL inteira e o
+  callback leva query `?next=/studio`, por isso o padrão tem de terminar em
+  `/**`. Padrão exato `/auth/callback` não casa com a query e cai no Site URL
+  de produção (verificado nos docs Supabase, 1 Jan 2027). Allow list:
+  `https://transferbase-blue.vercel.app/**`,
+  `https://transferbase-*-jair-juniors-projects.vercel.app/**`,
+  `https://transferbase-git-*-jair-juniors-projects.vercel.app/**`,
+  `http://localhost:3000/**`. `*` casa um label do host, `**` casa path e query.
   E2E crítico afirma origem atual e nunca produção.
 
 ## Skills — quando usar cada uma
@@ -234,6 +240,10 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 - **Destaque em screenshot seletivo:** outline nos elementos só em passos
   críticos ou falhas — nem sempre (tempo/tokens).
 - **CI gate (Jair, 1 Jan 2027):** `.github/workflows/ci.yml` corre lint/typecheck/unit/build + Playwright E2E em cada PR e push para main, sem secrets (env mock); relatório Playwright como artifact em falha. Branch protection a exigir estes checks pode precisar de ativação do Jair nas settings.
+- **Roteiro é checklist (Jair, 1 Jan 2027):** `docs/qa/roteiro.md` e o
+  comentário da PR usam `- [ ]` por passo, com resultado esperado em cada
+  passo. PR inclui link do roteiro, preview, checklist manual, comandos e
+  contagens exatas dos testes automatizados e só screenshots atuais.
 - **Roteiro + dados de teste:** seguir `docs/qa/roteiro.md` em cada fatia;
   usuário de teste `qa+transferbase@example.com` pode ser mantido, dados de
   teste apagados no fim da corrida; criação real do usuário só via Dashboard/

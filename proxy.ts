@@ -1,6 +1,6 @@
 import createMiddleware from "next-intl/middleware";
 import { createServerClient } from "@supabase/ssr";
-import { NextResponse, type NextRequest } from "next/server";
+import type { NextRequest } from "next/server";
 import { routing } from "./i18n/routing";
 import { supabaseEnv } from "./lib/supabase/env";
 
@@ -11,11 +11,15 @@ const intlMiddleware = createMiddleware(routing);
  * every request and write the refreshed cookies to the response, combined
  * with the next-intl locale middleware. Without this the access token
  * expires and the user is forced to sign in again.
+ *
+ * /auth/* is excluded from the matcher on purpose: running getUser() in
+ * the proxy before the callback exchanges the PKCE code can clear the
+ * code-verifier/session cookies and overwrite the callback response
+ * cookies, which broke sign-in on previews (Jair, 1 Jan 2027). The
+ * callback route handler sets the session cookies itself.
  */
 export default async function proxy(request: NextRequest) {
-  const response = request.nextUrl.pathname.startsWith("/auth/")
-    ? NextResponse.next({ request })
-    : intlMiddleware(request);
+  const response = intlMiddleware(request);
   const env = supabaseEnv();
   if (!env) return response;
 
@@ -43,5 +47,5 @@ export default async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: "/((?!api|_next|_vercel|.*\\..*).*)",
+  matcher: "/((?!api|auth|_next|_vercel|.*\\..*).*)",
 };

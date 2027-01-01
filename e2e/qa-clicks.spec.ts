@@ -102,14 +102,43 @@ test.describe("integration + contract (Supabase Auth mocks)", () => {
     expect(authorizeUrl).not.toContain("transferbase-blue.vercel.app");
   });
 
-  test("callback contract: no code -> dashboard; bad next -> dashboard (no open redirect)", async ({ page }) => {
+  test("callback contract: failure surfaces on login, destination kept, no open redirect", async ({ page }) => {
     await page.route("**/auth/v1/**", async (r) => r.fulfill({ status: 401, contentType: "application/json", body: '{"msg":"no session"}' }));
-    await page.goto("/auth/callback");
-    await expect(page).toHaveURL(/\/dashboard$/);
-    await page.goto("/auth/callback?next=https://evil.example.com");
-    await expect(page).toHaveURL(/\/dashboard$/);
     await page.goto("/auth/callback?next=/studio");
-    await expect(page).toHaveURL(/\/login\?next=%2Fstudio$/); // studio exists, signed-out keeps destination, no 404
+    await expect(page).toHaveURL(/\/login\?error=callback&next=%2Fstudio$/);
+    await expect(page.getByRole("alert")).toContainText("Não foi possível concluir o login");
+    await page.goto("/auth/callback?next=https://evil.example.com");
+    await expect(page).toHaveURL(/\/login\?error=callback&next=%2Fdashboard$/);
+    await page.goto("/auth/callback?error=access_denied&next=/studio");
+    await expect(page).toHaveURL(/\/login\?error=callback&next=%2Fstudio$/);
+  });
+
+  test("loading is per method: Google click does not load the email button", async ({ page }) => {
+    await page.route("**/auth/v1/authorize*", async (route) => {
+      await new Promise((r) => setTimeout(r, 1200));
+      await route.fulfill({ status: 200, contentType: "text/html", body: "<title>mock google</title>" });
+    });
+    await page.goto("/login?next=/studio");
+    await page.getByRole("button", { name: "Continuar com Google" }).click();
+    await expect(page.getByRole("button", { name: "A abrir o Google…" })).toHaveAttribute("aria-busy", "true");
+    const emailBtn = page.getByRole("button", { name: "Enviar link de acesso" });
+    await expect(emailBtn).toHaveAttribute("aria-busy", "false");
+    await expect(emailBtn).not.toContainText("Enviando");
+  });
+
+  test("loading is per method: email click does not load the Google button", async ({ page }) => {
+    await page.route("**/auth/v1/otp*", async (route) => {
+      await new Promise((r) => setTimeout(r, 1200));
+      await route.fulfill({ status: 200, contentType: "application/json", body: "{}" });
+    });
+    await page.goto("/login?next=/studio");
+    await page.getByLabel("E-mail").fill(QA_TEST_USER.email);
+    await page.getByRole("button", { name: "Enviar link de acesso" }).click();
+    await expect(page.getByRole("button", { name: "Enviando link…" })).toHaveAttribute("aria-busy", "true");
+    const googleBtn = page.getByRole("button", { name: "Continuar com Google" });
+    await expect(googleBtn).toHaveAttribute("aria-busy", "false");
+    await expect(googleBtn).not.toContainText("A abrir");
+    await expect(page.getByText("Verifique seu e-mail")).toBeVisible();
   });
 
   test("session contract: dashboard renders mocked session user shape", async ({ page }) => {

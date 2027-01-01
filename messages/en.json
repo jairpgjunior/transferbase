@@ -102,7 +102,9 @@
     "verifying": "Verifying…",
     "linkTitle": "Check your email",
     "linkSentEmail": "We sent a link to {destination}. Click the link in the email to sign in.",
-    "linkHint": "Cannot find it? Check spam or resend the link."
+    "linkHint": "Cannot find it? Check spam or resend the link.",
+    "googleLoading": "Opening Google…",
+    "callbackError": "Could not finish sign in. Try again."
   },
   "metadata": {
     "description": "Your own booking site for tourism transfers. Your brand, your Stripe account, ready for any client. Book 2x more trips with half the support and operation work.",

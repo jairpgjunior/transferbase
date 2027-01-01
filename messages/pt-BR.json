@@ -102,7 +102,9 @@
     "verifying": "Validando…",
     "linkTitle": "Verifique seu e-mail",
     "linkSentEmail": "Enviamos um link para {destination}. Clique no link do e-mail para entrar.",
-    "linkHint": "Não encontrou? Confira o spam ou reenvie o link."
+    "linkHint": "Não encontrou? Confira o spam ou reenvie o link.",
+    "googleLoading": "A abrir o Google…",
+    "callbackError": "Não foi possível concluir o login. Tente de novo."
   },
   "metadata": {
     "description": "Seu site de reservas de transfers turísticos. Sua marca, sua conta Stripe, pronto para qualquer cliente. Reserve 2x mais viagens com metade do trabalho de suporte e operação.",
