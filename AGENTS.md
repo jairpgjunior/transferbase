@@ -5,7 +5,7 @@
 - shadcn/ui + Tailwind
 - Supabase: Postgres, Auth, Storage, Realtime e Edge Functions quando fizer sentido
 - PostHog: analytics de produto, feature flags e erros (via MCP para leitura/gestão)
-- GitHub: código, branches, issues e PRs
+- GitHub: código, branches, issues e PRs — usar `gh` CLI autenticado (autorizado por Jair 1 Jan 2027), sem cartões de aprovação; merge é sempre do Jair
 - Deploy do frontend Next.js: Vercel confirmado pelo Jair a 1 Jan 2027 (Supabase = backend)
 
 ## Skills a usar
@@ -138,7 +138,7 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   com comentário de QA (testes unit/E2E/lint/typecheck/build exatos,
   features para QA, edge cases) incluindo screenshots desktop+mobile das
   telas-chave, commitadas em `docs/qa/<data-ou-fatia>/` e embutidas no
-  comentário via URLs raw do GitHub. Usar `docs/qa-report-template.md`.
+  comentário via URLs raw do GitHub com SHA do commit (nunca nome de branch com `/`, parte o URL). Usar `docs/qa-report-template.md`.
 - **Remover sempre o lixo de protótipo após a escolha:** variantes
   rejeitadas, switchers, páginas `/prototype/*` e componentes de exploração
   são apagados na mesma fatia em que a variante vencedora vira final
