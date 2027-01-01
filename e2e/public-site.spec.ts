@@ -17,6 +17,7 @@ test("Ilha Grande fixture route page is fully localized, SEO organized", async (
   expect(ld).toContain("FAQPage");
   expect(ld).toContain("Trip");
 
+  await page.context().clearCookies();
   await page.goto("/s/easy-transfer/routes/rio-ilha-grande");
   await expect(page.getByText(/preço fixo/i).first()).toBeVisible();
   await expect(page.getByText(/Perguntas frequentes/)).toBeVisible();
