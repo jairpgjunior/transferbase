@@ -121,7 +121,7 @@ test.describe("integration + contract (Supabase Auth mocks)", () => {
         const prev = localStorage.getItem("qa-loading") ?? "";
         if (!prev.includes(state)) localStorage.setItem("qa-loading", `${prev}\n${state}`);
       };
-      new MutationObserver(snap).observe(document.documentElement, { subtree: true, childList: true, attributes: true });
+      new MutationObserver(snap).observe(document, { subtree: true, childList: true, attributes: true });
     });
     await page.route("**/auth/v1/authorize*", async (route) => {
       await new Promise((r) => setTimeout(r, 800));
