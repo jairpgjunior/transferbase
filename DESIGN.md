@@ -55,12 +55,21 @@ botão Google, senha como opção secundária; reenviar com cooldown, trocar
 identificador, estados loading/erro/sucesso com motion.
 
 ## Logo
-- Componente `components/logo.tsx`: mark quadrado arredondado (gradiente accent
-  `#0B6FC2 → #084E8A`) com motivo de rota (ponto de origem → rota tracejada →
-  destino) + wordmark "transfer" ink / "base" accent (sobre foto/dark:
-  "transfer" branco / "base" `#7FC1EE`).
-- Usar na nav da landing, login (todas as variantes) e superfícies de marca.
-  Nunca recriar o wordmark em texto solto — importar `Logo`/`LogoMark`.
+- Wordmark: "transfer" ink / "base" accent (sobre foto/dark: "transfer"
+  branco / "base" `#7FC1EE`), via `Logo` em `components/logo.tsx`. Nunca
+  recriar o wordmark em texto solto.
+- **Ícone/mark em exploração (Jair, 1 Jan 2027):** o mark de rota com pontos
+  pequenos foi rejeitado — pontos demasiado pequenos para thumbnail e favicon.
+  6 opções de geometria grossa em protótipo (`/prototype/logo`,
+  `components/logo-options.tsx`): T-rota, monograma tb, pin+arco, troca,
+  estrada, base. O mark atual fica na app até o Jair escolher.
+- **Regra de legibilidade:** o mark tem de ler-se a **16px** (favicon/aba do
+  browser) e em thumbnail — traço mínimo 6/48 (≈2px a 16px), pontos com
+  raio ≥5/48, sem tracejados nem detalhe fino. Testar sempre 96/48/32/16px
+  e fundos claro/escuro/accent antes de aprovar.
+- **Consistência:** a opção vencedora é aplicada ao mesmo tempo em login,
+  landing, thumbnails e favicon (`app/icon.svg` + `app/apple-icon.png`,
+  substituindo o `favicon.ico`) — nunca ícones diferentes por superfície.
 
 ## Login: moods em protótipo (escolher 1)
 Protótipo visual (skill `prototype`): mesmo formulário funcional

@@ -20,7 +20,8 @@
   - Authorized redirect URI: `https://<project_ref>.supabase.co/auth/v1/callback`
 - Supabase → Authentication → Providers → Google: ativar, colar Client ID + Client Secret (ficam só no Supabase).
 
-## 5. Auth — Telefone/SMS (tem custo)
+## 5. Auth — Telefone/SMS (tem custo) — ADIADO (Jair, 1 Jan 2027)
+Código pronto (OTP telefone no login); só ativar provider quando o Jair quiser.
 - Supabase não envia SMS: ligar provider (Twilio/Twilio Verify, MessageBird, Vonage ou Textlocal).
 - Criar conta no provider (ex.: Twilio), obter credenciais + número/messaging service.
 - Supabase → Authentication → Providers → Phone: ativar, escolher provider, colar credenciais.
