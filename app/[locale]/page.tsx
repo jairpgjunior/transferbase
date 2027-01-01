@@ -105,6 +105,7 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
               >
                 {t("createSite")}
               </Link>
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
               <a href="/s/vagalume" className={cn(buttonVariants(), pill56, "bg-white text-ink")}>
                 {t("tryTraveller")}
               </a>
