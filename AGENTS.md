@@ -332,3 +332,11 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
   removido ou fica inativo claro, nunca link quebrado.
 - Sitemap inclui páginas públicas e info em todos os locales. Robots bloqueia
   login, studio e dashboard em todos os locales.
+
+## Workflow primeiro. Impacto no cliente (Jair, 1 Jan 2027)
+1. **Protótipo end-to-end de uma feature primeiro.** Fluxo completo clicável com exemplo real do mercado atual, 3 variantes na dúvida, preview para Jair validar. Só depois implementar a sério. Apagar lixo do protótipo após escolha.
+2. **Validação de arquitetura antes de código ou Supabase.** Páginas, secções, tabelas, campos, relações e migrations discutidos com Jair. Diagramas coloridos no PR, sequência verdadeira SVG Parte A/B, participantes específicos com referência.
+3. **Impacto no cliente prioriza backlog.** P0 bloqueia cliente vender ou viajante reservar. P1 core. P2 depois. Issues com relationships blocked_by, labels coloridas, Depends/Blocked/Blocks.
+4. **GTM testa como cliente** ao terminar cada trabalho. Seed é GTM. DEV usa fixtures de teste, nunca seed na base.
+5. **Launch consistency sempre.** Sem links partidos, inativos em breve, i18n sem mistura, sem placeholders de template visíveis, feedback em toda ação (copiar, guardar, loading por método), footer e info reais, 404 localizada, sitemap robots, sessão persistente.
+6. **QA checklist no PR.** Preview, roteiro checklist com resultado esperado, testes exatos, screenshots só atuais, consola zero erros desktop e mobile, cliques reais nos fluxos críticos.
