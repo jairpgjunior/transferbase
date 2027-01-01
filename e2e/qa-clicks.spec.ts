@@ -81,7 +81,7 @@ test.describe("integration + contract (Supabase Auth mocks)", () => {
     await expect(page.getByText("Verifique seu e-mail")).toBeVisible();
     expect(await page.title()).not.toContain("—");
     expect(body.email).toBe(QA_TEST_USER.email);
-    const otpUrl = decodeURIComponent(String(body.__url));
+    const otpUrl = decodeURIComponent(decodeURIComponent(String(body.__url)));
     expect(otpUrl).toContain(`${new URL(page.url()).origin}/auth/callback?next=/studio`);
     expect(otpUrl).not.toContain("transferbase-blue.vercel.app");
     expect(headers.apikey).toBeTruthy();
@@ -97,7 +97,7 @@ test.describe("integration + contract (Supabase Auth mocks)", () => {
     const origin = new URL(page.url()).origin;
     await page.getByRole("button", { name: "Continuar com Google" }).click();
     await expect.poll(() => authorize).toContain("provider=google");
-    const authorizeUrl = decodeURIComponent(authorize);
+    const authorizeUrl = decodeURIComponent(decodeURIComponent(authorize));
     expect(authorizeUrl).toContain(`${origin}/auth/callback?next=/studio`);
     expect(authorizeUrl).not.toContain("transferbase-blue.vercel.app");
   });
