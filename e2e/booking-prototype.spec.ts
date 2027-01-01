@@ -5,7 +5,7 @@ test("booking A B C bottom nav, map points, validation, waitlist, share URL", as
   await expect(page.getByText(/\{origin\}|\{destination\}|Em breve|Coming soon/)).toHaveCount(0);
   await expect(page.getByLabel("De onde")).toHaveValue("ipanema");
   await expect(page.getByLabel("Para onde")).toHaveValue("araca");
-  await expect(page.getByText(/R\$\s?480/)).toBeVisible();
+  await expect(page.getByText(/R\$\s?480/).first()).toBeVisible();
   // map: click point in list highlights and popup shows
   await page.getByRole("button",{name:/Vila do Abraão|Praia do Araçá/}).first().click();
   await expect(page.locator("p[role=status]").filter({hasText:"Araçá"})).toBeVisible();
