@@ -82,11 +82,18 @@ resultado esperado em cada passo. Vale neste ficheiro e no comentário da PR.
 - [ ] 404 title específico localizado. Esperado Page not found/Página no encontrada transferbase.
 - [ ] Pricing sem preço inventado, legal draft entidade/data pendentes, contato mailto real. Esperado honesto.
 
-## Booking variante A protótipo (Jair, 1 Jan 2027)
-- [ ] Abrir `/prototype/booking`. Esperado só variante A, sem B/C, sem placeholders.
-- [ ] De onde e para onde. Esperado só pontos pré-configurados do operador, sem endereço livre.
-- [ ] Mapa e timeline. Esperado pickup, píer Conceição de Jacareí, Vila do Abraão, van e barco.
-- [ ] Horário 14:00. Esperado janela 13:00 a 14:30 e lista de espera.
-- [ ] Bagagem extra e cancelamento. Esperado visíveis antes do checkout inativo.
-- [ ] Copiar link. Esperado feedback Link copiado.
-- [ ] En e es. Esperado copy completa no idioma, preço consistente.
+## Booking protótipo A B C (Jair, 1 Jan 2027)
+- [ ] Abrir `/prototype/booking`. Esperado variantes A B C com navegação fixa no fundo, sem placeholders nem copy dev.
+- [ ] De onde e para onde. Esperado só pontos pré-configurados, truncados com title, sem endereço livre.
+- [ ] Mapa. Esperado dois pins e píer enquadrados, rota desenhada, tiles com fallback.
+- [ ] Clicar ponto na lista. Esperado mapa centra, zoom, pin destacado e popup com endereço.
+- [ ] Clicar marcador no mapa. Esperado ponto selecionado e popup.
+- [ ] Passageiros acima da capacidade e data passada. Esperado erro claro, Buscar desativado.
+- [ ] Alterar seleção. Esperado aviso para buscar de novo antes de preço atualizar.
+- [ ] Horário 14:00 waitlist. Esperado nada a pagar hoje, sem sinal, total estimado.
+- [ ] Copiar link e recarregar. Esperado Link copiado, clipboard com seleção, reload preserva.
+- [ ] Galeão. Esperado campo voo e nota acréscimo R$ 40 por pessoa.
+- [ ] Timeline. Esperado espera no píer, duração, atraso trânsito e mar.
+- [ ] Breakdown moeda e data localizadas pt en es, switcher presente. Esperado formatos Intl.
+- [ ] Cancelamento. Esperado tiers 48h total, 24h 50%, menos 24h sem reembolso.
+- [ ] Mobile. Esperado CTA sticky com total, navegação variantes acima sem tapar.

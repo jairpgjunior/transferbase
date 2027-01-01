@@ -201,12 +201,13 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 - **Customizar sempre o visual** — cores, mood e motion da marca (DESIGN.md)
   em cada tela, incluindo blocks prontos do shadcn; logo (`components/logo.tsx`)
   presente nas superfícies de marca (landing, login, admin).
-- **Na dúvida, prototipar 3 opções**: skill `prototype` do Matt Pocock à risca —
-  protótipo pequeno e descartável que responde a uma pergunta, variantes
-  comparáveis no mesmo preview (ex.: `/login?variant=a|b|c` + switcher
-  removível), tudo público no GitHub (branch) + link de preview Vercel para o
-  Jair escolher. Só depois da escolha a variante vencedora vira implementação
-  final e o chrome do protótipo é removido.
+- **Protótipo sempre 3 variantes (Jair, 1 Jan 2027)**: skill `prototype`
+  do Matt Pocock à risca, protótipo pequeno por feature, variantes A B C
+  comparáveis no mesmo preview com navegação fixa no fundo da página
+  (`?variant=a|b|c`), tudo público no GitHub (branch) + preview Vercel.
+  Direção escolhida não apaga as outras durante a comparação. Lixo de
+  protótipo só é apagado depois da escolha final confirmada na fatia de
+  produção, nunca durante a validação.
 - Seguir as skills do Matt Pocock à risca (wayfinder → grill → spec → tickets
   → prototype quando há dúvida → implement/tdd → code-review → testes/QA).
 - **Comentários Vercel (Jair, 1 Jan 2027):** verificar sempre os comentários
@@ -254,10 +255,10 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 - **PR sempre com preview e passos manuais (Jair, 1 Jan 2027):** todo o PR
   inclui link do preview Vercel atual e passos numerados de validação manual
   para o Jair. Usar `.github/pull_request_template.md`.
-- **Remover sempre o lixo de protótipo após a escolha:** variantes
-  rejeitadas, switchers, páginas `/prototype/*` e componentes de exploração
-  são apagados na mesma fatia em que a variante vencedora vira final
-  (login final = variante A, 1 Jan 2027).
+- **Remover lixo de protótipo só após escolha final em produção:**
+  variantes rejeitadas, switcher de fundo, páginas `/prototype/*` e
+  componentes de exploração são apagados na fatia em que a variante
+  vencedora vira final confirmada, nunca durante a comparação A B C.
 
 ## Dependências/bloqueios nas issues (1 Jan 2027)
 - Toda a issue declara `## Depends on` / `## Blocked by` / `## Blocks` (usar `—` se

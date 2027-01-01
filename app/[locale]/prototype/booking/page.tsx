@@ -1,6 +1,11 @@
+import { Suspense } from "react";
 import { setRequestLocale } from "next-intl/server";
 import { BookingPrototype } from "@/components/booking-prototype";
-export default async function Page({params}:{params:Promise<{locale:string}>}) {
+async function Inner({params,searchParams}:{params:Promise<{locale:string}>;searchParams:Promise<Record<string,string|undefined>>}) {
   const {locale}=await params; setRequestLocale(locale);
-  return <BookingPrototype locale={locale}/>;
+  const initial=await searchParams;
+  return <BookingPrototype locale={locale} initial={initial}/>;
+}
+export default function Page(props:{params:Promise<{locale:string}>;searchParams:Promise<Record<string,string|undefined>>}) {
+  return <Suspense><Inner {...props}/></Suspense>;
 }
