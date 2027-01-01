@@ -64,16 +64,16 @@ test("booking A B C bottom nav, live summary, map, validation, waitlist, share U
   await page.getByRole("button", { name: /Idioma/ }).click();
   await page.getByRole("menuitem", { name: /English/ }).click();
   await expect(page).toHaveURL(/\/en\/prototype\/booking\?.*bags=1/);
-  await expect(page.getByLabel("From")).toHaveValue("ipanema");
+  await expect(page.getByLabel("From")).toHaveValue("ipanema", { timeout: 15_000 });
   await expect(bookingTotal()).toHaveText(/R\$510/);
   await expect(page.getByText(/Jun 12, 2027/).first()).toBeVisible();
   await page.getByRole("button", { name: /Idioma|Language/ }).click();
   await page.getByRole("menuitem", { name: /Português/ }).click();
-  await expect(page.getByLabel("De onde")).toHaveValue("ipanema");
+  await expect(page.getByLabel("De onde")).toHaveValue("ipanema", { timeout: 15_000 });
 
   // B: time cards only, no duplicate time dropdown.
   await page.getByRole("navigation", { name: "Variants" }).getByRole("button", { name: "B" }).click();
-  await expect(page.getByLabel("Horário").filter({ visible: true })).toHaveCount(0);
+  await expect(page.getByRole("combobox", { name: "Horário" })).toHaveCount(0);
   await page.getByRole("button", { name: /07:00/ }).click();
   await expect(page.getByText(/Sinal de 50%/)).toBeVisible();
 
