@@ -99,3 +99,5 @@ Foto de destino vem de banco público; produção usa fonte licenciada
 - Logo v2 (1 Jan 2027): primeiro volante rejeitado ("ficou feio"); das 6
   variações refinadas o Jair escolheu a **opção 6
   Tile**, aplicada em logo + favicon (`app/icon.svg`).
+
+- **Cursor mãozinha sempre** em elementos clicáveis (button, link, role=button/menuitem, select, label, checkbox/radio); disabled = not-allowed. **Sem travessões (—) em texto visível ao usuário**: usar `. ` + maiúscula (ex. "Placeholder. Ilustração principal"); intervalos/dados (08:34–08:44, AA-00-AA) mantêm-se.

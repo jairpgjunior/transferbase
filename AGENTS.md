@@ -116,6 +116,8 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   (onboarding guiado, estado/KYC, payouts, payment links, webhooks).
 - **Supabase fica na Europa (eu-west-1)** — não recriar em São Paulo.
 
+- **Cursor mãozinha sempre** em elementos clicáveis (button, link, role=button/menuitem, select, label, checkbox/radio); disabled = not-allowed. **Sem travessões (—) em texto visível ao usuário**: usar `. ` + maiúscula (ex. "Placeholder. Ilustração principal"); intervalos/dados (08:34–08:44, AA-00-AA) mantêm-se.
+
 ## Visual, protótipos e escolha (Jair, 1 Jan 2027)
 - **Customizar sempre o visual** — cores, mood e motion da marca (DESIGN.md)
   em cada tela, incluindo blocks prontos do shadcn; logo (`components/logo.tsx`)
@@ -131,6 +133,7 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 - **Comentários Vercel (Jair, 1 Jan 2027):** verificar sempre os comentários
   (toolbar threads via MCP Vercel) e responder começando com `By muse:`.
   Polling de hora em hora (não há webhook de comentários na Vercel).
+- **Vercel CLI** instalada em `~/workspace/tools/node_modules/.bin/vercel` — usar CLI para evitar prompts de autorização (login pendente do Jair).
 
 ## Testes E2E + QA no PR (Jair, 1 Jan 2027) — obrigatório
 - **Antes de entregar qualquer preview ao Jair**, correr Playwright E2E
@@ -145,6 +148,7 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   features para QA, edge cases) incluindo screenshots desktop+mobile das
   telas-chave, commitadas em `docs/qa/<data-ou-fatia>/` e embutidas no
   comentário via URLs raw do GitHub com SHA do commit (nunca nome de branch com `/`); screenshots são binários reais commitados via git/gh CLI — nunca via API contents com base64 em texto, que grava texto e não renderiza. Usar `docs/qa-report-template.md`.
+- **Testar só o crítico (Jair, 1 Jan 2027):** não testar tudo — só fluxos críticos e o que impacta o usuário (login/criação de conta, booking/pagamento, erros de consola, contratos de integração). Sem E2E trivial (título/cursor isolados); asserts baratos dentro de teste crítico existente, ok.
 - **QA = última camada antes do Jair (1 Jan 2027):** fluxos críticos (login,
   criação de conta, pagamento) testados por código E2E com **cliques reais**
   nos elementos + edge cases (vazio/inválido/longo/teclado/429/sem sessão) e
