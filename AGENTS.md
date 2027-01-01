@@ -18,6 +18,25 @@
   `Studio (app/[locale]/studio/page.tsx)`, `operators (tabela operators)`,
   `Supabase Auth (POST /auth/v1/otp)`. Proibido participante genérico tipo
   "operators e sites" ou "base de dados".
+- **Checklist de diagramas. Verificar antes de publicar qualquer diagrama.**
+  1. Decisão de arquitetura validada com o Jair antes de implementar ou aplicar
+     ao Supabase. Diagramas vão no PR para essa validação.
+  2. Todos os elementos têm a cor do estado. Verde novo. Laranja alterado.
+     Vermelho removido. Neutro existente. Vale para caixas, entidades, nós,
+     lifelines, barras de atividade, setas e pontas de seta.
+  3. Sequência é diagrama de sequência verdadeiro. Nunca flowchart substituto.
+     Sem retângulos ou boxes de agrupamento. Como o Mermaid sequenceDiagram
+     não colore participantes individualmente, gerar SVG em `docs/diagrams/`
+     com participantes e linhas de atividade coloridos.
+  4. Participantes específicos, nunca vagos. Uma tabela, um serviço ou API
+     externa com endpoint específico, ou uma página ou componente. Referência
+     sempre entre parênteses. Ficheiro, tabela ou rota do endpoint.
+  5. Diagrama grande ou com muitas colunas parte-se em Parte A e Parte B,
+     por fluxo. Exemplo. Parte A login. Parte B guardar. Nunca espremer tudo
+     num diagrama ilegível.
+  6. Validar sintaxe e render antes de publicar. Mermaid sem chaves compostas
+     tipo PK_FK. Imagem embutida por raw URL com commit SHA, nunca branch com
+     barra. Confirmar HTTP 200 e Content-Type de imagem.
 - **ADR só contém o que já está implementado.** Propostas vivem no PR e na
   conversa. Depois do merge e da implementação, registar no ADR.
 - Secção nova da homepage é decisão de arquitetura. Apresentar como proposta

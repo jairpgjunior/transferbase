@@ -24,9 +24,19 @@ sequenceDiagram não colore participantes individualmente, gerar SVG em
 `docs/diagrams/` com caixas de participante, lifelines, barras de ativação e setas de
 mensagem coloridas pelo estado do participante (verde novo, laranja
 alterado, vermelho removido, neutro existente), pontas de seta na mesma cor.
-Embutir a imagem no PR ou ADR.
+Embutir a imagem no PR ou ADR. Diagrama grande ou com muitas colunas
+parte-se em Parte A e Parte B por fluxo, nunca espremido num só.
 
-![Sequência](docs/diagrams/exemplo-sequencia.svg)
+![Sequência Parte A](docs/diagrams/exemplo-sequencia-a.svg)
+![Sequência Parte B](docs/diagrams/exemplo-sequencia-b.svg)
+
+Checklist antes de publicar. Arquitetura validada com o Jair primeiro.
+Diagramas no PR. Todos os elementos coloridos pelo estado, incluindo
+lifelines, barras de atividade, setas e pontas. Sequência verdadeira em SVG
+quando o Mermaid não colore participantes. Sem boxes de agrupamento. Sem
+flowchart substituto. Participantes específicos com referência entre
+parênteses. Parte A e Parte B se for grande. Sintaxe e render validados,
+imagem por raw URL com commit SHA e Content-Type confirmado.
 
 ### Base de dados (ER)
 ```mermaid
