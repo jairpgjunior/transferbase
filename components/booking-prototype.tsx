@@ -122,6 +122,35 @@ function RouteMap({from,to,labels,highlight,onSelect}:{from:Point;to:Point;label
   </div>;
 }
 
+/**
+ * Deterministic money/date formatting. Intl output differs between the
+ * Node ICU on the server and Chromium ICU on the client (e.g. the space
+ * after R$ in pt-BR), which caused React hydration error #418 in CI.
+ */
+const WEEKDAYS = {
+  "pt-BR": ["dom.","seg.","ter.","qua.","qui.","sex.","sáb."],
+  en: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
+  es: ["dom","lun","mar","mié","jue","vie","sáb"],
+} as const;
+const MONTHS = {
+  "pt-BR": ["jan.","fev.","mar.","abr.","mai.","jun.","jul.","ago.","set.","out.","nov.","dez."],
+  en: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+  es: ["ene","feb","mar","abr","may","jun","jul","ago","sept","oct","nov","dic"],
+} as const;
+function formatMoney(locale:string,v:number){
+  const sep=locale==="en" ? "," : ".";
+  const grouped=String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,sep);
+  return locale==="en" ? `R$${grouped}` : locale==="es" ? `${grouped} R$` : `R$ ${grouped}`;
+}
+function formatDate(locale:string,iso:string){
+  const [y,m,d]=iso.split("-").map(Number);
+  const weekday=new Date(Date.UTC(y,m-1,d)).getUTCDay();
+  const loc=(locale==="en"||locale==="es" ? locale : "pt-BR") as keyof typeof WEEKDAYS;
+  if(loc==="en") return `${WEEKDAYS.en[weekday]}, ${MONTHS.en[m-1]} ${d}, ${y}`;
+  if(loc==="es") return `${WEEKDAYS.es[weekday]}, ${d} ${MONTHS.es[m-1]} ${y}`;
+  return `${WEEKDAYS["pt-BR"][weekday]}, ${d} de ${MONTHS["pt-BR"][m-1]} de ${y}`;
+}
+
 export function BookingPrototype({locale,initial}:{locale:string;initial?:Record<string,string|undefined>}) {
   const t = COPY[locale as keyof typeof COPY] ?? COPY["pt-BR"];
   const [sel,setSel]=useState<Sel>(()=>validSel(initial??{}));
@@ -146,13 +175,8 @@ export function BookingPrototype({locale,initial}:{locale:string;initial?:Record
   const overCapacity=selected.seats>0 && sel.pax>selected.seats;
   const minPax=sel.pax<1;
   const invalid=pastDate||overCapacity||minPax;
-  // Deterministic formatting: Intl output differs between Node and Chromium
-  // ICU builds, which breaks hydration (React #418). Format by hand per locale.
-  const money=(v:number)=>locale==="en"?`R$${v}`:`R$ ${v}`;
-  const MONTHS:Record<string,string[]>={"pt-BR":["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"],en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],es:["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"]};
-  const WEEKDAYS:Record<string,string[]>={"pt-BR":["dom","seg","ter","qua","qui","sex","sáb"],en:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],es:["dom","lun","mar","mié","jue","vie","sáb"]};
-  const dateLabel=(()=>{ if(!sel.date) return ""; const d=new Date(`${sel.date}T12:00:00Z`); if(Number.isNaN(d.getTime())) return ""; const wd=(WEEKDAYS[locale]??WEEKDAYS["pt-BR"])[d.getUTCDay()]; const mo=(MONTHS[locale]??MONTHS["pt-BR"])[d.getUTCMonth()];
-    return locale==="en"?`${wd}, ${mo} ${d.getUTCDate()}, ${d.getUTCFullYear()}`:`${wd}, ${d.getUTCDate()} de ${mo} de ${d.getUTCFullYear()}`; })();
+  const money=(v:number)=>formatMoney(locale,v);
+  const dateLabel=!sel.date || Number.isNaN(Date.parse(`${sel.date}T00:00:00Z`)) ? "" : formatDate(locale,sel.date);
   const windowLabel=`${selected.windowStart} ${t.windowSep} ${selected.windowEnd}`;
   const durationLabel=`${selected.durationStart} ${t.windowSep} ${selected.durationEnd}`;
 
