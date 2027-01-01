@@ -10,12 +10,15 @@ import { test, expect } from "./fixtures";
 test("posthog fires requests to eu.i.posthog.com on page load", async ({ page }, testInfo) => {
   const posthogRequests: string[] = [];
   page.on("request", (r) => {
-    if (r.url().includes("posthog.com")) posthogRequests.push(`${r.method()} ${r.url()}`);
+    const { hostname } = new URL(r.url());
+    if (hostname === "eu.i.posthog.com" || hostname === "eu-assets.i.posthog.com") {
+      posthogRequests.push(`${r.method()} ${r.url()}`);
+    }
   });
 
   await page.goto("/");
   await expect
-    .poll(() => posthogRequests.some((u) => u.includes("eu.i.posthog.com")), {
+    .poll(() => posthogRequests.some((u) => new URL(u.split(" ")[1]).hostname === "eu.i.posthog.com"), {
       timeout: 15_000,
       message: `expected a request to eu.i.posthog.com, saw: ${posthogRequests.join(", ") || "none"}`,
     })
