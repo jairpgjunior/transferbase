@@ -1,3 +1,8 @@
+## GTM workflow
+- [ ] Epic/feature issue linked, GTM impact order
+- [ ] Prototype e2e 3 variants bottom navigation, GTM client tested, Jair chose. Or fast lane reason:
+- [ ] Manual. Launched tested only, screenshots desktop mobile edge cases. Or not launched, manual excluded
+
 ## Preview
 <!-- Link do preview Vercel atual. Atualizar a cada push relevante. -->
 Preview:

@@ -1,7 +1,7 @@
 name: Feature
 description: Capacidade nova/melhoria (backlog por feature, não por tela; decisão de produto é do Jair)
 title: "[feature] "
-labels: ["type:implementation", "ready"]
+labels: ["type:feature", "owner:gtm", "impact:alto", "flow:e2e", "stage:prototype"]
 body:
   - type: textarea
     id: goal
@@ -54,6 +54,9 @@ body:
     attributes:
       label: Regras
       options:
-        - label: Dúvida de design/estado/fluxo → prototype 3 opções + preview para o Jair escolher; apagar lixo após escolha
+        - label: GTM backlog impacto primeiro, DEV esteira ordem GTM
+        - label: Prototype e2e cedo 3 variantes navegação fundo, GTM testa cliente, Jair escolhe, apagar lixo após escolha
+        - label: Arquitetura database design validada Jair antes implementar ou Supabase, user_id auth nunca email only
+        - label: Manual só feature lançada testada screenshots desktop mobile edge cases
         - label: Decisão importante/arriscada → ADR visual em docs/adr/ + OK do Jair antes de implementar
         - label: Labels priority:*/type:*/ready|blocked aplicadas (blocked ⇔ Blocked by não vazio)
