@@ -56,6 +56,20 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "eresus-codeql-heuristics": {
+      "commit": "249fa52348f7e2dca7f06d2fb9075dfcb7fbbce0",
+      "computedHash": "a125f983c4489625b40b0cd1fb865f347834b667cdbc60f662991a8c372df551",
+      "skillPath": "skills/eresus-codeql-heuristics/SKILL.md",
+      "source": "EresusSecurity/appsec-skills",
+      "sourceType": "github"
+    },
+    "eresus-pr-security-review": {
+      "commit": "249fa52348f7e2dca7f06d2fb9075dfcb7fbbce0",
+      "computedHash": "8eadb190c27ef96fd9f71876f5560eaddf116c7690b6d25b7dc98f53c501853a",
+      "skillPath": "skills/eresus-pr-security-review/SKILL.md",
+      "source": "EresusSecurity/appsec-skills",
+      "sourceType": "github"
+    },
     "git-guardrails-claude-code": {
       "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
       "computedHash": "7aa92e9d469c6cd0b24ed8accb2e4be681c44c1524d71604c06b4055b7b56482",
