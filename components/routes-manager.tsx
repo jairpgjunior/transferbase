@@ -9,9 +9,10 @@ export function RoutesManager() {
   const t = useTranslations("studio");
   const [site, setSite] = useState<Site | null>(null);
   const [routes, setRoutes] = useState<Route[]>([]);
-  const [origin, setOrigin] = useState("");
-  const [destination, setDestination] = useState("");
-  const [price, setPrice] = useState("");
+  const [origin, setOrigin] = useState("Rio de Janeiro");
+  const [destination, setDestination] = useState("Ilha Grande");
+  const [price, setPrice] = useState("240");
+  const [copied, setCopied] = useState(false);
   const [capacity, setCapacity] = useState("14");
   const [departure, setDeparture] = useState("");
   const [headline, setHeadline] = useState("");
@@ -31,7 +32,7 @@ export function RoutesManager() {
     const sb = createClient(); if (!sb || !site) return;
     const { error } = await sb.from("routes").insert({
       site_id: site.id, slug: sanitizeSlug(`${origin}-${destination}`), origin, destination,
-      price_cents: Math.round(Number(price) * 100), currency: "EUR",
+      price_cents: Math.round(Number(price) * 100), currency: "BRL",
       duration_minutes: null, pickup_window_minutes: 20, status: "published",
       legs: [{ mode: "Van", from: origin, to: destination, included: true }],
       pickup_points: [],
@@ -68,7 +69,7 @@ export function RoutesManager() {
         <div className="mt-4 flex flex-wrap gap-3">
           <button className={btn} onClick={saveTexts}>{t("saveTexts")}</button>
           <button className={btn} onClick={togglePublish}>{site.status === "published" ? t("unpublish") : t("publish")}</button>
-          <button className={btn} onClick={() => navigator.clipboard?.writeText(draftUrl)}>{t("copyDraft")}</button>
+          <button className={btn} onClick={async () => { await navigator.clipboard?.writeText(draftUrl); setCopied(true); setTimeout(() => setCopied(false), 2500); }}>{copied ? t("copiedDraft") : t("copyDraft")}</button>{copied && <span role="status" className="self-center font-semibold text-green-700">{t("copiedDraft")}</span>}
         </div>
         <p className="mt-3 break-all text-sm text-muted-foreground">{t("draftLink")}. {draftUrl}</p>
       </div>

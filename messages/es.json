@@ -186,7 +186,8 @@
     "addDeparture": "Añadir salida",
     "headline": "Título del sitio",
     "description": "Descripción del sitio",
-    "saveTexts": "Guardar textos"
+    "saveTexts": "Guardar textos",
+    "copiedDraft": "Enlace copiado ✓"
   },
   "publicSite": {
     "draftPreview": "Vista previa privada. Borrador",

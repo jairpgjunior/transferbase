@@ -25,7 +25,7 @@ const MODE: Record<string, Record<string, string>> = {
  * localized SEO copy from route data so pages never mix languages. */
 export function localizeSite(site: PublicSite, locale: string, t: Record<string, string>): PublicSite {
   const route = site.routes[0];
-  const fill = (s: string) => route ? s.replace("{origin}", route.origin).replace("{destination}", route.destination) : s;
+  const fill = (s: string) => route ? s.replaceAll("{origin}", route.origin).replaceAll("{destination}", route.destination) : s.replaceAll("{origin}", site.company_name).replaceAll("{destination}", "").replace(/\s+(para|to|a)\s*,/, ",");
   return {
     ...site,
     headline: locale === "pt-BR" && site.headline ? site.headline : fill(t.routeHeadline ?? site.company_name),

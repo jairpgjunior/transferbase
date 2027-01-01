@@ -17,3 +17,9 @@ describe("Ilha Grande fixture, test only, never seeded", () => {
     expect(seatsLeft({ capacity: 14, booked_count: 20 })).toBe(0);
   });
 });
+describe("no template placeholders",()=>{
+ it("site without routes never shows origin destination placeholders",()=>{
+  const site=localizeSite({...ilhaGrandeFixture,routes:[],headline:null,description:null},"pt-BR",{routeHeadline:"{origin} para {destination}, sem surpresas.",routeDescription:"{origin} para {destination}"});
+  expect(JSON.stringify(site)).not.toMatch(/\{origin\}|\{destination\}/);
+ });
+});
