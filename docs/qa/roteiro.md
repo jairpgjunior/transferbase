@@ -61,6 +61,13 @@ resultado esperado em cada passo. Vale neste ficheiro e no comentário da PR.
 - [ ] /es/xyz mostra Página no encontrada. Esperado 404 localizado.
 - [ ] /pt redireciona /. Esperado home pt-BR.
 - [ ] /en/signup redireciona /en/login next studio. Esperado sem 404.
-- [ ] /terms e /en/privacy abrem info localizada em breve. Esperado sem 404.
+- [ ] /terms e /en/privacy abrem info localizada com conteúdo real. Esperado sem 404.
 - [ ] Footer marca, copyright, Contato. Esperado links info reais.
 - [ ] /s/easy-transfer/rio-ilha-grande atalho rota canónica. Esperado rota Ilha Grande.
+
+## Consistência launch-ready
+- [ ] Info pricing, terms, privacy e contact nos 3 locales. Esperado conteúdo real, sem Em breve, título específico.
+- [ ] Login clicar Termos e Privacidade. Esperado páginas info reais.
+- [ ] Home sem botão viajante em breve e sem placeholder visível. Esperado só CTAs que funcionam.
+- [ ] Sitemap contém info todos locales. Esperado robots bloqueia login e studio todos locales.
+- [ ] Hero rota com seta, embarque e recogida traduzidos, preço ES 240 R$. Esperado consistente.

@@ -349,8 +349,8 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
           <FieldDescription className="flex flex-wrap items-center justify-between gap-2">
             <Link href="/" className="underline underline-offset-4">{t("backHome")}</Link>
             <span className="flex gap-2">
-              <button type="button" disabled className="cursor-not-allowed opacity-60">{t("terms")}</button>
-              <button type="button" disabled className="cursor-not-allowed opacity-60">{t("privacy")}</button>
+              <Link href="/info/terms" className="cursor-pointer underline underline-offset-4">{t("terms")}</Link>
+              <Link href="/info/privacy" className="cursor-pointer underline underline-offset-4">{t("privacy")}</Link>
             </span>
           </FieldDescription>
         </Field>

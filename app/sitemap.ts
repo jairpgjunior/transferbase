@@ -4,6 +4,7 @@ const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://transferbase.app";
 const locales = ["", "/en", "/es"];
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = locales.map((l) => ({ url: `${base}${l || "/"}`, changeFrequency: "weekly", priority: 1 }));
+  for (const page of ["terms", "privacy", "contact", "pricing"]) for (const l of locales) entries.push({ url: `${base}${l}/info/${page}`, changeFrequency: "monthly", priority: 0.5 });
   try {
     const supabase = await createClient();
     if (supabase) {

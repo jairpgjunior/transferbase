@@ -46,8 +46,6 @@
     "featuresTitle": "Todo lo que hace tu sitio",
     "goesToStripe": "Va a tu cuenta de Stripe",
     "headline": "Reserva 2x más viajes con la mitad del trabajo de soporte y operación",
-    "heroPlaceholder": "Placeholder. Ilustración principal",
-    "mapPlaceholder": "Placeholder. Minimapa",
     "paidCopy": "Crea una cuenta de Stripe y recibe pagos de los viajeros.",
     "paidTitle": "Pago para ti",
     "pickupPlace": "Rio de Janeiro",
@@ -55,7 +53,6 @@
     "pickupsCopy": "Rutas, puntos de encuentro y ventanas de 10–20 minutos.",
     "pickupsTitle": "Recogidas claras",
     "subcopy": "Tu propio sitio de reservas de transfers turísticos. Tu marca, tu cuenta de Stripe, listo para cualquier cliente.",
-    "tryTraveller": "Vista del viajero. Muy pronto",
     "mockWaitlistBadge": "Vehículo lleno",
     "mockWaitlistSeat": "Se liberó 1 lugar",
     "mockWaitlistCta": "Unirse a la lista",
@@ -66,23 +63,22 @@
     "mockAdminLink": "Enlace de pago",
     "mockSeoQuery": "transfer Rio Ilha Grande",
     "mockSeoResult": "ilha-grande.transferbase.app",
-    "comingSoon": "Próximamente",
-    "footerPrice": "Precio de la plataforma. Muy pronto",
-    "terms": "Términos. Muy pronto",
-    "privacy": "Privacidad. Muy pronto",
-    "contact": "Contacto. Muy pronto",
+    "footerPrice": "Precio de la plataforma",
+    "terms": "Términos",
+    "privacy": "Privacidad",
+    "contact": "Contacto",
     "notFoundTitle": "Página no encontrada",
     "notFoundCopy": "Esta dirección no existe o se ha movido.",
     "notFoundHome": "Volver a la página inicial",
-    "heroRoute": "Río de Janeiro. Ilha Grande",
-    "heroPrice": "R$ 240 por persona",
+    "heroRoute": "Rio de Janeiro → Ilha Grande",
+    "heroPrice": "240 R$ por persona",
     "heroWindow": "Recogida 06:30–08:00. Van y barco",
     "termsTitle": "Términos",
     "privacyTitle": "Privacidad",
     "contactTitle": "Contacto",
     "pricingTitle": "Precio de la plataforma",
-    "comingSoonCopy": "Esta página estará disponible muy pronto. Vuelve en unos días.",
-    "copyright": "© 2027 transferbase. Todos los derechos reservados."
+    "copyright": "© 2027 transferbase. Todos los derechos reservados.",
+    "notFoundDocTitle": "Página no encontrada. transferbase"
   },
   "login": {
     "backHome": "Volver al inicio",
@@ -91,12 +87,12 @@
     "codeError": "Código no válido o caducado. Inténtalo de nuevo.",
     "codeSentEmail": "Enviamos un código de 6 dígitos a {destination}.",
     "codeTitle": "Introduce el código",
-    "destinationAlt": "Ilha Grande, Rio de Janeiro",
+    "destinationAlt": "Río Duero, Pinhão, Portugal",
     "email": "Correo electrónico",
     "google": "Continuar con Google",
     "googleError": "No se pudo iniciar sesión con Google. Inténtalo de nuevo.",
     "heroCopy": "Río → Ilha Grande, con recogida clara y conductor en vivo.",
-    "heroHeadline": "Del aeropuerto al destino, sin fricción.",
+    "heroHeadline": "Del destino a la recogida, sin fricción.",
     "identifier": "Correo electrónico",
     "identifierHint": "Enviamos un enlace de acceso a tu correo.",
     "identifierPlaceholder": "tu@empresa.com",
@@ -107,7 +103,6 @@
     "linkTitle": "Revisa tu correo",
     "notConfigured": "Supabase aún no está configurado en este entorno. Define NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.",
     "or": "o",
-    "placeholder": "Placeholder. Ilustración de inicio de sesión",
     "rateLimitError": "Límite de correos alcanzado por ahora. Inténtalo en unos minutos o inicia sesión con Google.",
     "resend": "Reenviar enlace",
     "resendIn": "Reenviar en {seconds}s",
@@ -121,8 +116,9 @@
     "verifying": "Validando…",
     "googleLoading": "Abriendo Google…",
     "callbackError": "No se pudo completar el inicio de sesión. Inténtalo de nuevo.",
-    "terms": "Términos. Muy pronto",
-    "privacy": "Privacidad. Muy pronto"
+    "terms": "Términos",
+    "privacy": "Privacidad",
+    "docTitle": "Crea tu sitio. Entrar en transferbase"
   },
   "metadata": {
     "description": "Tu propio sitio de reservas de transfers turísticos. Tu marca, tu cuenta de Stripe, listo para cualquier cliente. Reserva 2x más viajes con la mitad del trabajo de soporte y operación.",
@@ -155,7 +151,6 @@
     "poweredNote": "Cada sitio lleva una pequeña etiqueta “powered by transferbase” en el pie.",
     "previewBook": "Reservar este viaje",
     "previewHeadline": "Descubre tu próxima escapada",
-    "previewPlaceholder": "Placeholder. Foto del destino",
     "previewRoute": "Rio → Ilha Grande",
     "retry": "Intentar de nuevo",
     "save": "Guardar sitio",
@@ -215,7 +210,30 @@
     "routeHeadline": "{origin} a {destination}, sin sorpresas.",
     "routeDescription": "Precio fijo por persona. Ventana de recogida clara. Lista de espera cuando se completa.",
     "van": "Van",
-    "boat": "Barco",
-    "comingSoonTraveller": "Vista del viajero. Muy pronto"
+    "boat": "Barco"
+  },
+  "info": {
+    "termsBody": [
+      "transferbase es una plataforma por suscripción para operadores de transfers turísticos que crean su sitio de reservas.",
+      "El operador es responsable de rutas, precios, horarios, recogidas y del servicio al viajero.",
+      "El dinero de las reservas va directo a la cuenta Stripe del operador. transferbase no cobra comisión sobre las reservas.",
+      "Al crear una cuenta, aceptas usar la plataforma de forma lícita y mantener correctos los datos de tu sitio."
+    ],
+    "privacyBody": [
+      "Guardamos los datos necesarios para operar tu cuenta, tu sitio y tus rutas.",
+      "No vendemos datos personales. Usamos proveedores de infraestructura y pago solo para prestar el servicio.",
+      "Puedes pedir acceso, corrección o eliminación de tus datos por el contacto de esta página."
+    ],
+    "contactBody": [
+      "Contacta con transferbase por el correo siguiente. Respondemos en días laborables.",
+      "Para soporte de operador, incluye la dirección de tu sitio y describe el problema."
+    ],
+    "pricingBody": [
+      "transferbase funciona por suscripción SaaS. Pagas por la plataforma, no por reserva.",
+      "Sin comisión sobre reservas. El dinero del viajero va directo a tu cuenta Stripe.",
+      "El precio del plan se confirma antes de cualquier cobro. Sin sorpresas."
+    ],
+    "contactEmail": "jjunior@muse.ai",
+    "backHome": "Volver a la página inicial"
   }
 }

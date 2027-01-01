@@ -46,8 +46,6 @@
     "featuresTitle": "Tudo o que o seu site faz",
     "goesToStripe": "Vai para a sua conta Stripe",
     "headline": "Reserve 2x mais viagens com metade do trabalho de suporte e operação",
-    "heroPlaceholder": "Placeholder. Ilustração principal",
-    "mapPlaceholder": "Placeholder. Minimapa",
     "paidCopy": "Crie uma conta Stripe e receba pagamentos dos viajantes.",
     "paidTitle": "Pagamento para você",
     "pickupPlace": "Rio de Janeiro",
@@ -55,7 +53,6 @@
     "pickupsCopy": "Rotas, pontos de encontro e janelas de 10–20 minutos.",
     "pickupsTitle": "Embarques claros",
     "subcopy": "Seu site de reservas de transfers turísticos. Sua marca, sua conta Stripe, pronto para qualquer cliente.",
-    "tryTraveller": "Visão do viajante. Em breve",
     "mockWaitlistBadge": "Veículo lotado",
     "mockWaitlistSeat": "1 vaga abriu",
     "mockWaitlistCta": "Entrar na lista",
@@ -66,23 +63,22 @@
     "mockAdminLink": "Link de pagamento",
     "mockSeoQuery": "transfer Rio Ilha Grande",
     "mockSeoResult": "ilha-grande.transferbase.app",
-    "comingSoon": "Em breve",
-    "footerPrice": "Preço da plataforma. Em breve",
-    "terms": "Termos. Em breve",
-    "privacy": "Privacidade. Em breve",
-    "contact": "Contato. Em breve",
+    "footerPrice": "Preço da plataforma",
+    "terms": "Termos",
+    "privacy": "Privacidade",
+    "contact": "Contato",
     "notFoundTitle": "Página não encontrada",
     "notFoundCopy": "Este endereço não existe ou foi movido.",
     "notFoundHome": "Voltar à página inicial",
-    "heroRoute": "Rio de Janeiro. Ilha Grande",
+    "heroRoute": "Rio de Janeiro → Ilha Grande",
     "heroPrice": "R$ 240 por pessoa",
-    "heroWindow": "Pickup 06:30–08:00. Van e barco",
+    "heroWindow": "Embarque 06:30–08:00. Van e barco",
     "termsTitle": "Termos",
     "privacyTitle": "Privacidade",
     "contactTitle": "Contato",
     "pricingTitle": "Preço da plataforma",
-    "comingSoonCopy": "Esta página está em breve. Volte em alguns dias.",
-    "copyright": "© 2027 transferbase. Todos os direitos reservados."
+    "copyright": "© 2027 transferbase. Todos os direitos reservados.",
+    "notFoundDocTitle": "Página não encontrada. transferbase"
   },
   "login": {
     "backHome": "Voltar para a página inicial",
@@ -91,12 +87,12 @@
     "codeError": "Código inválido ou expirado. Tente de novo.",
     "codeSentEmail": "Enviamos um código de 6 dígitos para {destination}.",
     "codeTitle": "Digite o código",
-    "destinationAlt": "Ilha Grande, Rio de Janeiro",
+    "destinationAlt": "Rio Douro, Pinhão, Portugal",
     "email": "E-mail",
     "google": "Continuar com Google",
     "googleError": "Não foi possível entrar com Google. Tente de novo.",
     "heroCopy": "Rio → Ilha Grande, com embarque claro e motorista ao vivo.",
-    "heroHeadline": "Do aeroporto ao destino, sem fricção.",
+    "heroHeadline": "Do destino ao embarque, sem fricção.",
     "identifier": "E-mail",
     "identifierHint": "Enviamos um link de acesso para o seu e-mail.",
     "identifierPlaceholder": "voce@empresa.com.br",
@@ -104,7 +100,6 @@
     "invalidIdentifier": "Confira o e-mail digitado.",
     "notConfigured": "Supabase ainda não configurado neste ambiente. Defina NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.",
     "or": "ou",
-    "placeholder": "Placeholder. Ilustração do login",
     "resend": "Reenviar link",
     "resendIn": "Reenviar em {seconds}s",
     "sendCode": "Enviar link de acesso",
@@ -121,8 +116,9 @@
     "linkHint": "Não encontrou? Confira o spam ou reenvie o link.",
     "googleLoading": "A abrir o Google…",
     "callbackError": "Não foi possível concluir o login. Tente de novo.",
-    "terms": "Termos. Em breve",
-    "privacy": "Privacidade. Em breve"
+    "terms": "Termos",
+    "privacy": "Privacidade",
+    "docTitle": "Crie seu site. Entrar na transferbase"
   },
   "metadata": {
     "description": "Seu site de reservas de transfers turísticos. Sua marca, sua conta Stripe, pronto para qualquer cliente. Reserve 2x mais viagens com metade do trabalho de suporte e operação.",
@@ -155,7 +151,6 @@
     "poweredNote": "Todo site leva um pequeno selo “powered by transferbase” no rodapé.",
     "previewBook": "Reservar esta viagem",
     "previewHeadline": "Descubra sua próxima escapada",
-    "previewPlaceholder": "Placeholder. Foto do destino",
     "previewRoute": "Rio → Ilha Grande",
     "retry": "Tentar de novo",
     "save": "Salvar site",
@@ -215,7 +210,30 @@
     "routeHeadline": "{origin} para {destination}, sem surpresas.",
     "routeDescription": "Preço fixo por pessoa. Janela de embarque clara. Lista de espera quando lota.",
     "van": "Van",
-    "boat": "Barco",
-    "comingSoonTraveller": "Visão do viajante. Em breve"
+    "boat": "Barco"
+  },
+  "info": {
+    "termsBody": [
+      "A transferbase é uma plataforma por assinatura para operadores de transfers turísticos criarem o seu site de reservas.",
+      "O operador é responsável pelas rotas, preços, horários, embarques e pelo serviço prestado ao viajante.",
+      "O dinheiro das reservas vai direto para a conta Stripe do operador. A transferbase não cobra comissão sobre as reservas.",
+      "Ao criar conta, você concorda em usar a plataforma de forma lícita e em manter os dados do seu site corretos."
+    ],
+    "privacyBody": [
+      "Guardamos os dados necessários para operar a sua conta, o seu site e as suas rotas.",
+      "Não vendemos dados pessoais. Usamos fornecedores de infraestrutura e pagamento apenas para prestar o serviço.",
+      "Você pode pedir acesso, correção ou exclusão dos seus dados pelo contato desta página."
+    ],
+    "contactBody": [
+      "Fale com a transferbase pelo e-mail abaixo. Respondemos em dias úteis.",
+      "Para suporte de operador, inclua o endereço do seu site e descreva o problema."
+    ],
+    "pricingBody": [
+      "A transferbase funciona por assinatura SaaS. Você paga pela plataforma, não por reserva.",
+      "Sem comissão sobre reservas. O dinheiro do viajante cai direto na sua conta Stripe.",
+      "O valor do plano é confirmado antes de qualquer cobrança. Sem surpresas."
+    ],
+    "contactEmail": "jjunior@muse.ai",
+    "backHome": "Voltar à página inicial"
   }
 }

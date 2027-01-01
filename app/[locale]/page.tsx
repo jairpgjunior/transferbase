@@ -68,6 +68,7 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
   const t = await getTranslations("landing");
   const nav = await getTranslations("nav");
   const studio = await getTranslations("studio");
+  const price = locale === "es" ? "240 R$" : "R$ 240";
   return (
     <main className="min-h-[1060px] bg-background px-[clamp(20px,5vw,72px)] pb-12 text-ink">
       <div className="mx-auto flex max-w-[1136px] flex-col gap-10">
@@ -105,9 +106,6 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
               >
                 {t("createSite")}
               </Link>
-              <button type="button" disabled title={t("tryTraveller")} className={cn(buttonVariants(), pill56, "cursor-not-allowed bg-white text-ink opacity-60")}>
-                {t("tryTraveller")}
-              </button>
             </div>
           </div>
 
@@ -206,7 +204,7 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
             <SkeletonBar className="h-[18px] w-[60%]" />
             <HighlightCard>
               <p className="text-sm text-muted-foreground">{t("bookingPaid")}</p>
-              <p className="text-[40px] leading-[1.2] font-bold">R$ 240</p>
+              <p className="text-[40px] leading-[1.2] font-bold">{price}</p>
               <p className="text-[15px] font-bold text-accent">
                 {t("goesToStripe")}
               </p>
@@ -221,7 +219,7 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
           >
             <div className="relative h-24 shrink-0 rounded-[20px] bg-[#DFE8E6]">
               <span className="absolute top-2 left-3 text-[11px] font-bold tracking-wide text-muted-foreground uppercase">
-                {t("mapPlaceholder")}
+                Rio → Ilha Grande
               </span>
               <svg
                 aria-hidden
@@ -257,7 +255,7 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
             <HighlightCard>
               <p className="inline-flex rounded-full bg-pale-panel px-3 py-1 text-sm font-bold text-accent">{t("mockWaitlistBadge")}</p>
               <p className="mt-3 text-[32px] font-bold">{t("mockWaitlistSeat")}</p>
-              <p className="mt-1.5 text-sm text-muted-foreground">Rio de Janeiro. Ilha Grande. 07:00</p>
+              <p className="mt-1.5 text-sm text-muted-foreground">Rio de Janeiro → Ilha Grande. 07:00</p>
               <p className="mt-4 flex h-11 items-center justify-center rounded-full bg-accent font-bold text-white">{t("mockWaitlistCta")}</p>
             </HighlightCard>
             <SkeletonBar className="h-11" />
@@ -272,7 +270,7 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
                 <span aria-hidden>→</span>
                 <span>{t("mockChangeTo")}</span>
               </div>
-              <p className="mt-2 text-sm text-muted-foreground">Rio de Janeiro. Ilha Grande</p>
+              <p className="mt-2 text-sm text-muted-foreground">Rio de Janeiro → Ilha Grande</p>
               <p className="mt-4 flex h-11 items-center justify-center rounded-full bg-ink font-bold text-white">{t("mockChangeCta")}</p>
             </HighlightCard>
             <SkeletonBar className="h-11" />
@@ -286,7 +284,7 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
               <div className="mt-2 h-3 overflow-hidden rounded-full bg-hairline">
                 <div className="h-full w-3/4 rounded-full bg-accent" />
               </div>
-              <p className="mt-4 flex h-11 items-center justify-center rounded-full bg-accent font-bold text-white">{t("mockAdminLink")}. R$ 240</p>
+              <p className="mt-4 flex h-11 items-center justify-center rounded-full bg-accent font-bold text-white">{t("mockAdminLink")}. {price}</p>
             </HighlightCard>
             <SkeletonBar className="h-11" />
             <SkeletonBar className="h-3 w-[65%]" />
@@ -297,7 +295,7 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
             <HighlightCard>
               <p className="text-sm font-bold text-accent">{t("mockSeoResult")}</p>
               <p className="mt-1.5 text-xl font-bold">Ilha Grande Transfers</p>
-              <p className="mt-1 text-sm text-muted-foreground">Rio de Janeiro. Ilha Grande. R$ 240</p>
+              <p className="mt-1 text-sm text-muted-foreground">Rio de Janeiro → Ilha Grande. {price}</p>
             </HighlightCard>
             <SkeletonBar className="h-3 w-[70%]" />
             <SkeletonBar className="h-3 w-[50%]" />
@@ -308,7 +306,7 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
           <div className="flex flex-wrap items-center gap-3">
             <Logo />
             {([["/info/pricing", t("footerPrice")], ["/info/terms", t("terms")], ["/info/privacy", t("privacy")], ["/info/contact", t("contact")]] as const).map(([href, label]) => (
-              <Link key={href} href={href} className="cursor-pointer rounded-full bg-white px-4 py-2 text-sm font-bold hover:no-underline">{label}</Link>
+              <Link key={href} href={href} className="cursor-pointer text-sm text-muted-foreground underline-offset-4 hover:text-ink hover:underline">{label}</Link>
             ))}
           </div>
           <p className="mt-4 text-sm text-muted-foreground">{t("copyright")}</p>

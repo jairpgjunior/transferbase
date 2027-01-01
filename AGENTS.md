@@ -319,3 +319,16 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - **Seed GTM:** GTM cria conta operador de teste com alias, cria draft no Studio (site, rotas, departures) ou importa JSON pela UI do Studio quando existir, partilha link draft privado com token. DEV não faz seed nem escreve direto no Supabase sem OK do Jair. Ao terminar trabalho, enviar ao GTM para retestar com visão do cliente.
 - **Launch-ready sempre (Jair, 1 Jan 2027).** Double-check inconsistências em toda a fatia, mesmo uma feature pequena. Usuário amanhã encontra produto consistente e fiável. Checklist obrigatória antes de PR/preview: links crawl sem 404 e inativos em breve; i18n paridade pt-BR/en/es sem texto noutro idioma; copy domínio .app, moeda e exemplo do mercado atual; placeholders só onde feature não existe e interface real onde existe; footer termos privacidade contacto preço; metadata title description hreflang OG; 404 localizada com navegação; auth next locale sessão persistente; loading por método sem skeleton flash; consola zero erros desktop e mobile; diagramas, checklist QA, preview, imagens QA só atuais; enviar GTM testar visão cliente.
 - **Consistência launch-ready (GTM retest, 1 Jan 2027).** Toda URL direta plausível resolve sem 404 nu: catch-all `[locale]/[...rest]` para 404 localizada com marca e volta à home do locale; `/pt` redireciona para `/` (pt-BR default sem prefixo); `/signup` em qualquer locale redireciona login com next studio; `/terms` `/privacy` `/contact` `/pricing` redirecionam para `/info/[page]` localizada em breve; atalho `/s/[slug]/[route]` redireciona rota canónica ou 404 localizada. Footer sempre marca, copyright e links info reais, nunca botões mortos. Copy pt-BR brasileira: contato, embarque, nunca contacto/pickup visível. Antes de preview, curl nas URLs diretas en/es/pt e crawl de links internos.
+
+## Consistência launch-ready (Jair, 1 Jan 2027)
+- **Sempre pronto para lançar.** Imaginar um usuário chegando amanhã. Mesmo uma
+  feature pequena tem de ser consistente e confiável.
+- Double check de inconsistências em toda a aplicação antes de entregar:
+  copy i18n sem mistura, pontuação e setas de rota consistentes, formato de
+  preço por locale, alt de imagem exato, títulos de documento específicos por
+  página e locale, footer e links legais reais.
+- Nada visível de placeholder ou Em breve onde o destino já funciona. Info
+  pages têm conteúdo real mínimo localizado. Destino sem feature real ou é
+  removido ou fica inativo claro, nunca link quebrado.
+- Sitemap inclui páginas públicas e info em todos os locales. Robots bloqueia
+  login, studio e dashboard em todos os locales.

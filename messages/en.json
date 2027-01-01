@@ -46,8 +46,6 @@
     "featuresTitle": "Everything your site does",
     "goesToStripe": "Goes to your Stripe account",
     "headline": "Book 2x more trips with half the support and operation work",
-    "heroPlaceholder": "Placeholder. Hero illustration",
-    "mapPlaceholder": "Placeholder. Mini map",
     "paidCopy": "Create a Stripe account and receive payments from travellers.",
     "paidTitle": "Paid to you",
     "pickupPlace": "Rio de Janeiro",
@@ -55,7 +53,6 @@
     "pickupsCopy": "Routes, meeting points and 10–20 minute time windows.",
     "pickupsTitle": "Clear pickups",
     "subcopy": "Your own booking site for tourism transfers. Your brand, your Stripe account, ready for any client.",
-    "tryTraveller": "Traveller view. Coming soon",
     "mockWaitlistBadge": "Vehicle full",
     "mockWaitlistSeat": "1 seat opened",
     "mockWaitlistCta": "Join the waitlist",
@@ -66,23 +63,22 @@
     "mockAdminLink": "Payment link",
     "mockSeoQuery": "transfer Rio Ilha Grande",
     "mockSeoResult": "ilha-grande.transferbase.app",
-    "comingSoon": "Coming soon",
-    "footerPrice": "Platform pricing. Coming soon",
-    "terms": "Terms. Coming soon",
-    "privacy": "Privacy. Coming soon",
-    "contact": "Contact. Coming soon",
+    "footerPrice": "Platform pricing",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "contact": "Contact",
     "notFoundTitle": "Page not found",
     "notFoundCopy": "This address does not exist or has moved.",
     "notFoundHome": "Back to homepage",
-    "heroRoute": "Rio de Janeiro. Ilha Grande",
-    "heroPrice": "R$ 240 per person",
+    "heroRoute": "Rio de Janeiro → Ilha Grande",
+    "heroPrice": "R$240 per person",
     "heroWindow": "Pickup 06:30–08:00. Van and boat",
     "termsTitle": "Terms",
     "privacyTitle": "Privacy",
     "contactTitle": "Contact",
     "pricingTitle": "Platform pricing",
-    "comingSoonCopy": "This page is coming soon. Check back in a few days.",
-    "copyright": "© 2027 transferbase. All rights reserved."
+    "copyright": "© 2027 transferbase. All rights reserved.",
+    "notFoundDocTitle": "Page not found. transferbase"
   },
   "login": {
     "backHome": "Back to home",
@@ -91,12 +87,12 @@
     "codeError": "Invalid or expired code. Try again.",
     "codeSentEmail": "We sent a 6-digit code to {destination}.",
     "codeTitle": "Enter the code",
-    "destinationAlt": "Ilha Grande, Rio de Janeiro",
+    "destinationAlt": "Douro River, Pinhão, Portugal",
     "email": "Email",
     "google": "Continue with Google",
     "googleError": "Could not sign in with Google. Try again.",
     "heroCopy": "Rio → Ilha Grande, with clear pickups and a live driver.",
-    "heroHeadline": "From airport to destination, without friction.",
+    "heroHeadline": "From destination to pickup, without friction.",
     "identifier": "Email",
     "identifierHint": "We send a sign-in link to your email.",
     "identifierPlaceholder": "you@company.com",
@@ -104,7 +100,6 @@
     "invalidIdentifier": "Check the email you entered.",
     "notConfigured": "Supabase is not configured in this environment yet. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.",
     "or": "or",
-    "placeholder": "Placeholder. Login illustration",
     "resend": "Resend link",
     "resendIn": "Resend in {seconds}s",
     "sendCode": "Send sign-in link",
@@ -121,8 +116,9 @@
     "linkHint": "Cannot find it? Check spam or resend the link.",
     "googleLoading": "Opening Google…",
     "callbackError": "Could not finish sign in. Try again.",
-    "terms": "Terms. Coming soon",
-    "privacy": "Privacy. Coming soon"
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "docTitle": "Create your site. Sign in to transferbase"
   },
   "metadata": {
     "description": "Your own booking site for tourism transfers. Your brand, your Stripe account, ready for any client. Book 2x more trips with half the support and operation work.",
@@ -155,7 +151,6 @@
     "poweredNote": "Every site carries a small “powered by transferbase” tag in the footer.",
     "previewBook": "Book this ride",
     "previewHeadline": "Discover your next escape",
-    "previewPlaceholder": "Placeholder. Destination photo",
     "previewRoute": "Rio → Ilha Grande",
     "retry": "Try again",
     "save": "Save site",
@@ -215,7 +210,30 @@
     "routeHeadline": "{origin} to {destination}, with no surprises.",
     "routeDescription": "Fixed price per person. Clear pickup window. Waitlist when full.",
     "van": "Van",
-    "boat": "Boat",
-    "comingSoonTraveller": "Traveller view. Coming soon"
+    "boat": "Boat"
+  },
+  "info": {
+    "termsBody": [
+      "transferbase is a subscription platform for tourism transfer operators to create their booking site.",
+      "The operator is responsible for routes, prices, schedules, pickups and the service provided to travellers.",
+      "Booking money goes direct to the operator Stripe account. transferbase charges no commission on bookings.",
+      "By creating an account, you agree to use the platform lawfully and keep your site data accurate."
+    ],
+    "privacyBody": [
+      "We store the data needed to run your account, your site and your routes.",
+      "We do not sell personal data. We use infrastructure and payment providers only to provide the service.",
+      "You can request access, correction or deletion of your data through the contact on this page."
+    ],
+    "contactBody": [
+      "Contact transferbase by email below. We reply on business days.",
+      "For operator support, include your site address and describe the issue."
+    ],
+    "pricingBody": [
+      "transferbase is a SaaS subscription. You pay for the platform, not per booking.",
+      "No commission on bookings. Traveller money goes direct to your Stripe account.",
+      "The plan price is confirmed before any charge. No surprises."
+    ],
+    "contactEmail": "jjunior@muse.ai",
+    "backHome": "Back to homepage"
   }
 }
