@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 
 /**
@@ -141,7 +141,7 @@ export function BookingPrototype({locale,initial}:{locale:string;initial?:Record
         <h1 className="mt-2 text-4xl font-bold">{t.title}</h1>
         <p className="mt-2 text-muted-foreground">{t.sub}</p>
       </div>
-      <LocaleSwitcher/>
+      <Suspense><LocaleSwitcher/></Suspense>
     </div>
 
     <section aria-label={t.search} className="mt-6 flex flex-col gap-2 rounded-[28px] bg-white p-3 shadow-sm md:flex-row md:items-center md:rounded-full">
