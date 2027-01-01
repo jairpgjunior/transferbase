@@ -210,7 +210,7 @@ test.describe("brand setup #22 (screen 07)", () => {
       ),
     );
     await expect(page.getByText("Descubra sua próxima escapada")).toBeVisible();
-    await expect(page.getByText("OPO → Pinhão")).toBeVisible();
+    await expect(page.getByText("Rio → Ilha Grande")).toBeVisible();
 
     // Live edits: slug sanitised, colour picked, new logo previewed.
     await page.getByLabel("Nome da empresa").fill("Porto Rides");
@@ -258,6 +258,8 @@ test.describe("brand setup #22 (screen 07)", () => {
     await mockSession(page);
     await mockRest(page, { duplicateSlug: true });
     await page.goto("/studio");
+    await page.getByLabel("Nome da empresa").fill("Ilha Grande Transfers");
+    await page.getByLabel("Endereço web").fill("vagalume");
     await page.getByRole("button", { name: "Salvar site" }).click();
     await expect(
       page.getByText("Esse endereço já está em uso. Escolha outro."),
