@@ -190,3 +190,42 @@ test.describe("highlighted QA screenshots (critical only)", () => {
   });
 });
 
+
+test.describe("GTM client critical fixes", () => {
+  test("CTA all locales to studio, crawl no 404, footer inactive", async ({ page }) => {
+    for (const path of ["/", "/en", "/es"]) {
+      await page.goto(path);
+      const ctas = page.locator("a[href$='/studio']");
+      expect(await ctas.count()).toBeGreaterThanOrEqual(2);
+      const hrefs = await page.locator("a[href^='/']").evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute("href")!))]);
+      expect(hrefs.join(" ")).not.toContain("signup");
+      for (const href of hrefs) {
+        const res = await page.request.get(href.split("#")[0] || "/");
+        expect(res.status(), href).toBeLessThan(400);
+      }
+    }
+    await page.goto("/");
+    await expect(page.getByText("Rio de Janeiro. Ilha Grande").first()).toBeVisible();
+    await expect(page.getByText(/R\$ 240/).first()).toBeVisible();
+    for (const name of [/Preço da plataforma/, /Termos/, /Privacidade/, /Contacto/]) {
+      await expect(page.getByRole("button", { name })).toBeDisabled();
+    }
+  });
+  test("sitemap robots and branded localized 404", async ({ page }) => {
+    const sm = await page.request.get("/sitemap.xml");
+    expect(sm.status()).toBe(200); expect(await sm.text()).toContain("/en");
+    const rb = await page.request.get("/robots.txt");
+    expect(rb.status()).toBe(200); expect(await rb.text()).toContain("sitemap");
+    await page.goto("/en/does-not-exist");
+    await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+    await page.getByRole("link", { name: "Back to homepage" }).click();
+    await expect(page).toHaveURL(/\/en$/);
+    await page.goto("/es/no-existe");
+    await expect(page.getByRole("heading", { name: "Página no encontrada" })).toBeVisible();
+  });
+  test("locale cookie does not override unprefixed shared link", async ({ page, context }) => {
+    await context.addCookies([{ name: "NEXT_LOCALE", value: "en", url: "http://localhost:3000" }]);
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+  });
+});

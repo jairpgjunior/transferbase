@@ -66,7 +66,17 @@
     "mockAdminLink": "Payment link",
     "mockSeoQuery": "Porto airport transfer",
     "mockSeoResult": "vagalume.transferbase.app",
-    "comingSoon": "Coming soon"
+    "comingSoon": "Coming soon",
+    "footerPrice": "Platform pricing. Coming soon",
+    "terms": "Terms. Coming soon",
+    "privacy": "Privacy. Coming soon",
+    "contact": "Contact. Coming soon",
+    "notFoundTitle": "Page not found",
+    "notFoundCopy": "This address does not exist or has moved.",
+    "notFoundHome": "Back to homepage",
+    "heroRoute": "Rio de Janeiro. Ilha Grande",
+    "heroPrice": "R$ 240 per person",
+    "heroWindow": "Pickup 06:30–08:00. Van and boat"
   },
   "login": {
     "backHome": "Back to home",
@@ -104,7 +114,9 @@
     "linkSentEmail": "We sent a link to {destination}. Click the link in the email to sign in.",
     "linkHint": "Cannot find it? Check spam or resend the link.",
     "googleLoading": "Opening Google…",
-    "callbackError": "Could not finish sign in. Try again."
+    "callbackError": "Could not finish sign in. Try again.",
+    "terms": "Terms. Coming soon",
+    "privacy": "Privacy. Coming soon"
   },
   "metadata": {
     "description": "Your own booking site for tourism transfers. Your brand, your Stripe account, ready for any client. Book 2x more trips with half the support and operation work.",

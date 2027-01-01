@@ -66,7 +66,17 @@
     "mockAdminLink": "Enlace de pago",
     "mockSeoQuery": "transfer aeropuerto Oporto",
     "mockSeoResult": "vagalume.transferbase.app",
-    "comingSoon": "Próximamente"
+    "comingSoon": "Próximamente",
+    "footerPrice": "Precio de la plataforma. Muy pronto",
+    "terms": "Términos. Muy pronto",
+    "privacy": "Privacidad. Muy pronto",
+    "contact": "Contacto. Muy pronto",
+    "notFoundTitle": "Página no encontrada",
+    "notFoundCopy": "Esta dirección no existe o se ha movido.",
+    "notFoundHome": "Volver a la página inicial",
+    "heroRoute": "Río de Janeiro. Ilha Grande",
+    "heroPrice": "R$ 240 por persona",
+    "heroWindow": "Recogida 06:30–08:00. Van y barco"
   },
   "login": {
     "backHome": "Volver al inicio",
@@ -104,7 +114,9 @@
     "verify": "Validar y entrar",
     "verifying": "Validando…",
     "googleLoading": "Abriendo Google…",
-    "callbackError": "No se pudo completar el inicio de sesión. Inténtalo de nuevo."
+    "callbackError": "No se pudo completar el inicio de sesión. Inténtalo de nuevo.",
+    "terms": "Términos. Muy pronto",
+    "privacy": "Privacidad. Muy pronto"
   },
   "metadata": {
     "description": "Tu propio sitio de reservas de transfers turísticos. Tu marca, tu cuenta de Stripe, listo para cualquier cliente. Reserva 2x más viajes con la mitad del trabajo de soporte y operación.",

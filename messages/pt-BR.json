@@ -25,7 +25,7 @@
     "callsCopy": "Os viajantes alteram reservas e acompanham o motorista ao vivo.",
     "callsTitle": "Menos suporte",
     "createSite": "Crie seu site",
-    "driverDetail": "Rui · Van branca · AA-00-AA",
+    "driverDetail": "Van e barco. Conceição de Jacareí",
     "driverOnWay": "Seu motorista está a caminho",
     "featureAdminCopy": "Métricas, capacidade do dia e link de pagamento rápido num só painel.",
     "featureAdminTitle": "Painel e links de pagamento",
@@ -50,8 +50,8 @@
     "mapPlaceholder": "Placeholder. Minimapa",
     "paidCopy": "Crie uma conta Stripe e receba pagamentos dos viajantes.",
     "paidTitle": "Pagamento para você",
-    "pickupPlace": "Aeroporto do Porto",
-    "pickupPoint": "Chegadas, porta de saída B",
+    "pickupPlace": "Rio de Janeiro",
+    "pickupPoint": "Zona Sul e Centro",
     "pickupsCopy": "Rotas, pontos de encontro e janelas de 10–20 minutos.",
     "pickupsTitle": "Embarques claros",
     "subcopy": "Seu site de reservas de transfers turísticos. Sua marca, sua conta Stripe, pronto para qualquer cliente.",
@@ -64,9 +64,19 @@
     "mockChangeCta": "Confirmar alteração",
     "mockAdminCapacity": "Capacidade do dia",
     "mockAdminLink": "Link de pagamento",
-    "mockSeoQuery": "transfer aeroporto Porto",
-    "mockSeoResult": "vagalume.transferbase.app",
-    "comingSoon": "Em breve"
+    "mockSeoQuery": "transfer Rio Ilha Grande",
+    "mockSeoResult": "ilha-grande.transferbase.app",
+    "comingSoon": "Em breve",
+    "footerPrice": "Preço da plataforma. Em breve",
+    "terms": "Termos. Em breve",
+    "privacy": "Privacidade. Em breve",
+    "contact": "Contacto. Em breve",
+    "notFoundTitle": "Página não encontrada",
+    "notFoundCopy": "Este endereço não existe ou foi movido.",
+    "notFoundHome": "Voltar à página inicial",
+    "heroRoute": "Rio de Janeiro. Ilha Grande",
+    "heroPrice": "R$ 240 por pessoa",
+    "heroWindow": "Pickup 06:30–08:00. Van e barco"
   },
   "login": {
     "backHome": "Voltar para a página inicial",
@@ -104,7 +114,9 @@
     "linkSentEmail": "Enviamos um link para {destination}. Clique no link do e-mail para entrar.",
     "linkHint": "Não encontrou? Confira o spam ou reenvie o link.",
     "googleLoading": "A abrir o Google…",
-    "callbackError": "Não foi possível concluir o login. Tente de novo."
+    "callbackError": "Não foi possível concluir o login. Tente de novo.",
+    "terms": "Termos. Em breve",
+    "privacy": "Privacidade. Em breve"
   },
   "metadata": {
     "description": "Seu site de reservas de transfers turísticos. Sua marca, sua conta Stripe, pronto para qualquer cliente. Reserve 2x mais viagens com metade do trabalho de suporte e operação.",

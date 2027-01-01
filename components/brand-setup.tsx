@@ -47,6 +47,8 @@ export function BrandSetup() {
     createClient() ? "loading" : "notConfigured",
   );
   const [reloadKey, setReloadKey] = useState(0);
+  const [showSkeleton, setShowSkeleton] = useState(false);
+  useEffect(() => { const id = setTimeout(() => setShowSkeleton(true), 350); return () => clearTimeout(id); }, []);
   const [userId, setUserId] = useState<string | null>(null);
 
   const [companyName, setCompanyName] = useState("Vagalume Transfers");
@@ -251,7 +253,7 @@ export function BrandSetup() {
           </nav>
         </header>
 
-        {loadState === "loading" ? (
+        {loadState === "loading" && showSkeleton ? (
           <div aria-busy="true" className="flex flex-wrap items-start gap-7">
             <div className="flex flex-[1_1_min(480px,100%)] flex-col gap-[22px] rounded-[28px] bg-white p-7">
               <div className="tb-skeleton h-10 w-56 rounded-2xl bg-pale-panel" />
@@ -262,7 +264,7 @@ export function BrandSetup() {
             <div className="tb-skeleton mx-auto h-[660px] w-full max-w-[340px] flex-[0_1_340px] rounded-[44px] bg-pale-panel" />
             <span className="sr-only">{t("loading")}</span>
           </div>
-        ) : loadState !== "ready" ? (
+        ) : loadState === "loading" ? <div aria-busy="true" className="min-h-[400px]" /> : loadState !== "ready" ? (
           <div className="tb-rise flex max-w-[640px] flex-col items-start gap-5 rounded-[28px] bg-white p-7">
             <p role="alert" className="text-[17px] text-muted-foreground">
               {loadState === "notConfigured" ? t("notConfigured") : t("loadError")}
