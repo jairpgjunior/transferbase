@@ -341,3 +341,8 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 4. **GTM testa como cliente** ao terminar cada trabalho. Seed é GTM. DEV usa fixtures de teste, nunca seed na base.
 5. **Launch consistency sempre.** Sem links partidos, inativos em breve, i18n sem mistura, sem placeholders de template visíveis, feedback em toda ação (copiar, guardar, loading por método), footer e info reais, 404 localizada, sitemap robots, sessão persistente.
 6. **QA checklist no PR.** Preview, roteiro checklist com resultado esperado, testes exatos, screenshots só atuais, consola zero erros desktop e mobile, cliques reais nos fluxos críticos.
+
+## Security gate
+
+- CI workflows declare least-privilege `permissions:` (default `contents: read`). CodeQL Analyze actions + javascript-typescript must pass; open code-scanning alerts block merge unless triaged with written reason.
+- Use eresus-pr-security-review and eresus-codeql-heuristics skills for PR security review and CodeQL triage. Never suppress without reason in PR.
