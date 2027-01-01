@@ -65,7 +65,8 @@
     "mockAdminCapacity": "Capacidade do dia",
     "mockAdminLink": "Link de pagamento",
     "mockSeoQuery": "transfer aeroporto Porto",
-    "mockSeoResult": "vagalume.transferbase.com"
+    "mockSeoResult": "vagalume.transferbase.com",
+    "comingSoon": "Em breve"
   },
   "login": {
     "backHome": "Voltar para a página inicial",

@@ -239,13 +239,15 @@ export function BrandSetup() {
             >
               {t("tabBrand")}
             </span>
-            <Link
-              href="/studio#payments"
-              aria-label={t("paymentsSoon")}
-              className="tb-press flex h-12 items-center rounded-3xl bg-white px-6 font-bold text-ink"
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              title={t("paymentsSoon")}
+              className="flex h-12 cursor-not-allowed items-center rounded-3xl bg-white px-6 font-bold text-ink opacity-60"
             >
-              {t("tabPayments")}
-            </Link>
+              {t("paymentsSoon")}
+            </button>
           </nav>
         </header>
 

@@ -65,7 +65,8 @@
     "mockAdminCapacity": "Capacidad del día",
     "mockAdminLink": "Enlace de pago",
     "mockSeoQuery": "transfer aeropuerto Oporto",
-    "mockSeoResult": "vagalume.transferbase.com"
+    "mockSeoResult": "vagalume.transferbase.com",
+    "comingSoon": "Próximamente"
   },
   "login": {
     "backHome": "Volver al inicio",

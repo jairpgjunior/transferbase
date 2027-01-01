@@ -135,6 +135,7 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   (onboarding guiado, estado/KYC, payouts, payment links, webhooks).
 - **Supabase fica na Europa (eu-west-1)** — não recriar em São Paulo.
 
+- **Sem links ou botões partidos para 404** (Jair, 1 Jan 2027). Destino por construir fica inativo com estado em breve. Botão disabled, label ou tooltip, cursor não pointer. Nunca apontar para âncora ou página placeholder como se fosse real.
 - **Cursor mãozinha sempre** em elementos clicáveis (button, link, role=button/menuitem, select, label, checkbox/radio); disabled = not-allowed. **Sem travessões (—) em texto visível ao usuário**: usar `. ` + maiúscula (ex. "Placeholder. Ilustração principal"); intervalos/dados (08:34–08:44, AA-00-AA) mantêm-se.
 
 ## Produto: capacidade, lista de espera, preço e homepage (Jair, 1 Jan 2027, #9)

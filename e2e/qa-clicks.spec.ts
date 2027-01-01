@@ -51,6 +51,22 @@ test.describe("click-through + edge cases (QA roteiro)", () => {
   });
 });
 
+test.describe("no broken links", () => {
+  test("internal links resolve, unfinished destinations inactive", async ({ page }) => {
+    await page.goto("/");
+    const traveller = page.getByRole("button", { name: /visão do viajante/ });
+    await expect(traveller).toBeDisabled();
+    await expect(traveller).not.toHaveCSS("cursor", "pointer");
+    const hrefs = await page.locator("a[href^='/']").evaluateAll((els) =>
+      [...new Set(els.map((e) => e.getAttribute("href")!))]);
+    expect(hrefs.length).toBeGreaterThan(0);
+    for (const href of hrefs) {
+      const res = await page.request.get(href.split("#")[0] || "/");
+      expect(res.status(), href).toBeLessThan(400);
+    }
+  });
+});
+
 test.describe("integration + contract (Supabase Auth mocks)", () => {
   test("magic-link request contract: POST /auth/v1/otp shape + redirect", async ({ page }) => {
     let body: Record<string, unknown> = {}; let headers: Record<string, string> = {};
