@@ -17,15 +17,15 @@ const COPY = {
 
 const PICKUPS = [
   { id:"copacabana", label:"Copacabana", address:"Av. Atlântica, 1702, Posto 5, Copacabana, Rio de Janeiro", lat:-22.9868, lng:-43.1897, surcharge:0 },
-  { id:"ipanema", label:"Ipanema", address:"Praça General Osório, Rua Jangadeiros, Ipanema, Rio de Janeiro", lat:-22.9846, lng:-43.1988, surcharge:0 },
+  { id:"ipanema", label:"Ipanema", address:"Praça General Osório, s/n, Rua Jangadeiros, Ipanema, Rio de Janeiro", lat:-22.9846, lng:-43.1988, surcharge:0 },
   { id:"leblon", label:"Leblon", address:"Av. Ataulfo de Paiva, 1079, Leblon, Rio de Janeiro", lat:-22.9840, lng:-43.2249, surcharge:0 },
   { id:"galeao", label:"Aeroporto do Galeão", address:"Av. Vinte de Janeiro, s/n, Terminal 2, Ilha do Governador, Rio de Janeiro", lat:-22.8099, lng:-43.2505, surcharge:40 },
 ];
 const DROPOFFS = [
-  { id:"abraao", label:"Vila do Abraão", address:"Rua da Praia, píer principal, Vila do Abraão, Ilha Grande, Angra dos Reis", lat:-23.1463, lng:-44.1720 },
-  { id:"araca", label:"Praia do Araçá", address:"Píer da Praia do Araçá, Ilha Grande, Angra dos Reis", lat:-23.1550, lng:-44.1850 },
+  { id:"abraao", label:"Vila do Abraão", address:"Rua da Praia, s/n, píer principal, Vila do Abraão, Ilha Grande, Angra dos Reis", lat:-23.1463, lng:-44.1720 },
+  { id:"araca", label:"Praia do Araçá", address:"Estrada do Araçá, s/n, píer da Praia do Araçá, Ilha Grande, Angra dos Reis", lat:-23.1550, lng:-44.1850 },
 ];
-const PIER = { id:"pier", label:"Conceição de Jacareí", address:"Av. Getúlio Vargas, píer de Conceição de Jacareí, Mangaratiba", lat:-22.9264, lng:-44.1028 };
+const PIER = { id:"pier", label:"Conceição de Jacareí", address:"Av. Getúlio Vargas, s/n, píer de Conceição de Jacareí, Mangaratiba", lat:-22.9264, lng:-44.1028 };
 const TIMES = [
   { time:"07:00", seats:8, windowStart:"06:30", windowEnd:"08:00", pierArrival:"11:00", wait:"30 min", boat:"11:30", arrival:"12:20", durationStart:"4h20", durationEnd:"5h50" },
   { time:"10:30", seats:3, windowStart:"09:30", windowEnd:"11:00", pierArrival:"14:30", wait:"30 min", boat:"15:00", arrival:"15:50", durationStart:"4h50", durationEnd:"6h20" },
@@ -56,33 +56,55 @@ function toQuery(s:Sel){
 }
 
 type Point = { id:string; label:string; address:string; lat:number; lng:number };
-/** Fitted OSM map. Route, markers, popup, zoom controls, address click. */
+/** Fitted OSM map. Route, markers, popup, zoom controls, address click.
+ * Coordinates are projected once at zoom 11. The fit span is derived from the
+ * actual route bounding box (not fixed constants), marker size is a fraction
+ * of the visible span, so markers stay separated and clickable at every zoom.
+ * Highlighting a point zooms to 40% of the fit span centred on that point.
+ * Zoom buttons scale the span; tile zoom follows so tiles stay sharp. */
 function RouteMap({from,to,labels,highlight,onSelect}:{from:Point;to:Point;labels:{route:string;fallback:string;zoomIn:string;zoomOut:string;fitRoute:string;close:string};highlight:string;onSelect:(id:string)=>void}){
   const [tileError,setTileError]=useState(false);
-  const mountedRef=useRef(false);
-  useEffect(()=>{ mountedRef.current=true; },[]);
   const [zoomOffset,setZoomOffset]=useState(0);
-  const zoom=9+zoomOffset, size=256*Math.pow(2,zoom), scale=Math.pow(2,zoomOffset);
-  const proj=(lat:number,lng:number)=>{ const x=(lng+180)/360*size; const s=Math.sin(lat*Math.PI/180); const y=(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*size; return {x,y}; };
+  const boxRef=useRef<HTMLDivElement>(null);
+  const [aspect,setAspect]=useState(1.9);
+  useEffect(()=>{
+    const el=boxRef.current; if(!el) return;
+    const update=()=>{ const r=el.getBoundingClientRect(); if(r.width>0&&r.height>0) setAspect(r.width/r.height); };
+    update();
+    const ro=new ResizeObserver(update); ro.observe(el);
+    return ()=>ro.disconnect();
+  },[]);
+  const BASE_ZOOM=11, size=256*Math.pow(2,BASE_ZOOM);
+  const proj=(lat:number,lng:number)=>{ const x=(lng+180)/360*size; const sn=Math.sin(lat*Math.PI/180); const y=(0.5-Math.log((1+sn)/(1-sn))/(4*Math.PI))*size; return {x,y}; };
   const points=[from,PIER,to];
   const pts=points.map(p=>proj(p.lat,p.lng));
   const ids=points.map(p=>p.id);
-  const focus=pts[ids.indexOf(highlight)] ?? pts[0];
-  const routeSpanX=Math.max(...pts.map(p=>p.x))-Math.min(...pts.map(p=>p.x));
-  const spanX=highlight==="route" ? routeSpanX+18000*scale : 11000*scale;
-  const spanY=spanX*0.55;
-  const minX=highlight==="route" ? Math.min(...pts.map(p=>p.x))-9000*scale : focus.x-spanX/2;
-  const minY=highlight==="route" ? (Math.min(...pts.map(p=>p.y))+Math.max(...pts.map(p=>p.y)))/2-spanY/2 : focus.y-spanY/2;
+  const minPx=Math.min(...pts.map(p=>p.x)), maxPx=Math.max(...pts.map(p=>p.x));
+  const minPy=Math.min(...pts.map(p=>p.y)), maxPy=Math.max(...pts.map(p=>p.y));
+  const ASPECT=aspect; // measured box aspect, so slice never crops markers
+  const fitSpanX=Math.max((maxPx-minPx)*1.3,(maxPy-minPy)*ASPECT*1.3,600);
+  const focusIdx=ids.indexOf(highlight);
+  const centre=focusIdx>=0?pts[focusIdx]:{x:(minPx+maxPx)/2,y:(minPy+maxPy)/2};
+  const baseSpan=focusIdx>=0?fitSpanX*0.4:fitSpanX;
+  const spanX=baseSpan/Math.pow(2,zoomOffset);
+  const spanY=spanX/ASPECT;
+  const minX=centre.x-spanX/2, minY=centre.y-spanY/2;
+  const tileZoom=Math.max(8,Math.min(15,BASE_ZOOM+zoomOffset+(focusIdx>=0?1:0)));
+  const tileUnit=256*Math.pow(2,BASE_ZOOM-tileZoom); // tile size in projected units
   const tiles:{x:number;y:number}[]=[];
-  for(let tx=Math.floor(minX/256);tx<=Math.floor((minX+spanX)/256);tx++)
-    for(let ty=Math.floor(minY/256);ty<=Math.floor((minY+spanY)/256);ty++) tiles.push({x:tx,y:ty});
-  const pin=(p:{x:number;y:number},color:string,point:Point)=>(<g key={point.id} role="button" aria-label={`${point.label}. ${point.address}`} tabIndex={0} onClick={()=>onSelect(point.id)} onKeyDown={e=>{if(e.key==="Enter")onSelect(point.id);}} className="cursor-pointer"><circle cx={p.x} cy={p.y} r={(highlight===point.id?300:210)*scale} fill={color} stroke={highlight===point.id?"#17191F":"#fff"} strokeWidth={(highlight===point.id?110:70)*scale}/><title>{point.label}. {point.address}</title></g>);
-  const popup=points[ids.indexOf(highlight)];
+  for(let tx=Math.floor(minX/tileUnit);tx<=Math.floor((minX+spanX)/tileUnit);tx++)
+    for(let ty=Math.floor(minY/tileUnit);ty<=Math.floor((minY+spanY)/tileUnit);ty++) tiles.push({x:tx,y:ty});
+  const pin=(pt:{x:number;y:number},color:string,point:Point)=>{
+    const active=highlight===point.id;
+    const r=spanX*(active?0.02:0.014);
+    return <g key={point.id} role="button" aria-label={`${point.label}. ${point.address}`} tabIndex={0} onClick={()=>onSelect(point.id)} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onSelect(point.id);}}} className="cursor-pointer"><circle cx={pt.x} cy={pt.y} r={r} fill={color} stroke={active?"#17191F":"#fff"} strokeWidth={r*0.35}/><title>{`${point.label}. ${point.address}`}</title></g>;
+  };
+  const popup=focusIdx>=0?points[focusIdx]:undefined;
   const controlBtn="flex h-10 w-10 items-center justify-center rounded-full bg-white text-lg font-bold shadow-md transition hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-40";
-  return <div className="relative">
-    <svg role="img" aria-label={labels.route} viewBox={`${minX} ${minY} ${spanX} ${spanY}`} className="h-[320px] w-full bg-[#E4ECEA] transition-all duration-500 md:h-[380px]" preserveAspectRatio="xMidYMid slice">
-      {!tileError && tiles.map(tl=><image key={`${zoom}-${tl.x}-${tl.y}`} href={`https://tile.openstreetmap.org/${zoom}/${tl.x}/${tl.y}.png`} x={tl.x*256} y={tl.y*256} width={256} height={256} onError={()=>{if(mountedRef.current)setTileError(true);}}/>)}
-      <polyline points={pts.map(p=>`${p.x},${p.y}`).join(" ")} fill="none" stroke="#0B6FC2" strokeWidth={110*scale} strokeLinejoin="round" strokeDasharray={`${420*scale} ${240*scale}`}/>
+  return <div className="relative" ref={boxRef}>
+    <svg role="img" aria-label={labels.route} viewBox={`${minX} ${minY} ${spanX} ${spanY}`} className="h-[320px] w-full bg-[#E4ECEA] md:h-[380px]" preserveAspectRatio="xMidYMid slice">
+      {!tileError && tiles.map(tl=><image key={`${tileZoom}-${tl.x}-${tl.y}`} href={`https://tile.openstreetmap.org/${tileZoom}/${tl.x}/${tl.y}.png`} x={tl.x*tileUnit} y={tl.y*tileUnit} width={tileUnit} height={tileUnit} onError={()=>setTileError(true)}/>)}
+      <polyline points={pts.map(p=>`${p.x},${p.y}`).join(" ")} fill="none" stroke="#0B6FC2" strokeWidth={spanX*0.006} strokeLinejoin="round" strokeDasharray={`${spanX*0.02} ${spanX*0.012}`}/>
       {pin(pts[0],"#0B6FC2",from)}{pin(pts[1],"#B4460F",PIER)}{pin(pts[2],"#0F766E",to)}
     </svg>
     <div className="absolute right-3 top-3 flex flex-col gap-2">
@@ -90,7 +112,7 @@ function RouteMap({from,to,labels,highlight,onSelect}:{from:Point;to:Point;label
       <button type="button" aria-label={labels.zoomOut} disabled={zoomOffset<=-1} onClick={()=>setZoomOffset(z=>Math.max(-1,z-1))} className={controlBtn}>−</button>
       <button type="button" aria-label={labels.fitRoute} title={labels.fitRoute} onClick={()=>{onSelect("route");setZoomOffset(0);}} className={`${controlBtn} text-sm`}>⤢</button>
     </div>
-    {popup && <div role="status" className="absolute left-3 top-3 max-w-[calc(100%-5.5rem)] rounded-2xl bg-white/97 px-4 py-3 shadow-md sm:max-w-sm">
+    {popup && <div role="status" className="absolute left-3 top-3 max-w-[calc(100%-5.5rem)] rounded-2xl bg-white/95 px-4 py-3 pr-10 shadow-md sm:max-w-sm">
       <p className="font-bold">{popup.label}</p>
       <p className="mt-0.5 text-sm text-muted-foreground">{popup.address}</p>
       <button type="button" aria-label={labels.close} onClick={()=>onSelect("route")} className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full font-bold hover:bg-muted">×</button>
@@ -102,7 +124,6 @@ function RouteMap({from,to,labels,highlight,onSelect}:{from:Point;to:Point;label
 
 export function BookingPrototype({locale,initial}:{locale:string;initial?:Record<string,string|undefined>}) {
   const t = COPY[locale as keyof typeof COPY] ?? COPY["pt-BR"];
-  const intlLocale = locale==="en" ? "en-US" : locale==="es" ? "es-ES" : "pt-BR";
   const [sel,setSel]=useState<Sel>(()=>validSel(initial??{}));
   const [copied,setCopied]=useState<"idle"|"ok"|"fail">("idle");
   const [done,setDone]=useState(false);
@@ -120,14 +141,18 @@ export function BookingPrototype({locale,initial}:{locale:string;initial?:Record
   const unit=PRICE+fromPoint.surcharge;
   const total=unit*sel.pax+BAG_PRICE*sel.bags;
   const waitlist=selected.seats===0;
-  const today=new Date(); today.setHours(0,0,0,0);
-  const dateObj=new Date(`${sel.date}T00:00:00`);
-  const pastDate=!sel.date || Number.isNaN(dateObj.getTime()) || dateObj<today;
+  const todayStr=new Date().toISOString().slice(0,10);
+  const pastDate=!sel.date || Number.isNaN(Date.parse(`${sel.date}T00:00:00Z`)) || sel.date<todayStr;
   const overCapacity=selected.seats>0 && sel.pax>selected.seats;
   const minPax=sel.pax<1;
   const invalid=pastDate||overCapacity||minPax;
-  const money=(v:number)=>new Intl.NumberFormat(intlLocale,{style:"currency",currency:"BRL",maximumFractionDigits:0}).format(v);
-  const dateLabel=pastDate && !sel.date ? "" : new Intl.DateTimeFormat(intlLocale,{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(`${sel.date || DEFAULTS.date}T12:00:00Z`));
+  // Deterministic formatting: Intl output differs between Node and Chromium
+  // ICU builds, which breaks hydration (React #418). Format by hand per locale.
+  const money=(v:number)=>locale==="en"?`R$${v}`:`R$ ${v}`;
+  const MONTHS:Record<string,string[]>={"pt-BR":["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"],en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],es:["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"]};
+  const WEEKDAYS:Record<string,string[]>={"pt-BR":["dom","seg","ter","qua","qui","sex","sáb"],en:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],es:["dom","lun","mar","mié","jue","vie","sáb"]};
+  const dateLabel=(()=>{ if(!sel.date) return ""; const d=new Date(`${sel.date}T12:00:00Z`); if(Number.isNaN(d.getTime())) return ""; const wd=(WEEKDAYS[locale]??WEEKDAYS["pt-BR"])[d.getUTCDay()]; const mo=(MONTHS[locale]??MONTHS["pt-BR"])[d.getUTCMonth()];
+    return locale==="en"?`${wd}, ${mo} ${d.getUTCDate()}, ${d.getUTCFullYear()}`:`${wd}, ${d.getUTCDate()} de ${mo} de ${d.getUTCFullYear()}`; })();
   const windowLabel=`${selected.windowStart} ${t.windowSep} ${selected.windowEnd}`;
   const durationLabel=`${selected.durationStart} ${t.windowSep} ${selected.durationEnd}`;
 
@@ -152,13 +177,13 @@ export function BookingPrototype({locale,initial}:{locale:string;initial?:Record
   const showReview=variant==="c"&&step===3;
 
   return <main className="mx-auto w-full max-w-6xl px-5 pb-48 pt-10 lg:pb-28">
-    <div className="flex items-start justify-between gap-4">
-      <div>
+    <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="order-2 w-full min-w-0 sm:order-1 sm:w-auto sm:flex-1">
         <p className="text-sm font-bold text-accent">Ilha Grande Transfers. transferbase.app</p>
         <h1 className="mt-2 text-4xl font-bold">{t.title}</h1>
         <p className="mt-2 text-muted-foreground">{t.sub}</p>
       </div>
-      <LocaleSwitcher/>
+      <div className="order-1 ml-auto shrink-0 sm:order-2 sm:ml-0"><LocaleSwitcher/></div>
     </div>
 
     {variant==="c" && <ol className="mt-6 flex flex-wrap gap-2" aria-label="Steps">
@@ -174,7 +199,7 @@ export function BookingPrototype({locale,initial}:{locale:string;initial?:Record
       </>}
       {showWhen && <>
         <div className={field}><label className={label} htmlFor="date">{t.date}</label>
-          <input id="date" type="date" min={today.toISOString().slice(0,10)} aria-invalid={pastDate} className={control} value={sel.date} onChange={e=>update({date:e.target.value})}/></div>
+          <input id="date" type="date" min={todayStr} aria-invalid={pastDate} className={control} value={sel.date} onChange={e=>update({date:e.target.value})}/></div>
         {variant!=="b" && <div className={field}><label className={label} htmlFor="time">{t.time}</label>
           <select id="time" className={control} value={sel.time} onChange={e=>update({time:e.target.value})}>{TIMES.map(x=><option key={x.time} value={x.time}>{x.time}{x.seats===0?` · ${t.waitlist}`:` · ${x.seats} ${t.seats}`}</option>)}</select></div>}
         <div className={field}><label className={label} htmlFor="pax">{t.pax}</label>
@@ -207,7 +232,7 @@ export function BookingPrototype({locale,initial}:{locale:string;initial?:Record
 
     <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
       <section className="overflow-hidden rounded-[28px] bg-white shadow-sm">
-        <RouteMap key={`${highlight}-${fromPoint.id}-${toPoint.id}`} from={fromPoint} to={toPoint} labels={{route:t.route,fallback:t.mapFallback,zoomIn:t.zoomIn,zoomOut:t.zoomOut,fitRoute:t.fitRoute,close:t.close}} highlight={highlight} onSelect={selectPoint}/>
+        <RouteMap from={fromPoint} to={toPoint} labels={{route:t.route,fallback:t.mapFallback,zoomIn:t.zoomIn,zoomOut:t.zoomOut,fitRoute:t.fitRoute,close:t.close}} highlight={highlight} onSelect={selectPoint}/>
         <div className="p-5">
           <h2 className="text-xl font-bold">{t.route}</h2>
           <ol className="mt-4 space-y-4">
