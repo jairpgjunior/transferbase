@@ -13,7 +13,7 @@
     "signedOutCopy": "Sign in with an email code or Google to see your session.",
     "signedOutTitle": "You are not signed in",
     "signingOut": "Signing out…",
-    "subtitle": "Sign-in confirmed. This is the simple session screen — the operator dashboard comes in the next slice.",
+    "subtitle": "Sign-in confirmed. This is the simple session screen. The operator dashboard comes in the next slice.",
     "title": "You are signed in",
     "userId": "User ID"
   },
@@ -28,8 +28,8 @@
     "driverOnWay": "Your driver is on the way",
     "goesToStripe": "Goes to your Stripe account",
     "headline": "Book 2x more trips with half the support and operation work",
-    "heroPlaceholder": "Placeholder — hero illustration",
-    "mapPlaceholder": "Placeholder — mini map",
+    "heroPlaceholder": "Placeholder. Hero illustration",
+    "mapPlaceholder": "Placeholder. Mini map",
     "paidCopy": "Create a Stripe account and receive payments from travellers.",
     "paidTitle": "Paid to you",
     "pickupPlace": "Porto Airport",
@@ -59,7 +59,7 @@
     "invalidIdentifier": "Check the email you entered.",
     "notConfigured": "Supabase is not configured in this environment yet. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.",
     "or": "or",
-    "placeholder": "Placeholder — login illustration",
+    "placeholder": "Placeholder. Login illustration",
     "resend": "Resend link",
     "resendIn": "Resend in {seconds}s",
     "sendCode": "Send sign-in link",
@@ -77,8 +77,8 @@
   },
   "metadata": {
     "description": "Your own booking site for tourism transfers. Your brand, your Stripe account, ready for any client. Book 2x more trips with half the support and operation work.",
-    "ogTitle": "transferbase — book 2x more trips with half the support work",
-    "title": "transferbase — your own booking site for tourism transfers"
+    "ogTitle": "transferbase. Book 2x more trips with half the support work",
+    "title": "transferbase. Your own booking site for tourism transfers"
   },
   "nav": {
     "createSite": "Create your site",

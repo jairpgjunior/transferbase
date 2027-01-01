@@ -129,7 +129,7 @@ export default function DashboardPage() {
         dateStyle: "medium",
         timeStyle: "short",
       }).format(new Date(user.created_at))
-    : "—";
+    : "N/D";
 
   const rows: Array<{ label: string; value: React.ReactNode }> = [
     {
@@ -149,7 +149,7 @@ export default function DashboardPage() {
         </span>
       ),
     },
-    { label: t("email"), value: user.email ?? "—" },
+    { label: t("email"), value: user.email ?? "N/D" },
     { label: t("provider"), value: provider },
     { label: t("createdAt"), value: createdAt },
   ];

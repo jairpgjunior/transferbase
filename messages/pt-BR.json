@@ -13,7 +13,7 @@
     "signedOutCopy": "Entre com código no e-mail ou com Google para ver sua sessão.",
     "signedOutTitle": "Você não está logado",
     "signingOut": "Saindo…",
-    "subtitle": "Login confirmado. Esta é a tela simples de sessão — o painel do operador vem na próxima fatia.",
+    "subtitle": "Login confirmado. Esta é a tela simples de sessão. O painel do operador vem na próxima fatia.",
     "title": "Você está logado",
     "userId": "User ID"
   },
@@ -28,8 +28,8 @@
     "driverOnWay": "Seu motorista está a caminho",
     "goesToStripe": "Vai para a sua conta Stripe",
     "headline": "Reserve 2x mais viagens com metade do trabalho de suporte e operação",
-    "heroPlaceholder": "Placeholder — ilustração principal",
-    "mapPlaceholder": "Placeholder — minimapa",
+    "heroPlaceholder": "Placeholder. Ilustração principal",
+    "mapPlaceholder": "Placeholder. Minimapa",
     "paidCopy": "Crie uma conta Stripe e receba pagamentos dos viajantes.",
     "paidTitle": "Pagamento para você",
     "pickupPlace": "Aeroporto do Porto",
@@ -59,7 +59,7 @@
     "invalidIdentifier": "Confira o e-mail digitado.",
     "notConfigured": "Supabase ainda não configurado neste ambiente. Defina NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.",
     "or": "ou",
-    "placeholder": "Placeholder — ilustração do login",
+    "placeholder": "Placeholder. Ilustração do login",
     "resend": "Reenviar link",
     "resendIn": "Reenviar em {seconds}s",
     "sendCode": "Enviar link de acesso",
@@ -77,8 +77,8 @@
   },
   "metadata": {
     "description": "Seu site de reservas de transfers turísticos. Sua marca, sua conta Stripe, pronto para qualquer cliente. Reserve 2x mais viagens com metade do trabalho de suporte e operação.",
-    "ogTitle": "transferbase — reserve 2x mais viagens com metade do trabalho de suporte",
-    "title": "transferbase — seu site de reservas de transfers turísticos"
+    "ogTitle": "transferbase. Reserve 2x mais viagens com metade do trabalho de suporte",
+    "title": "transferbase. Seu site de reservas de transfers turísticos"
   },
   "nav": {
     "createSite": "Crie seu site",

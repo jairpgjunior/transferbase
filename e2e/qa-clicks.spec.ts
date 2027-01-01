@@ -59,9 +59,11 @@ test.describe("integration + contract (Supabase Auth mocks)", () => {
       await route.fulfill({ status: 200, contentType: "application/json", body: "{}" });
     });
     await page.goto("/login");
+    await expect(page.getByRole("button", { name: "Continuar com Google" })).toHaveCSS("cursor", "pointer");
     await page.getByLabel("E-mail").fill(QA_TEST_USER.email);
     await page.getByRole("button", { name: "Enviar link de acesso" }).click();
     await expect(page.getByText("Verifique seu e-mail")).toBeVisible();
+    expect(await page.title()).not.toContain("—");
     expect(body.email).toBe(QA_TEST_USER.email);
     expect(decodeURIComponent(String(body.__url))).toContain("/auth/callback?next=");
     expect(headers.apikey).toBeTruthy();
@@ -121,3 +123,4 @@ test.describe("highlighted QA screenshots (critical only)", () => {
     await page.screenshot({ path: `${dir}/login-es-${s}.jpg`, type: "jpeg", quality: 72 });
   });
 });
+
