@@ -22,13 +22,20 @@ export const ANALYTICS_EVENTS = [
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[number];
 export type AnalyticsRole = "operator" | "driver" | "traveller";
 
-export function posthogConfig(env: Record<string, string | undefined> = process.env) {
-  const key = env.NEXT_PUBLIC_POSTHOG_KEY;
-  const enabled = env.NEXT_PUBLIC_POSTHOG_ENABLED === "true" && Boolean(key);
+export function posthogConfig(env?: Record<string, string | undefined>) {
+  // Direct process.env.NEXT_PUBLIC_* references are required so Next inlines
+  // them into the client bundle. Dynamic access via a default process.env
+  // parameter is not replaced at build time and stays undefined in browser.
+  const key = env ? env.NEXT_PUBLIC_POSTHOG_KEY : process.env.NEXT_PUBLIC_POSTHOG_KEY;
+  const flag = env
+    ? env.NEXT_PUBLIC_POSTHOG_ENABLED
+    : process.env.NEXT_PUBLIC_POSTHOG_ENABLED;
+  const host = env ? env.NEXT_PUBLIC_POSTHOG_HOST : process.env.NEXT_PUBLIC_POSTHOG_HOST;
+  const enabled = flag === "true" && Boolean(key);
   return {
     enabled,
     key: key ?? "",
-    host: env.NEXT_PUBLIC_POSTHOG_HOST || "https://eu.i.posthog.com",
+    host: host || "https://eu.i.posthog.com",
   };
 }
 
