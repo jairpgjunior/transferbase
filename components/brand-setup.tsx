@@ -51,8 +51,8 @@ export function BrandSetup() {
   useEffect(() => { const id = setTimeout(() => setShowSkeleton(true), 350); return () => clearTimeout(id); }, []);
   const [userId, setUserId] = useState<string | null>(null);
 
-  const [companyName, setCompanyName] = useState("Vagalume Transfers");
-  const [slug, setSlug] = useState("vagalume");
+  const [companyName, setCompanyName] = useState("");
+  const [slug, setSlug] = useState("");
   const [brandColor, setBrandColor] = useState<string>(BRAND_COLORS[0]);
   const [logoPreview, setLogoPreview] = useState<string | null>(null);
   const [logoPath, setLogoPath] = useState<string | null>(null);
