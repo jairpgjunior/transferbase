@@ -63,16 +63,16 @@ function RouteMap({from,to,labels,highlight,onSelect}:{from:Point;to:Point;label
   useEffect(()=>{ mountedRef.current=true; },[]);
   const [zoomOffset,setZoomOffset]=useState(0);
   const zoom=9+zoomOffset, size=256*Math.pow(2,zoom), scale=Math.pow(2,zoomOffset);
-  const proj=(lat:number,lng:number)=>{ const x=(lng+180)/360*size; const s=Math.sin(lat*Math.PI/180); const y=(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*size; return {x,y}; };
+  const proj=(lat:number,lng:number)=>{ const x=(lng+180)/360*size; const s=Math.sin(lat*Math.PI/180); const y=(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*size; return {x:Math.round(x),y:Math.round(y)}; };
   const points=[from,PIER,to];
   const pts=points.map(p=>proj(p.lat,p.lng));
   const ids=points.map(p=>p.id);
   const focus=pts[ids.indexOf(highlight)] ?? pts[0];
   const routeSpanX=Math.max(...pts.map(p=>p.x))-Math.min(...pts.map(p=>p.x));
-  const spanX=highlight==="route" ? routeSpanX+18000*scale : 11000*scale;
-  const spanY=spanX*0.55;
-  const minX=highlight==="route" ? Math.min(...pts.map(p=>p.x))-9000*scale : focus.x-spanX/2;
-  const minY=highlight==="route" ? (Math.min(...pts.map(p=>p.y))+Math.max(...pts.map(p=>p.y)))/2-spanY/2 : focus.y-spanY/2;
+  const spanX=Math.round(highlight==="route" ? routeSpanX+18000*scale : 11000*scale);
+  const spanY=Math.round(spanX*0.55);
+  const minX=Math.round(highlight==="route" ? Math.min(...pts.map(p=>p.x))-9000*scale : focus.x-spanX/2);
+  const minY=Math.round(highlight==="route" ? (Math.min(...pts.map(p=>p.y))+Math.max(...pts.map(p=>p.y)))/2-spanY/2 : focus.y-spanY/2);
   const tiles:{x:number;y:number}[]=[];
   for(let tx=Math.floor(minX/256);tx<=Math.floor((minX+spanX)/256);tx++)
     for(let ty=Math.floor(minY/256);ty<=Math.floor((minY+spanY)/256);ty++) tiles.push({x:tx,y:ty});
