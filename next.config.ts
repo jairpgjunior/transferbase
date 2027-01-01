@@ -1,8 +1,15 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
+  images: {
+    // Destination photos from public image banks (prototype);
+    // licensed sources (Unsplash/Pexels) in production — see DESIGN.md.
+    remotePatterns: [{ protocol: "https", hostname: "blog.tauck.com" }],
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {
@@ -14,4 +21,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

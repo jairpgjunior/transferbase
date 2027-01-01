@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Transferbase
 
-## Getting Started
+SaaS para operadores de transfers turísticos: site de reservas próprio com a
+marca do operador (subdomínio + domínio próprio), pagamentos Stripe para a
+conta do operador, rotas partilhadas com pontos de pickup e janelas de
+10–20 min, reserva/alteração/cancelamento pelo viajante e tracking do
+motorista ao vivo. SEO das páginas dos operadores é capacidade core.
 
-First, run the development server:
+Stack: Next.js (App Router) + React + TypeScript, shadcn/ui + Tailwind,
+Supabase (Postgres/Auth/Storage), PostHog, deploy Vercel. i18n: pt-BR
+(default), en (`/en`), es (`/es`).
+
+## Começar
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run test       # Vitest
+npm run test:e2e   # Playwright desktop + mobile
+npm run lint && npm run typecheck && npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Env: ver `.env.example` (Supabase URL + publishable key; sem env a app não
+crasha e o login avisa). Nunca commitar segredos.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Workflow
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Backlog por feature no GitHub (não por tela); mapa wayfinder na issue #7.
+  Features: onboarding/marca → site/domínio → rotas/pickups/capacidade →
+  booking → pagamentos → gestão de reservas → SEO → tracking → motorista →
+  admin → despesas de combustível → dados/analytics.
+- Toda a issue declara Depends on / Blocked by / Blocks + labels de
+  prioridade/tipo/estado (`ready`/`blocked`); só se trabalha a frontier.
+- Intake de bugs/feedback: comentários Vercel, feedback PostHog na
+  plataforma e chat viram issue classificada (bug/chore/feature, prioridade,
+  bloqueios). Bug reproduz-se primeiro (Playwright, mocks de rede).
+- Antes de entregar preview: Playwright E2E + unit/lint/typecheck/build
+  verdes e relatório QA no PR com screenshots desktop+mobile.
+- Decisões importantes/arriscadas: ADR visual em `docs/adr/`.
+  Regras completas de trabalho em `AGENTS.md`; design em `DESIGN.md`.
+- Jair faz merge dos PRs.
