@@ -1,36 +1,36 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Transferbase logo: rounded-square mark with a route motif
- * (origin dot → dashed route → destination pin) + wordmark
- * ("transfer" in ink/white, "base" in accent, per exploration screens).
+ * Transferbase logo — variant 6 "Base", chosen by Jair 1 Jan 2027:
+ * big route dot over a bold arc + thick platform bar. Bold geometry only,
+ * readable at 16px (favicon/thumbnail). Wordmark: "transfer" ink/white,
+ * "base" accent/light-blue. Same mark in app/icon.svg for consistency.
  */
-export function LogoMark({ className }: { className?: string }) {
+export function LogoMark({
+  className,
+  tone = "color",
+}: {
+  className?: string;
+  tone?: "color" | "white";
+}) {
+  const primary = tone === "white" ? "#FFFFFF" : "#0B6FC2";
+  const secondary = tone === "white" ? "#7FC1EE" : "#17191F";
   return (
     <svg
-      viewBox="0 0 40 40"
+      viewBox="0 0 48 48"
       role="img"
       aria-hidden="true"
       className={cn("size-10 shrink-0", className)}
     >
-      <defs>
-        <linearGradient id="tb-logo-grad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#0B6FC2" />
-          <stop offset="100%" stopColor="#084E8A" />
-        </linearGradient>
-      </defs>
-      <rect width="40" height="40" rx="12" fill="url(#tb-logo-grad)" />
+      <circle cx="24" cy="13" r="7" fill={primary} />
       <path
-        d="M11 29 C 16 29, 15 18, 20 15 S 27 12, 29 10"
+        d="M8 32 a17 17 0 0 1 32 0"
         fill="none"
-        stroke="#FFFFFF"
-        strokeWidth="2.4"
+        stroke={secondary}
+        strokeWidth="7"
         strokeLinecap="round"
-        strokeDasharray="0.1 5"
       />
-      <circle cx="11" cy="29" r="3" fill="#FFFFFF" />
-      <circle cx="29" cy="10" r="3.4" fill="#FFFFFF" />
-      <circle cx="29" cy="10" r="1.5" fill="#0B6FC2" />
+      <rect x="4" y="37" width="40" height="8" rx="4" fill={primary} />
     </svg>
   );
 }
@@ -52,7 +52,7 @@ export function Logo({
       className={cn("inline-flex items-center gap-2.5", className)}
       aria-label="transferbase"
     >
-      <LogoMark className={mark} />
+      <LogoMark className={mark} tone={variant === "white" ? "white" : "color"} />
       <span
         aria-hidden="true"
         className={cn(

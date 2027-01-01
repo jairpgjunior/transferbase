@@ -119,3 +119,6 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   final e o chrome do protótipo é removido.
 - Seguir as skills do Matt Pocock à risca (wayfinder → grill → spec → tickets
   → prototype quando há dúvida → implement/tdd → code-review → testes/QA).
+- **Comentários Vercel (Jair, 1 Jan 2027):** verificar sempre os comentários
+  (toolbar threads via MCP Vercel) e responder começando com `By muse:`.
+  Polling de hora em hora (não há webhook de comentários na Vercel).

@@ -15,7 +15,8 @@ const COPY = {
     title: "Protótipo — logo / ícone",
     intro:
       "6 direções com geometria grossa, sem pontos pequenos. Cada opção é mostrada a 96/48/32/16px, em fundo claro/escuro/accent, numa aba do browser e num thumbnail. Escolhe uma — depois aplico a vencedora no login, na landing e no favicon (ícone da janela do browser).",
-    current: "Atual (pontos pequenos — rejeitado)",
+    current: "Escolhida e aplicada: variante 6 · Base",
+    chosen: "✓ Escolhida (1 jan 2027)",
     sizes: "Tamanhos",
     backgrounds: "Fundos",
     tab: "Aba do browser (16px)",
@@ -30,7 +31,8 @@ const COPY = {
     title: "Prototype — logo / icon",
     intro:
       "6 directions in bold geometry, no tiny dots. Each option is shown at 96/48/32/16px, on light/dark/accent backgrounds, in a browser tab and a thumbnail. Pick one — the winner then goes into login, landing and the favicon.",
-    current: "Current (tiny dots — rejected)",
+    current: "Chosen and applied: variant 6 · Base",
+    chosen: "✓ Chosen (1 Jan 2027)",
     sizes: "Sizes",
     backgrounds: "Backgrounds",
     tab: "Browser tab (16px)",
@@ -94,8 +96,13 @@ export default async function LogoPrototypePage({
                 style={{ animationDelay: `${i * 90}ms` }}
                 aria-label={locale === "en" ? option.nameEn : option.namePt}
               >
-                <h2 className="text-xl font-bold tracking-[-0.01em]">
+                <h2 className="flex flex-wrap items-center gap-2 text-xl font-bold tracking-[-0.01em]">
                   {locale === "en" ? option.nameEn : option.namePt}
+                  {option.id === 6 && (
+                    <span className="rounded-full bg-[#E3F4EA] px-2.5 py-1 text-xs font-semibold text-[#14632F]">
+                      {t.chosen}
+                    </span>
+                  )}
                 </h2>
                 <p className="mt-1 min-h-10 text-sm leading-snug text-[#555C69]">
                   {locale === "en" ? option.rationaleEn : option.rationalePt}
