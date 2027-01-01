@@ -1,7 +1,7 @@
 name: Chore
 description: Processo, infra ou manutenção (sem decisão de produto — essas são do Jair)
 title: "[chore] "
-labels: ["type:task", "ready"]
+labels: ["type:task", "status:backlog"]
 body:
   - type: textarea
     id: what
@@ -28,6 +28,29 @@ body:
         - "P2 — v1 posterior/operacional"
     validations:
       required: true
+  - type: dropdown
+    id: gtm-priority
+    attributes:
+      label: Prioridade GTM (aplicar também a label priority:now|next|later)
+      options:
+        - "now — esteira ativa DEV"
+        - "next — próxima leva"
+        - "later — depois do core"
+    validations:
+      required: true
+  - type: dropdown
+    id: order
+    attributes:
+      label: Ordem da esteira (aplicar também a label order:*)
+      options:
+        - "order:01-base — base, merge, lançamento"
+        - "order:02-booking — booking ponta a ponta"
+        - "order:03-vender — site operador, SEO, draft"
+        - "order:04-pagar — Stripe, checkout, ticket"
+        - "order:05-operar — pickup, tracking, alterar, cancelar"
+        - "order:06-gerir — admin, motorista, dinheiro"
+    validations:
+      required: true
   - type: textarea
     id: deps
     attributes:
@@ -44,7 +67,7 @@ body:
   - type: checkboxes
     id: fastlane
     attributes:
-      label: Fast lane (docs/process/bug-triage.md)
+      label: Fast lane (AGENTS.md, secção Triage)
       options:
         - label: Trivial/reversível — salta grill/spec/prototype; nunca salta E2E+QA antes de preview
-        - label: Labels priority:*/type:*/ready|blocked aplicadas
+        - label: Labels priority:P* + priority:now|next|later + order:* + type:* + status:* aplicadas, uma de cada grupo

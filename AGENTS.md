@@ -263,8 +263,9 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 - Toda a issue declara `## Depends on` / `## Blocked by` / `## Blocks` (usar `—` se
   vazio) e labels `priority:P0|P1|P2`, `type:research|prototype|grilling|implementation|task`
   Bloqueios marcam-se com **relationships do GitHub** (issue dependencies
-  `blocked_by` via API/UI), nunca com labels `ready`/`blocked` (apagadas
-  1 Jan 2027). Labels têm sempre cores distintas: P0 vermelho, P1 laranja,
+  `blocked_by` via API/UI) e com `status:blocked`; labels simples
+  `ready`/`blocked` continuam proibidas (apagadas 1 Jan 2027). Labels têm
+  sempre cores distintas: P0 vermelho, P1 laranja,
   P2 amarelo, implementation/feature verde, bug vermelho, chore/task azul,
   research roxo, grilling vermelho escuro, prototype rosa, wayfinder roxo.
   Depends on = todos os
@@ -285,7 +286,8 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   diário PostHog (#21), GitHub. Trabalho rastreável vira issue ou agrupa-se
   a uma existente (sem duplicados).
 - **Classificar antes de trabalhar:** classe bug/chore/feature, labels coloridas
-  `priority:P0|P1|P2` + `type:*`, relationships blocked_by, secções
+  `priority:P0|P1|P2` + `type:*` + GTM `priority:now|next|later` +
+  `order:*` + `status:*` (secção abaixo), relationships blocked_by, secções
   Depends on/Blocked by/Blocks nos dois lados do grafo. Decisões de
   produto são do Jair — triage recomenda, não decide; dúvida → prototype
   3 opções.
@@ -341,3 +343,21 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
   coming soon placeholder out of public manual. GTM signs checklist.
 - Specific always. What where value next step. PR issue preview links
   clickable always.
+
+## GTM priorities, order e status labels (Jair, 1 Jan 2027)
+- Taxonomia completa e transições em `docs/workflow.md` (Labels). Resumo:
+  cada issue/PR aberto tem exatamente uma `priority:now|next|later`
+  (sequência GTM; `priority:P0|P1|P2` continua severidade/impacto), uma
+  `order:01-base|02-booking|03-vender|04-pagar|05-operar|06-gerir`
+  (ordem da esteira: base, booking, vender, pagar, operar, gerir) e uma
+  `status:backlog|prototype|ready-dev|in-dev|gtm-test|in-review|blocked|launched`.
+  Exceção: mapa wayfinder #7, só índice.
+- **DEV atualiza as labels de status da issue (e do PR) a cada mudança de
+  PR, teste, merge ou bloqueio, no mesmo momento:** PR aberto →
+  `status:in-review`; QA/teste GTM no preview → `status:gtm-test`, falhou →
+  `status:in-dev`, passou à espera do Jair → `status:in-review`; bloqueado
+  por decisão/dependência → `status:blocked` (+ relationship `blocked_by`),
+  desbloqueou → estado real seguinte; merge do Jair + produção verificada →
+  `status:launched` e fechar a issue. Nunca deixar status velho num relatório.
+- PR herda `priority:now|next|later` + `order:*` + `status:*` da issue ligada.
+  GTM muda prioridade/ordem; DEV não reordena por conveniência técnica.
