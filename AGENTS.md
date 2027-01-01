@@ -118,6 +118,29 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 
 - **Cursor mãozinha sempre** em elementos clicáveis (button, link, role=button/menuitem, select, label, checkbox/radio); disabled = not-allowed. **Sem travessões (—) em texto visível ao usuário**: usar `. ` + maiúscula (ex. "Placeholder. Ilustração principal"); intervalos/dados (08:34–08:44, AA-00-AA) mantêm-se.
 
+## Produto: capacidade, lista de espera, preço e homepage (Jair, 1 Jan 2027, #9)
+- **Capacidade por veículo**: cada veículo tem lotação própria; a
+  disponibilidade de uma rota/saída deriva dos lugares do veículo atribuído.
+- **Lista de espera: sim.** Quando os lugares esgotam, o viajante pode entrar
+  na lista de espera e é avisado se abrir vaga. A homepage menciona a lista
+  de espera.
+- **Preço fixo por rota é o default.** Preço variável/smart price é uma
+  opção avançada futura; não complicar agora (sem motor de preços dinâmicos
+  na v1).
+- **Homepage vende a lista de features e a lista cresce**: cada feature nova
+  entra na lista da homepage (site com a marca, rotas/pickups, lista de
+  espera, pagamentos para o operador, alterar/cancelar, tracking ao vivo,
+  check-in do motorista, painel/links de pagamento, despesas de combustível,
+  SEO, e as seguintes), nos 3 idiomas, sem travessões.
+- **Placeholders da homepage são substituídos pela interface real** à medida
+  que cada feature é construída (ex.: card da marca mostra a interface real
+  do Studio/brand setup em miniatura, #22), em vez de ilustrações genéricas.
+- **Roadmap de dores/delight/validação em `docs/roadmap.md`** (ligado do
+  README): hipóteses por operador/viajante/motorista, como validar em
+  conversa com clientes (perguntas, protótipo, métrica),
+  prioridade/esforço/impacto, estado agora/a seguir/depois e dependências.
+  Atualizar a cada conversa real com cliente e a cada feature entregue.
+
 ## Visual, protótipos e escolha (Jair, 1 Jan 2027)
 - **Customizar sempre o visual** — cores, mood e motion da marca (DESIGN.md)
   em cada tela, incluindo blocks prontos do shadcn; logo (`components/logo.tsx`)

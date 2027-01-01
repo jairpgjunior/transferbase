@@ -176,6 +176,13 @@ export default function DashboardPage() {
           </div>
         ))}
       </Card>
+      <Link
+        href="/studio"
+        className="tb-press tb-rise inline-flex h-14 items-center justify-center rounded-[28px] bg-ink px-8 text-[17px] font-bold text-white"
+        style={{ animationDelay: "135ms" }}
+      >
+        {t("openStudio")}
+      </Link>
       <Button
         type="button"
         variant="outline"

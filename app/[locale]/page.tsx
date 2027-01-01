@@ -67,6 +67,7 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
   setRequestLocale(locale);
   const t = await getTranslations("landing");
   const nav = await getTranslations("nav");
+  const studio = await getTranslations("studio");
   return (
     <main className="min-h-[1060px] bg-background px-[clamp(20px,5vw,72px)] pb-12 text-ink">
       <div className="mx-auto flex max-w-[1136px] flex-col gap-10">
@@ -78,7 +79,7 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
               {nav("signIn")}
             </Link>
           <Link
-            href="/brand-setup"
+            href="/studio"
             className={cn(
               buttonVariants(),
               "h-12 rounded-3xl bg-ink px-6 text-base font-bold text-white hover:bg-ink/90",
@@ -99,13 +100,13 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
-                href="/brand-setup"
+                href="/studio"
                 className={cn(buttonVariants(), pill56, "bg-accent text-white hover:bg-accent/90")}
               >
                 {t("createSite")}
               </Link>
               <Link
-                href="/book"
+                href="/#features"
                 className={cn(buttonVariants(), pill56, "bg-white text-ink hover:bg-white/90")}
               >
                 {t("tryTraveller")}
@@ -131,6 +132,8 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
             title={t("brandTitle")}
             copy={t("brandCopy")}
           >
+            {/* Real brand setup interface (Studio, screen 07) in miniature:
+                placeholders are replaced by real UI as features are built. */}
             <HighlightCard>
               <div className="flex items-center gap-3">
                 <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent text-xl font-bold text-white">
@@ -138,11 +141,20 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
                 </span>
                 <span className="text-lg font-bold">Vagalume Transfers</span>
               </div>
-              <div className="mt-4 flex gap-3">
+              <p className="mt-4 text-sm font-bold">{studio("companyName")}</p>
+              <p className="mt-1.5 flex h-11 items-center rounded-2xl border border-input bg-white px-3.5 text-[15px]">
+                Vagalume Transfers
+              </p>
+              <p className="mt-3 text-sm font-bold">{studio("webAddress")}</p>
+              <p className="mt-1.5 flex h-11 items-center gap-1 rounded-2xl border border-input bg-white px-3.5 text-[15px]">
+                vagalume
+                <span className="text-muted-foreground">.transferbase.com</span>
+              </p>
+              <div className="mt-4 flex items-center gap-3">
                 {BRAND_COLORS.map((colour, index) => (
                   <span
                     key={colour}
-                    className="size-10 rounded-full border-[3px] border-white"
+                    className="size-9 rounded-full border-[3px] border-white"
                     style={{
                       backgroundColor: colour,
                       boxShadow:
@@ -153,10 +165,10 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
                   />
                 ))}
               </div>
+              <p className="mt-4 flex h-11 items-center justify-center rounded-full bg-ink font-bold text-white">
+                {studio("save")}
+              </p>
             </HighlightCard>
-            <SkeletonBar className="h-[22px] w-[70%]" />
-            <SkeletonBar className="h-[22px] w-[48%]" />
-            <SkeletonBar className="h-[90px] rounded-[20px]" />
           </FeatureCard>
 
           <FeatureCard
@@ -236,6 +248,46 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
             <SkeletonBar className="h-3 w-[55%]" />
             <SkeletonBar className="h-11" />
           </FeatureCard>
+        </section>
+
+        <section id="features" className="tb-rise flex scroll-mt-8 flex-col gap-6">
+          <h2 className="text-[clamp(30px,4vw,44px)] leading-[1.1] font-semibold tracking-[-0.02em]">
+            {t("featuresTitle")}
+          </h2>
+          <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-4">
+            {(
+              [
+                ["featureBrandTitle", "featureBrandCopy"],
+                ["featureRoutesTitle", "featureRoutesCopy"],
+                ["featureWaitlistTitle", "featureWaitlistCopy"],
+                ["featurePaymentsTitle", "featurePaymentsCopy"],
+                ["featureChangeTitle", "featureChangeCopy"],
+                ["featureTrackingTitle", "featureTrackingCopy"],
+                ["featureCheckinTitle", "featureCheckinCopy"],
+                ["featureAdminTitle", "featureAdminCopy"],
+                ["featureFuelTitle", "featureFuelCopy"],
+                ["featureSeoTitle", "featureSeoCopy"],
+              ] as const
+            ).map(([title, copy]) => (
+              <li
+                key={title}
+                className="tb-card-hover flex gap-3.5 rounded-[28px] bg-white p-6"
+              >
+                <span
+                  aria-hidden
+                  className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent font-bold text-white"
+                >
+                  ✓
+                </span>
+                <span>
+                  <span className="block text-lg font-bold">{t(title)}</span>
+                  <span className="mt-1 block leading-normal text-muted-foreground">
+                    {t(copy)}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
     </main>

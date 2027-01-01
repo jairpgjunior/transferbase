@@ -38,4 +38,5 @@ crasha e o login avisa). Nunca commitar segredos.
   verdes e relatório QA no PR com screenshots desktop+mobile.
 - Decisões importantes/arriscadas: ADR visual em `docs/adr/`.
   Regras completas de trabalho em `AGENTS.md`; design em `DESIGN.md`.
+- Dores, delight, validação com clientes e priorização: `docs/roadmap.md`.
 - Jair faz merge dos PRs.
