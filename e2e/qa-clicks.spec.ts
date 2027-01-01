@@ -51,6 +51,22 @@ test.describe("click-through + edge cases (QA roteiro)", () => {
   });
 });
 
+test.describe("no broken links", () => {
+  test("internal links resolve, unfinished destinations inactive", async ({ page }) => {
+    await page.goto("/");
+    const traveller = page.getByRole("button", { name: /visão do viajante/ });
+    await expect(traveller).toBeDisabled();
+    await expect(traveller).not.toHaveCSS("cursor", "pointer");
+    const hrefs = await page.locator("a[href^='/']").evaluateAll((els) =>
+      [...new Set(els.map((e) => e.getAttribute("href")!))]);
+    expect(hrefs.length).toBeGreaterThan(0);
+    for (const href of hrefs) {
+      const res = await page.request.get(href.split("#")[0] || "/");
+      expect(res.status(), href).toBeLessThan(400);
+    }
+  });
+});
+
 test.describe("integration + contract (Supabase Auth mocks)", () => {
   test("magic-link request contract: POST /auth/v1/otp shape + redirect", async ({ page }) => {
     let body: Record<string, unknown> = {}; let headers: Record<string, string> = {};
@@ -58,14 +74,16 @@ test.describe("integration + contract (Supabase Auth mocks)", () => {
       body = route.request().postDataJSON(); headers = route.request().headers(); body.__url = route.request().url();
       await route.fulfill({ status: 200, contentType: "application/json", body: "{}" });
     });
-    await page.goto("/login");
+    await page.goto("/login?next=/studio");
     await expect(page.getByRole("button", { name: "Continuar com Google" })).toHaveCSS("cursor", "pointer");
     await page.getByLabel("E-mail").fill(QA_TEST_USER.email);
     await page.getByRole("button", { name: "Enviar link de acesso" }).click();
     await expect(page.getByText("Verifique seu e-mail")).toBeVisible();
     expect(await page.title()).not.toContain("—");
     expect(body.email).toBe(QA_TEST_USER.email);
-    expect(decodeURIComponent(String(body.__url))).toContain("/auth/callback?next=");
+    const otpUrl = decodeURIComponent(decodeURIComponent(String(body.__url)));
+    expect(otpUrl).toContain(`${new URL(page.url()).origin}/auth/callback?next=/studio`);
+    expect(otpUrl).not.toContain("transferbase-blue.vercel.app");
     expect(headers.apikey).toBeTruthy();
   });
 
@@ -75,18 +93,62 @@ test.describe("integration + contract (Supabase Auth mocks)", () => {
       authorize = route.request().url();
       await route.fulfill({ status: 200, contentType: "text/html", body: "<title>mock google</title>" });
     });
-    await page.goto("/login");
+    await page.goto("/login?next=/studio");
+    const origin = new URL(page.url()).origin;
     await page.getByRole("button", { name: "Continuar com Google" }).click();
     await expect.poll(() => authorize).toContain("provider=google");
-    expect(decodeURIComponent(authorize)).toContain("/auth/callback?next=");
+    const authorizeUrl = decodeURIComponent(decodeURIComponent(authorize));
+    expect(authorizeUrl).toContain(`${origin}/auth/callback?next=/studio`);
+    expect(authorizeUrl).not.toContain("transferbase-blue.vercel.app");
   });
 
-  test("callback contract: no code -> dashboard; bad next -> dashboard (no open redirect)", async ({ page }) => {
+  test("callback contract: failure surfaces on login, destination kept, no open redirect", async ({ page }) => {
     await page.route("**/auth/v1/**", async (r) => r.fulfill({ status: 401, contentType: "application/json", body: '{"msg":"no session"}' }));
-    await page.goto("/auth/callback");
-    await expect(page).toHaveURL(/\/dashboard$/);
+    await page.goto("/auth/callback?next=/studio");
+    await expect(page).toHaveURL(/\/login\?error=callback&next=%2Fstudio$/);
+    await expect(page.getByText("Não foi possível concluir o login. Tente de novo.")).toBeVisible();
     await page.goto("/auth/callback?next=https://evil.example.com");
-    await expect(page).toHaveURL(/\/dashboard$/);
+    await expect(page).toHaveURL(/\/login\?error=callback&next=%2Fdashboard$/);
+    await page.goto("/auth/callback?error=access_denied&next=/studio");
+    await expect(page).toHaveURL(/\/login\?error=callback&next=%2Fstudio$/);
+  });
+
+  test("loading is per method: Google click does not load the email button", async ({ page }) => {
+    await page.addInitScript(() => {
+      const snap = () => {
+        const state = [...document.querySelectorAll("button")]
+          .map((b) => `${b.textContent?.trim()}|${b.getAttribute("aria-busy")}`).join(";");
+        const prev = localStorage.getItem("qa-loading") ?? "";
+        if (!prev.includes(state)) localStorage.setItem("qa-loading", `${prev}\n${state}`);
+      };
+      new MutationObserver(snap).observe(document, { subtree: true, childList: true, attributes: true });
+    });
+    await page.route("**/auth/v1/authorize*", async (route) => {
+      await new Promise((r) => setTimeout(r, 800));
+      await route.fulfill({ status: 302, headers: { location: "http://localhost:3000/login?next=/studio" } });
+    });
+    await page.goto("/login?next=/studio");
+    await page.getByRole("button", { name: "Continuar com Google" }).click();
+    await expect(page).toHaveURL(/\/login\?next=%2Fstudio|\/login\?next=\/studio/);
+    const states = await page.evaluate(() => localStorage.getItem("qa-loading") ?? "");
+    expect(states).toContain("A abrir o Google…|true");
+    expect(states).toContain("Enviar link de acesso|false");
+    expect(states).not.toContain("Enviando link…|true");
+  });
+
+  test("loading is per method: email click does not load the Google button", async ({ page }) => {
+    await page.route("**/auth/v1/otp*", async (route) => {
+      await new Promise((r) => setTimeout(r, 1200));
+      await route.fulfill({ status: 200, contentType: "application/json", body: "{}" });
+    });
+    await page.goto("/login?next=/studio");
+    await page.getByLabel("E-mail").fill(QA_TEST_USER.email);
+    await page.getByRole("button", { name: "Enviar link de acesso" }).click();
+    await expect(page.getByRole("button", { name: "Enviando link…" })).toHaveAttribute("aria-busy", "true");
+    const googleBtn = page.getByRole("button", { name: "Continuar com Google" });
+    await expect(googleBtn).toHaveAttribute("aria-busy", "false");
+    await expect(googleBtn).not.toContainText("A abrir");
+    await expect(page.getByText("Verifique seu e-mail")).toBeVisible();
   });
 
   test("session contract: dashboard renders mocked session user shape", async ({ page }) => {
@@ -118,6 +180,10 @@ test.describe("highlighted QA screenshots (critical only)", () => {
     await page.waitForTimeout(600);
     await highlight(page.getByRole("button", { name: /Idioma/ }));
     await page.screenshot({ path: `${dir}/landing-es-highlight-${s}.jpg`, type: "jpeg", quality: 72 });
+    await page.goto("/en#features");
+    await page.waitForTimeout(600);
+    await expect(page.locator("#features > h2")).toHaveText("Everything your site does");
+    await page.locator("#features").screenshot({ path: `${dir}/features-8cards-${s}.jpg`, type: "jpeg", quality: 72 });
     await page.goto("/es/login");
     await page.waitForTimeout(600);
     await page.screenshot({ path: `${dir}/login-es-${s}.jpg`, type: "jpeg", quality: 72 });

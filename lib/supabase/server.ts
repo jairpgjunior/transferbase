@@ -12,7 +12,12 @@ export async function createClient() {
       setAll: (cookiesToSet) => {
         try {
           cookiesToSet.forEach(({ name, value, options }) =>
-            cookieStore.set(name, value, options),
+            cookieStore.set(name, value, {
+              ...options,
+              maxAge: options.maxAge ?? 60 * 60 * 24 * 365,
+              path: "/",
+              sameSite: "lax",
+            }),
           );
         } catch {
           // Called from a Server Component; middleware/session refresh handles it.

@@ -20,7 +20,7 @@ Inner column max-width 1120px centred, gap 28px.
   border 1px solid `#8A919D`, radius 16px.
   - **"Company name"** — text input, default "Vagalume Transfers".
   - **"Web address"** — row flex gap 8px centre: text input flex 1
-    (default "vagalume") + suffix text ".transferbase.com" muted weight 400.
+    (default "vagalume") + suffix text ".transferbase.app" muted weight 400.
     Slug is sanitised live: lowercase, strip everything except `[a-z0-9-]`.
   - **"Logo"** — file input accept `image/*`, min-height 44px, weight 400.
     Reads file as data URL for preview.

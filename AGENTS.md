@@ -1,5 +1,49 @@
 # Transferbase — instruções do projeto
 
+- **Sessão persiste, sem login repetido (Jair, 1 Jan 2027).** `proxy.ts` combina next-intl com refresh de sessão Supabase (`@supabase/ssr` getUser + cookies persistentes maxAge 1 ano, path /, sameSite lax). Callback grava cookies de sessão. Teste crítico E2E sessão persiste reload/navegação.
+
+## GOVERNANÇA. Decisões de arquitetura validadas com o Jair primeiro (1 Jan 2027)
+- **Toda a decisão de arquitetura de alto nível é discutida e validada com o
+  Jair no chat ANTES de implementar.** Inclui páginas novas, secções novas,
+  tabelas, relações, campos e migrations.
+- **Nada é aplicado diretamente ao Supabase sem validação dele.** Migration
+  proposta vai no PR para revisão. Só aplicar depois do OK explícito.
+- **Todo o PR com mudança de arquitetura contém diagramas visuais** como no
+  template ADR (`docs/adr/template.md`): sequência, ER e navegação.
+  **TODOS os diagramas mostram cores**: 🟩 verde novo, 🟧 laranja alterado,
+  🟥 vermelho removido, existente em tom neutro. Vale para ER e sequência
+  também, não só navegação. Em ER usar `classDef`/`class` por entidade. Os elementos em si têm a cor. Sem retângulos ou boxes de agrupamento. **Sequência continua diagrama de sequência.** Nunca substituir por flowchart. Como o Mermaid sequenceDiagram não colore participantes individualmente, gerar SVG de sequência verdadeiro em `docs/diagrams/` com caixas de participante, lifelines, barras de ativação e setas de mensagem coloridas pelo estado do participante (verde novo, laranja alterado, vermelho removido, neutro existente), pontas de seta na mesma cor, e embutir no PR.
+- **Colunas de sequência são específicas, nunca vagas.** Cada participante é
+  uma só tabela, um serviço ou API externa com endpoint específico, ou uma
+  página ou componente da aplicação. Sempre com referência entre parênteses:
+  nome do ficheiro, nome da tabela ou rota do endpoint externo. Exemplo:
+  `Studio (app/[locale]/studio/page.tsx)`, `operators (tabela operators)`,
+  `Supabase Auth (POST /auth/v1/otp)`. Proibido participante genérico tipo
+  "operators e sites" ou "base de dados".
+- **Checklist de diagramas. Verificar antes de publicar qualquer diagrama.**
+  1. Decisão de arquitetura validada com o Jair antes de implementar ou aplicar
+     ao Supabase. Diagramas vão no PR para essa validação.
+  2. Todos os elementos têm a cor do estado. Verde novo. Laranja alterado.
+     Vermelho removido. Neutro existente. Vale para caixas, entidades, nós,
+     lifelines, barras de atividade, setas e pontas de seta.
+  3. Sequência é diagrama de sequência verdadeiro. Nunca flowchart substituto.
+     Sem retângulos ou boxes de agrupamento. Como o Mermaid sequenceDiagram
+     não colore participantes individualmente, gerar SVG em `docs/diagrams/`
+     com participantes e linhas de atividade coloridos.
+  4. Participantes específicos, nunca vagos. Uma tabela, um serviço ou API
+     externa com endpoint específico, ou uma página ou componente. Referência
+     sempre entre parênteses. Ficheiro, tabela ou rota do endpoint.
+  5. Diagrama grande ou com muitas colunas parte-se em Parte A e Parte B,
+     por fluxo. Exemplo. Parte A login. Parte B guardar. Nunca espremer tudo
+     num diagrama ilegível.
+  6. Validar sintaxe e render antes de publicar. Mermaid sem chaves compostas
+     tipo PK_FK. Imagem embutida por raw URL com commit SHA, nunca branch com
+     barra. Confirmar HTTP 200 e Content-Type de imagem.
+- **ADR só contém o que já está implementado.** Propostas vivem no PR e na
+  conversa. Depois do merge e da implementação, registar no ADR.
+- Secção nova da homepage é decisão de arquitetura. Apresentar como proposta
+  no PR e esperar validação do Jair antes do merge.
+
 ## Stack decidida (1 Jan 2027)
 - Next.js (App Router) + React + TypeScript
 - shadcn/ui + Tailwind
@@ -47,7 +91,7 @@ Rever o conteúdo de cada skill antes de a seguir; skills externas não autoriza
 
 ## Produto (exploração inicial, 1 Jan 2027)
 SaaS para operadores de transfers turísticos: site de reservas próprio com a marca do operador
-(subdomínio `*.transferbase.com`, "powered by transferbase"), pagamentos Stripe para a conta do
+(subdomínio `*.transferbase.app`, "powered by transferbase"), pagamentos Stripe para a conta do
 operador, rotas partilhadas com pontos de pickup e janelas de 10–20 min, reserva/alteração/
 cancelamento pelo viajante, tracking do motorista ao vivo. Exemplo da exploração: Vagalume
 Transfers, Porto Airport → Pinhão (Douro) €76, motorista Rui.
@@ -91,6 +135,17 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   Sem e-mail+senha, sem telefone na UI (SMS adiado; helper de identificador
   mantido para futuro). Keys do Supabase salvas na Vercel e Google adicionado
   pelo Jair; testar o fluxo.
+- **Redirect pós-login fica na origem atual** (preview ou produção): código usa
+  `window.location.origin` em `emailRedirectTo`/`redirectTo`. Se cair sempre em
+  produção, é a allow list do Supabase Auth. O glob casa a URL inteira e o
+  callback leva query `?next=/studio`, por isso o padrão tem de terminar em
+  `/**`. Padrão exato `/auth/callback` não casa com a query e cai no Site URL
+  de produção (verificado nos docs Supabase, 1 Jan 2027). Allow list:
+  `https://transferbase-blue.vercel.app/**`,
+  `https://transferbase-*-jair-juniors-projects.vercel.app/**`,
+  `https://transferbase-git-*-jair-juniors-projects.vercel.app/**`,
+  `http://localhost:3000/**`. `*` casa um label do host, `**` casa path e query.
+  E2E crítico afirma origem atual e nunca produção.
 
 ## Skills — quando usar cada uma
 | Skill | Quando |
@@ -116,7 +171,31 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   (onboarding guiado, estado/KYC, payouts, payment links, webhooks).
 - **Supabase fica na Europa (eu-west-1)** — não recriar em São Paulo.
 
+- **Sem links ou botões partidos para 404** (Jair, 1 Jan 2027). Destino por construir fica inativo com estado em breve. Botão disabled, label ou tooltip, cursor não pointer. Nunca apontar para âncora ou página placeholder como se fosse real.
 - **Cursor mãozinha sempre** em elementos clicáveis (button, link, role=button/menuitem, select, label, checkbox/radio); disabled = not-allowed. **Sem travessões (—) em texto visível ao usuário**: usar `. ` + maiúscula (ex. "Placeholder. Ilustração principal"); intervalos/dados (08:34–08:44, AA-00-AA) mantêm-se.
+
+## Produto: capacidade, lista de espera, preço e homepage (Jair, 1 Jan 2027, #9)
+- **Capacidade por veículo**: cada veículo tem lotação própria; a
+  disponibilidade de uma rota/saída deriva dos lugares do veículo atribuído.
+- **Lista de espera: sim.** Quando os lugares esgotam, o viajante pode entrar
+  na lista de espera e é avisado se abrir vaga. A homepage menciona a lista
+  de espera.
+- **Preço fixo por rota é o default.** Preço variável/smart price é uma
+  opção avançada futura; não complicar agora (sem motor de preços dinâmicos
+  na v1).
+- **Homepage: secção de features em cards com mockup, máximo 8** (Jair,
+  1 Jan 2027). Mesmo padrão visual dos cards principais: título, copy e
+  mockup de interface dentro do telemóvel. Nada de lista de checks longa.
+  Ao entrar feature nova, trocar/agrupar para manter 8. Nos 3 idiomas,
+  sem travessões. Lista de espera incluída.
+- **Placeholders da homepage são substituídos pela interface real** à medida
+  que cada feature é construída (ex.: card da marca mostra a interface real
+  do Studio/brand setup em miniatura, #22), em vez de ilustrações genéricas.
+- **Roadmap de dores/delight/validação em `docs/roadmap.md`** (ligado do
+  README): hipóteses por operador/viajante/motorista, como validar em
+  conversa com clientes (perguntas, protótipo, métrica),
+  prioridade/esforço/impacto, estado agora/a seguir/depois e dependências.
+  Atualizar a cada conversa real com cliente e a cada feature entregue.
 
 ## Visual, protótipos e escolha (Jair, 1 Jan 2027)
 - **Customizar sempre o visual** — cores, mood e motion da marca (DESIGN.md)
@@ -161,10 +240,20 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 - **Destaque em screenshot seletivo:** outline nos elementos só em passos
   críticos ou falhas — nem sempre (tempo/tokens).
 - **CI gate (Jair, 1 Jan 2027):** `.github/workflows/ci.yml` corre lint/typecheck/unit/build + Playwright E2E em cada PR e push para main, sem secrets (env mock); relatório Playwright como artifact em falha. Branch protection a exigir estes checks pode precisar de ativação do Jair nas settings.
+- **Roteiro é checklist (Jair, 1 Jan 2027):** `docs/qa/roteiro.md` e o
+  comentário da PR usam `- [ ]` por passo, com resultado esperado em cada
+  passo. PR inclui link do roteiro, preview, checklist manual, comandos e
+  contagens exatas dos testes automatizados e só screenshots atuais.
 - **Roteiro + dados de teste:** seguir `docs/qa/roteiro.md` em cada fatia;
   usuário de teste `qa+transferbase@example.com` pode ser mantido, dados de
   teste apagados no fim da corrida; criação real do usuário só via Dashboard/
   Management API com secret key do painel, nunca chave no chat.
+- **Apagar imagens QA anteriores (Jair, 1 Jan 2027):** em cada fatia apagar
+  screenshots QA substituídas de `docs/qa/` para não poluir. Manter só o
+  conjunto atual referenciado no PR. Atualizar links do PR antes de apagar.
+- **PR sempre com preview e passos manuais (Jair, 1 Jan 2027):** todo o PR
+  inclui link do preview Vercel atual e passos numerados de validação manual
+  para o Jair. Usar `.github/pull_request_template.md`.
 - **Remover sempre o lixo de protótipo após a escolha:** variantes
   rejeitadas, switchers, páginas `/prototype/*` e componentes de exploração
   são apagados na mesma fatia em que a variante vencedora vira final
@@ -173,12 +262,18 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 ## Dependências/bloqueios nas issues (1 Jan 2027)
 - Toda a issue declara `## Depends on` / `## Blocked by` / `## Blocks` (usar `—` se
   vazio) e labels `priority:P0|P1|P2`, `type:research|prototype|grilling|implementation|task`
-  e `ready` ou `blocked` (`blocked` ⇔ Blocked by não vazio). Depends on = todos os
+  Bloqueios marcam-se com **relationships do GitHub** (issue dependencies
+  `blocked_by` via API/UI), nunca com labels `ready`/`blocked` (apagadas
+  1 Jan 2027). Labels têm sempre cores distintas: P0 vermelho, P1 laranja,
+  P2 amarelo, implementation/feature verde, bug vermelho, chore/task azul,
+  research roxo, grilling vermelho escuro, prototype rosa, wayfinder roxo.
+  Depends on = todos os
   pré-requisitos; Blocked by = só os abertos que bloqueiam agora. P0 = bloqueia
   login/lançamento ou pedido explícito do Jair; P1 = core v1; P2 = posterior.
-- Manter os dois lados do grafo (Blocked by ⇄ Blocks), sem ciclos; ao fechar um
-  bloqueador, atualizar as issues que ele bloqueava e trocar `blocked`→`ready`
-  quando o último bloqueio cai. Só trabalhar a frontier (`ready`), salvo pedido do Jair.
+- Manter os dois lados do grafo (relationship blocked_by ⇄ secção Blocks),
+  sem ciclos; ao fechar um bloqueador, atualizar as issues que ele bloqueava.
+  Frontier = issues abertas sem blocked_by aberto. Só trabalhar a frontier,
+  salvo pedido do Jair.
 
 ## Triage de bugs/chores/features (1 Jan 2027)
 - Sem docs de bug/triage separados (Jair): processo vive aqui; templates em
@@ -189,8 +284,8 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   #40), feedback PostHog na plataforma (#43 sobre #21), chat e relatório
   diário PostHog (#21), GitHub. Trabalho rastreável vira issue ou agrupa-se
   a uma existente (sem duplicados).
-- **Classificar antes de trabalhar:** classe bug/chore/feature, labels
-  `priority:P0|P1|P2` + `type:*` + `ready|blocked`, secções
+- **Classificar antes de trabalhar:** classe bug/chore/feature, labels coloridas
+  `priority:P0|P1|P2` + `type:*`, relationships blocked_by, secções
   Depends on/Blocked by/Blocks nos dois lados do grafo. Decisões de
   produto são do Jair — triage recomenda, não decide; dúvida → prototype
   3 opções.

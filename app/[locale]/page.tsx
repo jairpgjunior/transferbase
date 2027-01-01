@@ -67,6 +67,7 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
   setRequestLocale(locale);
   const t = await getTranslations("landing");
   const nav = await getTranslations("nav");
+  const studio = await getTranslations("studio");
   return (
     <main className="min-h-[1060px] bg-background px-[clamp(20px,5vw,72px)] pb-12 text-ink">
       <div className="mx-auto flex max-w-[1136px] flex-col gap-10">
@@ -78,7 +79,7 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
               {nav("signIn")}
             </Link>
           <Link
-            href="/brand-setup"
+            href="/studio"
             className={cn(
               buttonVariants(),
               "h-12 rounded-3xl bg-ink px-6 text-base font-bold text-white hover:bg-ink/90",
@@ -99,17 +100,20 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
-                href="/brand-setup"
+                href="/studio"
                 className={cn(buttonVariants(), pill56, "bg-accent text-white hover:bg-accent/90")}
               >
                 {t("createSite")}
               </Link>
-              <Link
-                href="/book"
-                className={cn(buttonVariants(), pill56, "bg-white text-ink hover:bg-white/90")}
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                title={t("comingSoon")}
+                className={cn(buttonVariants(), pill56, "cursor-not-allowed bg-white text-ink opacity-60")}
               >
-                {t("tryTraveller")}
-              </Link>
+                {t("tryTraveller")}. {t("comingSoon")}
+              </button>
             </div>
           </div>
 
@@ -126,11 +130,17 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
           </div>
         </section>
 
-        <section style={{ animationDelay: "120ms" }} className="tb-rise grid grid-cols-[repeat(auto-fit,minmax(min(100%,460px),1fr))] gap-6">
+        <section id="features" className="tb-rise flex scroll-mt-8 flex-col gap-6">
+          <h2 className="text-[clamp(30px,4vw,44px)] leading-[1.1] font-semibold tracking-[-0.02em]">
+            {t("featuresTitle")}
+          </h2>
+          <div style={{ animationDelay: "120ms" }} className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,460px),1fr))] gap-6">
           <FeatureCard
-            title={t("brandTitle")}
-            copy={t("brandCopy")}
+            title={t("featureBrandTitle")}
+            copy={t("featureBrandCopy")}
           >
+            {/* Real brand setup interface (Studio, screen 07) in miniature:
+                placeholders are replaced by real UI as features are built. */}
             <HighlightCard>
               <div className="flex items-center gap-3">
                 <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent text-xl font-bold text-white">
@@ -138,11 +148,20 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
                 </span>
                 <span className="text-lg font-bold">Vagalume Transfers</span>
               </div>
-              <div className="mt-4 flex gap-3">
+              <p className="mt-4 text-sm font-bold">{studio("companyName")}</p>
+              <p className="mt-1.5 flex h-11 items-center rounded-2xl border border-input bg-white px-3.5 text-[15px]">
+                Vagalume Transfers
+              </p>
+              <p className="mt-3 text-sm font-bold">{studio("webAddress")}</p>
+              <p className="mt-1.5 flex h-11 items-center gap-1 rounded-2xl border border-input bg-white px-3.5 text-[15px]">
+                vagalume
+                <span className="text-muted-foreground">.transferbase.app</span>
+              </p>
+              <div className="mt-4 flex items-center gap-3">
                 {BRAND_COLORS.map((colour, index) => (
                   <span
                     key={colour}
-                    className="size-10 rounded-full border-[3px] border-white"
+                    className="size-9 rounded-full border-[3px] border-white"
                     style={{
                       backgroundColor: colour,
                       boxShadow:
@@ -153,15 +172,15 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
                   />
                 ))}
               </div>
+              <p className="mt-4 flex h-11 items-center justify-center rounded-full bg-ink font-bold text-white">
+                {studio("save")}
+              </p>
             </HighlightCard>
-            <SkeletonBar className="h-[22px] w-[70%]" />
-            <SkeletonBar className="h-[22px] w-[48%]" />
-            <SkeletonBar className="h-[90px] rounded-[20px]" />
           </FeatureCard>
 
           <FeatureCard
-            title={t("pickupsTitle")}
-            copy={t("pickupsCopy")}
+            title={t("featureRoutesTitle")}
+            copy={t("featureRoutesCopy")}
           >
             <SkeletonBar className="h-[18px] w-[45%]" />
             <HighlightCard>
@@ -184,8 +203,8 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
           </FeatureCard>
 
           <FeatureCard
-            title={t("paidTitle")}
-            copy={t("paidCopy")}
+            title={t("featurePaymentsTitle")}
+            copy={t("featurePaymentsCopy")}
           >
             <SkeletonBar className="h-16 rounded-[20px]" />
             <SkeletonBar className="h-[18px] w-[60%]" />
@@ -201,8 +220,8 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
           </FeatureCard>
 
           <FeatureCard
-            title={t("callsTitle")}
-            copy={t("callsCopy")}
+            title={t("featureTrackingTitle")}
+            copy={t("featureTrackingCopy")}
           >
             <div className="relative h-24 shrink-0 rounded-[20px] bg-[#DFE8E6]">
               <span className="absolute top-2 left-3 text-[11px] font-bold tracking-wide text-muted-foreground uppercase">
@@ -236,7 +255,60 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
             <SkeletonBar className="h-3 w-[55%]" />
             <SkeletonBar className="h-11" />
           </FeatureCard>
+
+          <FeatureCard title={t("featureWaitlistTitle")} copy={t("featureWaitlistCopy")}>
+            <SkeletonBar className="h-[18px] w-[50%]" />
+            <HighlightCard>
+              <p className="inline-flex rounded-full bg-pale-panel px-3 py-1 text-sm font-bold text-accent">{t("mockWaitlistBadge")}</p>
+              <p className="mt-3 text-[32px] font-bold">{t("mockWaitlistSeat")}</p>
+              <p className="mt-1.5 text-sm text-muted-foreground">Porto Airport. Pinhão. 08:30</p>
+              <p className="mt-4 flex h-11 items-center justify-center rounded-full bg-accent font-bold text-white">{t("mockWaitlistCta")}</p>
+            </HighlightCard>
+            <SkeletonBar className="h-11" />
+            <SkeletonBar className="h-3 w-[60%]" />
+          </FeatureCard>
+
+          <FeatureCard title={t("featureChangeTitle")} copy={t("featureChangeCopy")}>
+            <SkeletonBar className="h-[18px] w-[45%]" />
+            <HighlightCard>
+              <div className="flex items-center justify-between text-[28px] font-bold">
+                <span className="text-muted-foreground line-through">{t("mockChangeFrom")}</span>
+                <span aria-hidden>→</span>
+                <span>{t("mockChangeTo")}</span>
+              </div>
+              <p className="mt-2 text-sm text-muted-foreground">Porto Airport. Pinhão</p>
+              <p className="mt-4 flex h-11 items-center justify-center rounded-full bg-ink font-bold text-white">{t("mockChangeCta")}</p>
+            </HighlightCard>
+            <SkeletonBar className="h-11" />
+            <SkeletonBar className="h-3 w-[55%]" />
+          </FeatureCard>
+
+          <FeatureCard title={t("featureAdminTitle")} copy={t("featureAdminCopy")}>
+            <HighlightCard>
+              <p className="text-sm text-muted-foreground">{t("mockAdminCapacity")}</p>
+              <p className="text-[40px] leading-[1.2] font-bold">18/24</p>
+              <div className="mt-2 h-3 overflow-hidden rounded-full bg-hairline">
+                <div className="h-full w-3/4 rounded-full bg-accent" />
+              </div>
+              <p className="mt-4 flex h-11 items-center justify-center rounded-full bg-accent font-bold text-white">{t("mockAdminLink")}. €76</p>
+            </HighlightCard>
+            <SkeletonBar className="h-11" />
+            <SkeletonBar className="h-3 w-[65%]" />
+          </FeatureCard>
+
+          <FeatureCard title={t("featureSeoTitle")} copy={t("featureSeoCopy")}>
+            <p className="flex h-12 items-center rounded-full border border-input bg-white px-5 text-[15px] font-bold">{t("mockSeoQuery")}</p>
+            <HighlightCard>
+              <p className="text-sm font-bold text-accent">{t("mockSeoResult")}</p>
+              <p className="mt-1.5 text-xl font-bold">Vagalume Transfers</p>
+              <p className="mt-1 text-sm text-muted-foreground">Porto Airport. Pinhão. €76</p>
+            </HighlightCard>
+            <SkeletonBar className="h-3 w-[70%]" />
+            <SkeletonBar className="h-3 w-[50%]" />
+          </FeatureCard>
+          </div>
         </section>
+
       </div>
     </main>
   );

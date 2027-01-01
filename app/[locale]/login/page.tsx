@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { setRequestLocale } from "next-intl/server";
 import { LoginScreen } from "@/components/login-screen";
 
@@ -9,5 +10,5 @@ export default async function LoginPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <LoginScreen />;
+  return (<Suspense><LoginScreen /></Suspense>);
 }

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1510" height="656" viewBox="0 0 1510 656" font-family="Inter, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<defs>
+<marker id="arrow-new" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2E7D32"/></marker>
+<marker id="arrow-changed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#E65100"/></marker>
+<marker id="arrow-removed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#B02A37"/></marker>
+<marker id="arrow-neutral" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#555C69"/></marker>
+</defs>
+<text x="20" y="34" font-size="21" font-weight="700" fill="#17191F">Sequência Parte A. Create your site e login</text>
+<rect x="20" y="46" width="14" height="14" rx="3" fill="#C8E6C9" stroke="#2E7D32"/><text x="40" y="58" font-size="13" fill="#17191F">Novo</text>
+<rect x="150" y="46" width="14" height="14" rx="3" fill="#FFE0B2" stroke="#E65100"/><text x="170" y="58" font-size="13" fill="#17191F">Alterado</text>
+<rect x="280" y="46" width="14" height="14" rx="3" fill="#F8D7DA" stroke="#B02A37"/><text x="300" y="58" font-size="13" fill="#17191F">Removido</text>
+<rect x="410" y="46" width="14" height="14" rx="3" fill="#E6EEF4" stroke="#555C69"/><text x="430" y="58" font-size="13" fill="#17191F">Existente</text>
+<line x1="115" y1="134" x2="115" y2="616" stroke="#555C69" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="315" y1="134" x2="315" y2="616" stroke="#E65100" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="515" y1="134" x2="515" y2="616" stroke="#2E7D32" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="715" y1="134" x2="715" y2="616" stroke="#2E7D32" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="915" y1="134" x2="915" y2="616" stroke="#E65100" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="1115" y1="134" x2="1115" y2="616" stroke="#E65100" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="1315" y1="134" x2="1315" y2="616" stroke="#E65100" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="110" y="142" width="10" height="230" rx="3" fill="#E6EEF4" stroke="#555C69" stroke-width="1.6"/>
+<rect x="310" y="142" width="10" height="74" rx="3" fill="#FFE0B2" stroke="#E65100" stroke-width="1.6"/>
+<rect x="510" y="194" width="10" height="334" rx="3" fill="#C8E6C9" stroke="#2E7D32" stroke-width="1.6"/>
+<rect x="710" y="246" width="10" height="74" rx="3" fill="#C8E6C9" stroke="#2E7D32" stroke-width="1.6"/>
+<rect x="910" y="298" width="10" height="126" rx="3" fill="#FFE0B2" stroke="#E65100" stroke-width="1.6"/>
+<rect x="1110" y="402" width="10" height="74" rx="3" fill="#FFE0B2" stroke="#E65100" stroke-width="1.6"/>
+<rect x="1310" y="454" width="10" height="74" rx="3" fill="#FFE0B2" stroke="#E65100" stroke-width="1.6"/>
+<rect x="27" y="74" width="176" height="58" rx="10" fill="#E6EEF4" stroke="#555C69" stroke-width="2"/>
+<text x="115" y="99" font-size="15" font-weight="700" text-anchor="middle" fill="#17191F">Operador</text>
+<text x="115" y="119" font-size="10.5" text-anchor="middle" fill="#333333">(ator)</text>
+<rect x="227" y="74" width="176" height="58" rx="10" fill="#FFE0B2" stroke="#E65100" stroke-width="2"/>
+<text x="315" y="99" font-size="15" font-weight="700" text-anchor="middle" fill="#17191F">Homepage</text>
+<text x="315" y="119" font-size="10.5" text-anchor="middle" fill="#333333">(app/[locale]/page.tsx)</text>
+<rect x="427" y="74" width="176" height="58" rx="10" fill="#C8E6C9" stroke="#2E7D32" stroke-width="2"/>
+<text x="515" y="99" font-size="15" font-weight="700" text-anchor="middle" fill="#17191F">Studio</text>
+<text x="515" y="119" font-size="10.5" text-anchor="middle" fill="#333333">(app/[locale]/studio/page.tsx)</text>
+<rect x="627" y="74" width="176" height="58" rx="10" fill="#C8E6C9" stroke="#2E7D32" stroke-width="2"/>
+<text x="715" y="99" font-size="15" font-weight="700" text-anchor="middle" fill="#17191F">BrandSetup</text>
+<text x="715" y="119" font-size="10.5" text-anchor="middle" fill="#333333">(components/brand-setup.tsx)</text>
+<rect x="827" y="74" width="176" height="58" rx="10" fill="#FFE0B2" stroke="#E65100" stroke-width="2"/>
+<text x="915" y="99" font-size="15" font-weight="700" text-anchor="middle" fill="#17191F">Login</text>
+<text x="915" y="119" font-size="10.5" text-anchor="middle" fill="#333333">(components/login-form.tsx)</text>
+<rect x="1027" y="74" width="176" height="58" rx="10" fill="#FFE0B2" stroke="#E65100" stroke-width="2"/>
+<text x="1115" y="99" font-size="15" font-weight="700" text-anchor="middle" fill="#17191F">Supabase Auth</text>
+<text x="1115" y="119" font-size="10.5" text-anchor="middle" fill="#333333">(POST /auth/v1/otp)</text>
+<rect x="1227" y="74" width="176" height="58" rx="10" fill="#FFE0B2" stroke="#E65100" stroke-width="2"/>
+<text x="1315" y="99" font-size="15" font-weight="700" text-anchor="middle" fill="#17191F">Callback</text>
+<text x="1315" y="119" font-size="10.5" text-anchor="middle" fill="#333333">(app/auth/callback/route.ts)</text>
+<line x1="115" y1="150" x2="315" y2="150" stroke="#E65100" stroke-width="2.2" marker-end="url(#arrow-changed)"/>
+<text x="215.0" y="142" font-size="12.5" text-anchor="middle" fill="#17191F">1. clica Create your site</text>
+<line x1="315" y1="202" x2="515" y2="202" stroke="#2E7D32" stroke-width="2.2" marker-end="url(#arrow-new)"/>
+<text x="415.0" y="194" font-size="12.5" text-anchor="middle" fill="#17191F">2. navega /studio</text>
+<line x1="515" y1="254" x2="715" y2="254" stroke="#2E7D32" stroke-width="2.2" marker-end="url(#arrow-new)"/>
+<text x="615.0" y="246" font-size="12.5" text-anchor="middle" fill="#17191F">3. verifica sessão</text>
+<line x1="715" y1="306" x2="915" y2="306" stroke="#E65100" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrow-changed)"/>
+<text x="815.0" y="298" font-size="12.5" text-anchor="middle" fill="#17191F">4. sem sessão. /login?next=/studio</text>
+<line x1="115" y1="358" x2="915" y2="358" stroke="#E65100" stroke-width="2.2" marker-end="url(#arrow-changed)"/>
+<text x="515.0" y="350" font-size="12.5" text-anchor="middle" fill="#17191F">5. Google ou magic link</text>
+<line x1="915" y1="410" x2="1115" y2="410" stroke="#E65100" stroke-width="2.2" marker-end="url(#arrow-changed)"/>
+<text x="1015.0" y="402" font-size="12.5" text-anchor="middle" fill="#17191F">6. redirectTo origem atual, next studio</text>
+<line x1="1115" y1="462" x2="1315" y2="462" stroke="#E65100" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrow-changed)"/>
+<text x="1215.0" y="454" font-size="12.5" text-anchor="middle" fill="#17191F">7. code</text>
+<line x1="1315" y1="514" x2="515" y2="514" stroke="#2E7D32" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrow-new)"/>
+<text x="915.0" y="506" font-size="12.5" text-anchor="middle" fill="#17191F">8. redirect next. Aterra no Studio</text>
+</svg>

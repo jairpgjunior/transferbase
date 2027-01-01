@@ -22,7 +22,7 @@ Pontos dela incorporados abaixo; onde a orientação 2026 do Google a corrige
    indexáveis com o mesmo conteúdo (duplicação + equity dividido).
 3. Infra multi-tenant host-aware desde o dia 1: `metadataBase`, canonical,
    hreflang, `sitemap.xml` e `robots.txt` gerados **por tenant/host**, nunca
-   hardcoded para transferbase.com.
+   hardcoded para transferbase.app.
 4. AEO = SEO bem feito + respostas diretas: sem llms.txt como alavanca (Google
    ignora), sem FAQ schema a prometer rich results. Ganha quem é indexado,
    rápido, específico e citável (preço/horário/política em texto visível).

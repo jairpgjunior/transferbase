@@ -12,5 +12,10 @@ describe("session contract", () => {
     expect(safeNext("https://evil.example.com")).toBe("/dashboard");
     expect(safeNext("//evil.example.com")).toBe("/dashboard");
     expect(safeNext(null)).toBe("/dashboard");
+    expect(safeNext("/studio")).toBe("/studio");
+    expect(safeNext("/studio", "en")).toBe("/en/studio");
+    expect(safeNext("/en/studio", "en")).toBe("/en/studio");
+    expect(safeNext("/login?next=/studio")).toBe("/dashboard");
+    expect(safeNext("/\\evil.example.com")).toBe("/dashboard");
   });
 });
