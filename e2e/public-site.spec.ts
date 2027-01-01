@@ -7,7 +7,7 @@ test("public site, route SEO page, draft secret, no broken traveller link", asyn
   await expect(page.getByText(/76/)).toBeVisible();
   await page.getByRole("link", { name: /Ver rota/i }).click();
   await page.waitForURL(/routes\/porto-pinhao/);
-  await expect(page.getByText(/São Bento/)).toBeVisible();
+  await expect(page.getByText(/São Bento/).first()).toBeVisible();
   const draft = await page.goto("/s/easy-transfer");
   expect(draft?.status()).toBe(404);
   await page.goto("/s/easy-transfer?draft=gtm-easy-transfer-preview");
