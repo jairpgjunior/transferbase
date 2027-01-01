@@ -25,7 +25,7 @@ export default defineConfig({
     ? undefined
     : {
         command:
-          "NEXT_PUBLIC_SUPABASE_URL=https://e2e-mock.supabase.co NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=e2e-mock-key sh -c 'npm run build && npm run start -- --port 3000'",
+          "E2E_FIXTURES=1 NEXT_PUBLIC_SUPABASE_URL=https://e2e-mock.supabase.co NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=e2e-mock-key sh -c 'npm run build && npm run start -- --port 3000'",
         url: "http://localhost:3000",
         reuseExistingServer: !process.env.CI,
         timeout: 120_000,

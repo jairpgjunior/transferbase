@@ -83,3 +83,9 @@ body:
         - label: Manual só feature lançada testada screenshots desktop mobile edge cases
         - label: Decisão importante/arriscada → ADR visual em docs/adr/ + OK do Jair antes de implementar
         - label: Label type:* only. Project Roadmap #2 Status Priority Order Stage atualizados
+        - label: Labels priority:*/type:*/ready|blocked aplicadas (blocked ⇔ Blocked by não vazio)
+  - type: textarea
+    id: client-impact
+    attributes:
+      label: Impacto no cliente
+      description: Quem ganha, dor, prioridade P0 bloqueia vender ou reservar, P1 core, P2 depois. Depends on, Blocked by relationship, Blocks.
