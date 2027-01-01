@@ -250,12 +250,18 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 ## Dependências/bloqueios nas issues (1 Jan 2027)
 - Toda a issue declara `## Depends on` / `## Blocked by` / `## Blocks` (usar `—` se
   vazio) e labels `priority:P0|P1|P2`, `type:research|prototype|grilling|implementation|task`
-  e `ready` ou `blocked` (`blocked` ⇔ Blocked by não vazio). Depends on = todos os
+  Bloqueios marcam-se com **relationships do GitHub** (issue dependencies
+  `blocked_by` via API/UI), nunca com labels `ready`/`blocked` (apagadas
+  1 Jan 2027). Labels têm sempre cores distintas: P0 vermelho, P1 laranja,
+  P2 amarelo, implementation/feature verde, bug vermelho, chore/task azul,
+  research roxo, grilling vermelho escuro, prototype rosa, wayfinder roxo.
+  Depends on = todos os
   pré-requisitos; Blocked by = só os abertos que bloqueiam agora. P0 = bloqueia
   login/lançamento ou pedido explícito do Jair; P1 = core v1; P2 = posterior.
-- Manter os dois lados do grafo (Blocked by ⇄ Blocks), sem ciclos; ao fechar um
-  bloqueador, atualizar as issues que ele bloqueava e trocar `blocked`→`ready`
-  quando o último bloqueio cai. Só trabalhar a frontier (`ready`), salvo pedido do Jair.
+- Manter os dois lados do grafo (relationship blocked_by ⇄ secção Blocks),
+  sem ciclos; ao fechar um bloqueador, atualizar as issues que ele bloqueava.
+  Frontier = issues abertas sem blocked_by aberto. Só trabalhar a frontier,
+  salvo pedido do Jair.
 
 ## Triage de bugs/chores/features (1 Jan 2027)
 - Sem docs de bug/triage separados (Jair): processo vive aqui; templates em
@@ -266,8 +272,8 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   #40), feedback PostHog na plataforma (#43 sobre #21), chat e relatório
   diário PostHog (#21), GitHub. Trabalho rastreável vira issue ou agrupa-se
   a uma existente (sem duplicados).
-- **Classificar antes de trabalhar:** classe bug/chore/feature, labels
-  `priority:P0|P1|P2` + `type:*` + `ready|blocked`, secções
+- **Classificar antes de trabalhar:** classe bug/chore/feature, labels coloridas
+  `priority:P0|P1|P2` + `type:*`, relationships blocked_by, secções
   Depends on/Blocked by/Blocks nos dois lados do grafo. Decisões de
   produto são do Jair — triage recomenda, não decide; dúvida → prototype
   3 opções.
