@@ -63,26 +63,31 @@ function RouteMap({from,to,labels,highlight,onSelect}:{from:Point;to:Point;label
   useEffect(()=>{ mountedRef.current=true; },[]);
   const [zoomOffset,setZoomOffset]=useState(0);
   const zoom=9+zoomOffset, size=256*Math.pow(2,zoom), scale=Math.pow(2,zoomOffset);
-  const proj=(lat:number,lng:number)=>{ const x=(lng+180)/360*size; const s=Math.sin(lat*Math.PI/180); const y=(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*size; return {x,y}; };
+  const proj=(lat:number,lng:number)=>{ const x=(lng+180)/360*size; const s=Math.sin(lat*Math.PI/180); const y=(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*size; return {x:Math.round(x),y:Math.round(y)}; };
   const points=[from,PIER,to];
   const pts=points.map(p=>proj(p.lat,p.lng));
   const ids=points.map(p=>p.id);
   const focus=pts[ids.indexOf(highlight)] ?? pts[0];
   const routeSpanX=Math.max(...pts.map(p=>p.x))-Math.min(...pts.map(p=>p.x));
-  const spanX=highlight==="route" ? routeSpanX+18000*scale : 11000*scale;
-  const spanY=spanX*0.55;
-  const minX=highlight==="route" ? Math.min(...pts.map(p=>p.x))-9000*scale : focus.x-spanX/2;
-  const minY=highlight==="route" ? (Math.min(...pts.map(p=>p.y))+Math.max(...pts.map(p=>p.y)))/2-spanY/2 : focus.y-spanY/2;
+  // World units at zoom 9: route span is ~360, pier/dropoff ~95 apart.
+  // Spans must stay in that range or markers overlap and thousands of
+  // tiles render. zoomOffset shrinks the span so zoom actually zooms.
+  // Rounded so server and client serialize identical viewBox (React #418).
+  const zoomFactor=Math.pow(1.7,zoomOffset);
+  const spanX=Math.round((highlight==="route" ? routeSpanX+160*scale : 240*scale)/zoomFactor);
+  const spanY=Math.round(spanX*0.75);
+  const minX=Math.round(highlight==="route" ? (Math.min(...pts.map(p=>p.x))+Math.max(...pts.map(p=>p.x)))/2-spanX/2 : focus.x-spanX/2);
+  const minY=Math.round(highlight==="route" ? (Math.min(...pts.map(p=>p.y))+Math.max(...pts.map(p=>p.y)))/2-spanY/2 : focus.y-spanY/2);
   const tiles:{x:number;y:number}[]=[];
   for(let tx=Math.floor(minX/256);tx<=Math.floor((minX+spanX)/256);tx++)
     for(let ty=Math.floor(minY/256);ty<=Math.floor((minY+spanY)/256);ty++) tiles.push({x:tx,y:ty});
-  const pin=(p:{x:number;y:number},color:string,point:Point)=>(<g key={point.id} role="button" aria-label={`${point.label}. ${point.address}`} tabIndex={0} onClick={()=>onSelect(point.id)} onKeyDown={e=>{if(e.key==="Enter")onSelect(point.id);}} className="cursor-pointer"><circle cx={p.x} cy={p.y} r={(highlight===point.id?300:210)*scale} fill={color} stroke={highlight===point.id?"#17191F":"#fff"} strokeWidth={(highlight===point.id?110:70)*scale}/><title>{point.label}. {point.address}</title></g>);
+  const pin=(p:{x:number;y:number},color:string,point:Point)=>(<g key={point.id} role="button" aria-label={`${point.label}. ${point.address}`} tabIndex={0} onClick={()=>onSelect(point.id)} onKeyDown={e=>{if(e.key==="Enter")onSelect(point.id);}} className="cursor-pointer"><circle cx={p.x} cy={p.y} r={(highlight===point.id?12:9)*scale/zoomFactor} fill={color} stroke={highlight===point.id?"#17191F":"#fff"} strokeWidth={(highlight===point.id?4:3)*scale/zoomFactor}/><title>{`${point.label}. ${point.address}`}</title></g>);
   const popup=points[ids.indexOf(highlight)];
   const controlBtn="flex h-10 w-10 items-center justify-center rounded-full bg-white text-lg font-bold shadow-md transition hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-40";
   return <div className="relative">
     <svg role="img" aria-label={labels.route} viewBox={`${minX} ${minY} ${spanX} ${spanY}`} className="h-[320px] w-full bg-[#E4ECEA] transition-all duration-500 md:h-[380px]" preserveAspectRatio="xMidYMid slice">
       {!tileError && tiles.map(tl=><image key={`${zoom}-${tl.x}-${tl.y}`} href={`https://tile.openstreetmap.org/${zoom}/${tl.x}/${tl.y}.png`} x={tl.x*256} y={tl.y*256} width={256} height={256} onError={()=>{if(mountedRef.current)setTileError(true);}}/>)}
-      <polyline points={pts.map(p=>`${p.x},${p.y}`).join(" ")} fill="none" stroke="#0B6FC2" strokeWidth={110*scale} strokeLinejoin="round" strokeDasharray={`${420*scale} ${240*scale}`}/>
+      <polyline points={pts.map(p=>`${p.x},${p.y}`).join(" ")} fill="none" stroke="#0B6FC2" strokeWidth={3.5*scale/zoomFactor} strokeLinejoin="round" strokeDasharray={`${12*scale/zoomFactor} ${8*scale/zoomFactor}`}/>
       {pin(pts[0],"#0B6FC2",from)}{pin(pts[1],"#B4460F",PIER)}{pin(pts[2],"#0F766E",to)}
     </svg>
     <div className="absolute right-3 top-3 flex flex-col gap-2">
@@ -245,7 +250,7 @@ export function BookingPrototype({locale,initial}:{locale:string;initial?:Record
         {done && !invalid
           ? <p role="status" className="mt-5 rounded-2xl bg-emerald-50 px-4 py-3 font-semibold text-emerald-900">{waitlist?t.joined:t.reserved}</p>
           : <button onClick={()=>setDone(true)} disabled={invalid} className="mt-5 w-full rounded-full bg-accent px-5 py-4 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">{cta}</button>}
-        <button onClick={copyLink} aria-live="polite" className="mt-3 w-full rounded-full border border-input px-5 py-3 font-semibold">{copied==="ok"?`✓ ${t.copied}`:copied==="fail"?t.copyFail:t.copy}</button>
+        <button onClick={copyLink} aria-live="polite" className="mt-3 w-full scroll-mb-48 rounded-full border border-input px-5 py-3 font-semibold">{copied==="ok"?`✓ ${t.copied}`:copied==="fail"?t.copyFail:t.copy}</button>
       </aside>
     </div>
 
