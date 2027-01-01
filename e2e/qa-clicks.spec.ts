@@ -120,10 +120,14 @@ test.describe("integration + contract (Supabase Auth mocks)", () => {
     });
     await page.goto("/login?next=/studio");
     await page.getByRole("button", { name: "Continuar com Google" }).click({ noWaitAfter: true });
-    await expect(page.getByRole("button", { name: "A abrir o Google…" })).toHaveAttribute("aria-busy", "true");
-    const emailBtn = page.getByRole("button", { name: "Enviar link de acesso" });
-    await expect(emailBtn).toHaveAttribute("aria-busy", "false");
-    await expect(emailBtn).not.toContainText("Enviando");
+    // Read DOM directly: locators wait for the OAuth navigation to finish.
+    await expect.poll(() => page.evaluate(() =>
+      [...document.querySelectorAll("button")].map((b) => `${b.textContent?.trim()}|${b.getAttribute("aria-busy")}`).join(";"),
+    )).toContain("A abrir o Google…|true");
+    const buttons = await page.evaluate(() =>
+      [...document.querySelectorAll("button")].map((b) => `${b.textContent?.trim()}|${b.getAttribute("aria-busy")}`).join(";"));
+    expect(buttons).toContain("Enviar link de acesso|false");
+    expect(buttons).not.toContain("Enviando");
   });
 
   test("loading is per method: email click does not load the Google button", async ({ page }) => {
