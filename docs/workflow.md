@@ -22,7 +22,7 @@ Features [#54](https://github.com/jairpgjunior/transferbase/issues/54)
 [#59](https://github.com/jairpgjunior/transferbase/issues/59)
 [#60](https://github.com/jairpgjunior/transferbase/issues/60)
 [#61](https://github.com/jairpgjunior/transferbase/issues/61)
-carry labels owner:gtm, impact, stage, flow:e2e. GTM sets order. DEV does
+carry Project Roadmap #2 fields. GTM sets Priority Order. DEV does
 not reorder by technical convenience.
 
 ## Stages. Owner, input, output, done
@@ -97,66 +97,27 @@ desktop and mobile from launched feature. Edge cases tested. Links to
 product and production. Last verified date. Version. GTM signs launch
 ready checklist per feature before manual entry.
 
-## Labels. GTM priority, order, status
+## GitHub Project Roadmap #2. Status, Priority, Order, Stage
 
-GTM owns sequencing. Every open issue and PR carries exactly one label from
-each group below, with distinct colors. Only exception: wayfinder map
-[#7](https://github.com/jairpgjunior/transferbase/issues/7), index only.
-`priority:P0|P1|P2` stays severity and impact. `priority:now|next|later`
-is GTM sequence, so a P0 can be `next` when its order step comes later.
+Project: https://github.com/users/jairpgjunior/projects/2
+Status, Priority, Order and Stage live only in Project fields. Never use
+labels for status, priority, order, stage, owner or impact. Labels are
+type only: `type:feature|bug|task|epic|research|grilling|prototype`,
+colored. Blocked uses GitHub `blocked_by` relationship plus Project
+Stage Blocked.
 
-### Priority. When
+Fields:
+- Status: Backlog, Ready, In progress, In review, Done
+- Priority: P0, P1, P2. GTM sequencing by user impact.
+- Order: 01 Base, 02 Booking, 03 Vender, 04 Pagar, 05 Operar, 06 Gerir
+- Stage: Backlog, Prototype, Ready DEV, In DEV, In review, GTM test,
+  Blocked, Launched
 
-| Label | Color | Meaning |
-|---|---|---|
-| `priority:now` | `#D73A4A` red | Active conveyor. DEV works this first |
-| `priority:next` | `#F2994A` orange | Next wave, after now clears or unblocks |
-| `priority:later` | `#F2C94C` yellow | After core. No DEV time yet |
-
-### Order. Conveyor sequence
-
-| Label | Color | Step |
-|---|---|---|
-| `order:01-base` | `#B60205` dark red | Base. Merge, launch, auth, reliability |
-| `order:02-booking` | `#D73A4A` red | Booking end to end |
-| `order:03-vender` | `#F2994A` orange | Vender. Operator site, SEO, draft |
-| `order:04-pagar` | `#FBCA04` yellow | Pagar. Stripe, checkout, ticket |
-| `order:05-operar` | `#0E8A16` green | Operar. Pickup, tracking, change, cancel |
-| `order:06-gerir` | `#1D76DB` blue | Gerir. Admin, driver, money, feedback |
-
-Within the same priority, lower order number goes first. GTM changes
-priority and order. DEV never reorders by technical convenience.
-
-### Status. Where it is now
-
-| Label | Color | Meaning |
-|---|---|---|
-| `status:backlog` | `#BFDADC` pale blue | Prioritized by GTM, not started |
-| `status:prototype` | `#E99695` pink | E2E prototype being built or awaiting choice |
-| `status:ready-dev` | `#0E8A16` green | Chosen and architecture validated. Ready for DEV |
-| `status:in-dev` | `#FBCA04` yellow | DEV implementing, or fixing failed test |
-| `status:gtm-test` | `#0B6FC2` blue | QA or GTM client test on preview |
-| `status:in-review` | `#5319E7` purple | PR open, awaiting Jair merge, or merged awaiting production verify |
-| `status:blocked` | `#D73A4A` red | Blocked by decision or dependency. Also set `blocked_by` relationship |
-| `status:launched` | `#006B75` teal | Merged, production verified, manual eligible. Then close issue |
-
-### DEV updates status at every change
-
-DEV owns status accuracy. Update the issue and its PR in the same moment
-as the change, never in a later cleanup:
-
-- Triaged by GTM: `status:backlog`, with priority and order set.
-- Prototype starts: `status:prototype`. GTM tests it: `status:gtm-test`.
-  Jair chooses and architecture is validated: `status:ready-dev`.
-- DEV starts a branch: `status:in-dev`. PR opens: `status:in-review`.
-  PR inherits priority, order and status from its linked issue.
-- Test change: QA or GTM client test starts, `status:gtm-test`. Test
-  fails, back to `status:in-dev`. Test passes and waits for Jair,
-  `status:in-review`.
-- Block change: decision or dependency blocks it, `status:blocked` plus
-  GitHub `blocked_by` relationship and Blocked by section. Unblocked,
-  move to the real next status the same day.
-- Merge change: Jair merges, keep `status:in-review` until production is
-  verified, then `status:launched`, close the issue, manual entry allowed.
-- Reports link issue and PR and quote the current status label. A stale
-  status label is a workflow bug, fix it before reporting.
+DEV updates Project item at every change, same moment: prototype starts
+Stage Prototype Status In progress; GTM test Stage GTM test; Jair chooses
+and architecture validated Stage Ready DEV Status Ready; DEV branch Stage
+In DEV Status In progress; PR open Stage In review Status In review;
+test fails Stage In DEV; blocked Stage Blocked plus blocked_by; Jair merge
+and production verified Stage Launched Status Done, close issue.
+GTM owns Priority and Order. DEV never reorders by technical convenience.
+Reports link Project, issue and PR and quote current Project fields.

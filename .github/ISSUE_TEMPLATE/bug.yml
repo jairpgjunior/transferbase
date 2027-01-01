@@ -1,7 +1,7 @@
 name: Bug
 description: Algo está partido (intake também via comentários Vercel e feedback PostHog — ver AGENTS.md, secção Triage)
 title: "[bug] "
-labels: ["type:bug", "status:backlog"]
+labels: ["type:bug"]
 body:
   - type: textarea
     id: symptom
@@ -20,7 +20,7 @@ body:
   - type: dropdown
     id: priority
     attributes:
-      label: Prioridade (aplicar também a label priority:P0|P1|P2)
+      label: Priority no Project Roadmap #2: P0 P1 P2
       options:
         - "P0 — bloqueia login/lançamento ou pedido explícito do Jair"
         - "P1 — caminho core v1"
@@ -30,7 +30,7 @@ body:
   - type: dropdown
     id: gtm-priority
     attributes:
-      label: Prioridade GTM (aplicar também a label priority:now|next|later)
+      label: Priority GTM no Project Roadmap #2
       options:
         - "now — esteira ativa DEV"
         - "next — próxima leva"
@@ -40,14 +40,14 @@ body:
   - type: dropdown
     id: order
     attributes:
-      label: Ordem da esteira (aplicar também a label order:*)
+      label: Order no Project Roadmap #2
       options:
-        - "order:01-base — base, merge, lançamento"
-        - "order:02-booking — booking ponta a ponta"
-        - "order:03-vender — site operador, SEO, draft"
-        - "order:04-pagar — Stripe, checkout, ticket"
-        - "order:05-operar — pickup, tracking, alterar, cancelar"
-        - "order:06-gerir — admin, motorista, dinheiro"
+        - " base, merge, lançamento"
+        - " booking ponta a ponta"
+        - " site operador, SEO, draft"
+        - " Stripe, checkout, ticket"
+        - " pickup, tracking, alterar, cancelar"
+        - " admin, motorista, dinheiro"
     validations:
       required: true
   - type: textarea
@@ -69,5 +69,5 @@ body:
       label: Triage
       options:
         - label: Reproduzido (Playwright/teste vermelho no sintoma exato) ou marcado à espera de info
-        - label: Labels priority:P* + priority:now|next|later + order:* + type:* + status:* aplicadas, uma de cada grupo (status:blocked ⇔ Blocked by não vazio + relationship blocked_by)
+        - label: Label type:* only. Project Roadmap #2 Status Priority Order Stage atualizados
         - label: Sem duplicado (procurado por conceito, não só pela frase)
