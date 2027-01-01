@@ -1,5 +1,5 @@
 "use client";
-import { Suspense, useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 
 /**
@@ -59,6 +59,8 @@ type Point = { id:string; label:string; address:string; lat:number; lng:number }
 /** Fitted OSM map. Route, markers, popup, zoom controls, address click. */
 function RouteMap({from,to,labels,highlight,onSelect}:{from:Point;to:Point;labels:{route:string;fallback:string;zoomIn:string;zoomOut:string;fitRoute:string;close:string};highlight:string;onSelect:(id:string)=>void}){
   const [tileError,setTileError]=useState(false);
+  const mountedRef=useRef(false);
+  useEffect(()=>{ mountedRef.current=true; },[]);
   const [zoomOffset,setZoomOffset]=useState(0);
   const zoom=9+zoomOffset, size=256*Math.pow(2,zoom), scale=Math.pow(2,zoomOffset);
   const proj=(lat:number,lng:number)=>{ const x=(lng+180)/360*size; const s=Math.sin(lat*Math.PI/180); const y=(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*size; return {x,y}; };
@@ -79,7 +81,7 @@ function RouteMap({from,to,labels,highlight,onSelect}:{from:Point;to:Point;label
   const controlBtn="flex h-10 w-10 items-center justify-center rounded-full bg-white text-lg font-bold shadow-md transition hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-40";
   return <div className="relative">
     <svg role="img" aria-label={labels.route} viewBox={`${minX} ${minY} ${spanX} ${spanY}`} className="h-[320px] w-full bg-[#E4ECEA] transition-all duration-500 md:h-[380px]" preserveAspectRatio="xMidYMid slice">
-      {!tileError && tiles.map(tl=><image key={`${zoom}-${tl.x}-${tl.y}`} href={`https://tile.openstreetmap.org/${zoom}/${tl.x}/${tl.y}.png`} x={tl.x*256} y={tl.y*256} width={256} height={256} onError={()=>setTileError(true)}/>)}
+      {!tileError && tiles.map(tl=><image key={`${zoom}-${tl.x}-${tl.y}`} href={`https://tile.openstreetmap.org/${zoom}/${tl.x}/${tl.y}.png`} x={tl.x*256} y={tl.y*256} width={256} height={256} onError={()=>{if(mountedRef.current)setTileError(true);}}/>)}
       <polyline points={pts.map(p=>`${p.x},${p.y}`).join(" ")} fill="none" stroke="#0B6FC2" strokeWidth={650*scale} strokeLinejoin="round" strokeDasharray={`${1700*scale} ${850*scale}`}/>
       {pin(pts[0],"#0B6FC2",from)}{pin(pts[1],"#B4460F",PIER)}{pin(pts[2],"#0F766E",to)}
     </svg>
@@ -156,7 +158,7 @@ export function BookingPrototype({locale,initial}:{locale:string;initial?:Record
         <h1 className="mt-2 text-4xl font-bold">{t.title}</h1>
         <p className="mt-2 text-muted-foreground">{t.sub}</p>
       </div>
-      <Suspense><LocaleSwitcher/></Suspense>
+      <LocaleSwitcher/>
     </div>
 
     {variant==="c" && <ol className="mt-6 flex flex-wrap gap-2" aria-label="Steps">

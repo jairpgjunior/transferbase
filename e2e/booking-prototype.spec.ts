@@ -16,7 +16,7 @@ test("booking A B C bottom nav, live summary, map, validation, waitlist, share U
   await page.getByRole("button", { name: "Afastar mapa" }).click();
   await page.getByRole("button", { name: "Ver rota inteira" }).click();
   // Marker click selects point and popup.
-  await page.getByRole("button", { name: /Conceição de Jacareí\. Av\. Getúlio Vargas/ }).first().click();
+  await page.locator('svg g[role="button"][aria-label^="Conceição de Jacareí"]').click();
   await expect(page.locator("div[role=status]").filter({ hasText: "Mangaratiba" })).toBeVisible();
 
   // Extra bag priced live, no Buscar needed, persisted in URL.
