@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import ptBR from "../messages/pt-BR.json";
 import en from "../messages/en.json";
+import es from "../messages/es.json";
 
 function keys(obj: Record<string, unknown>, prefix = ""): string[] {
   return Object.entries(obj).flatMap(([k, v]) =>
@@ -11,11 +12,12 @@ function keys(obj: Record<string, unknown>, prefix = ""): string[] {
 }
 
 describe("i18n dictionaries", () => {
-  it("pt-BR and en have identical keys", () => {
+  it("pt-BR, en and es have identical keys", () => {
     expect(keys(ptBR).sort()).toEqual(keys(en).sort());
+    expect(keys(ptBR).sort()).toEqual(keys(es).sort());
   });
   it("no empty translations", () => {
-    for (const dict of [ptBR, en]) {
+    for (const dict of [ptBR, en, es]) {
       for (const k of keys(dict)) {
         const value = k.split(".").reduce<unknown>(
           (acc, part) => (acc as Record<string, unknown>)[part],

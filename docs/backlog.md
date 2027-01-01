@@ -46,3 +46,47 @@ tickets filhos são decisões (research/prototype/grilling/task), não fatias de
 Resolve-se um ticket da frontier (aberto, sem bloqueios) de cada vez; decisão fechada
 entra no mapa numa linha com link. Features acima viram tickets de decisão primeiro
 (grilling/research/prototype pequeno), depois to-spec/to-tickets/implement por feature.
+
+## Padrão de dependências/bloqueios (1 Jan 2027)
+
+Toda a issue (decisão wayfinder, task ou implementação) declara, no corpo ou num
+comentário canónico ligado do corpo, três secções — nunca omitir, usar `—` se vazio:
+
+```markdown
+## Depends on
+- #N — o que é preciso dessa issue/decisão (inclui fechadas e dependências externas)
+## Blocked by
+- #N — subconjunto ainda aberto que impede começar/fechar agora; `—` se nenhum
+## Blocks
+- #N — issues que só avançam depois desta; `—` se nenhuma
+```
+
+Regras:
+- **Depends on** = todos os pré-requisitos (fechados, abertos e externos, ex. conta/DNS).
+  **Blocked by** = só os abertos que bloqueiam agora. **Blocks** é o inverso, mantido
+  nos dois lados: se A está em Blocked by de B, B está em Blocks de A.
+- Sem ciclos: se duas features se referem mutuamente, o pré-requisito duro é só numa
+  direção (a outra é nota/informação, não bloqueio).
+- Labels obrigatórias (uma de cada grupo): `priority:P0|P1|P2`,
+  `type:research|prototype|grilling|implementation|task`, e estado `ready` ou `blocked`.
+  `blocked` ⇔ Blocked by não vazio; `ready` ⇔ Blocked by vazio (frontier do wayfinder).
+  Ao fechar um bloqueador, rever as issues em Blocks: atualizar secções e trocar
+  `blocked`→`ready` quando o último bloqueio cai.
+- Prioridade: P0 = bloqueia login/lançamento ou pedido explícito do Jair; P1 = caminho
+  core v1; P2 = v1 posterior/operacional. Prioridade não desbloqueia nada por si.
+- Decisão fechada entra no mapa #7 (Decisions so far) e deixa de bloquear.
+
+### Grafo atual (issues #7–#21, 1 Jan 2027)
+```text
+#8 operator (fechada) ─┬─> #9 routes ─┬─> #10 booking ─┬─> #15 driver ─┬─> #14 tracking
+                       │              │                 │               └─> #17 fuel
+                       │              ├─> #13 SEO        ├─> #14 tracking
+                       │              └─> #16 admin      └─> #16 admin
+                       ├─> #11 payments ─┬─> #12 policies ─> #10 booking
+                       │                 ├─> #10, #16, #17
+                       └─> #18 data ─────┴─> #16 admin, #17 fuel, #21 PostHog
+#19 PR merge (Jair) ─────────────────────> #21 PostHog (identify no login)
+#20 Resend SMTP (P0) ────────────────────> login por código OTP (inputs comentados; interim: magic link)
+```
+Frontier (ready): #9, #11, #18, #20. Blocked: #10, #12, #13, #14, #15, #16, #17, #21.
+Detalhe por issue nos comentários de dependências de cada issue (#9–#18, #20, #21).

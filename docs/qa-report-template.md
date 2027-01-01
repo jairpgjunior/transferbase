@@ -27,5 +27,11 @@ Cobertura relevante: <seams cobertas; o que ficou de fora e porquê>
 - Concorrência (dois utilizadores/abas ao mesmo tempo):
 - Mobile e acessibilidade (teclado, foco, contraste):
 
+## Screenshots (obrigatório — desktop + mobile)
+Commitar em `docs/qa/<data-ou-fatia>/` e embutir aqui via raw GitHub URL:
+![landing desktop](https://raw.githubusercontent.com/jairpgjunior/transferbase/<branch>/docs/qa/<fatia>/landing-pt-BR-desktop.png)
+![landing mobile](https://raw.githubusercontent.com/jairpgjunior/transferbase/<branch>/docs/qa/<fatia>/landing-pt-BR-mobile.png)
+<!-- repetir para login/dashboard/telas-chave da fatia -->
+
 ## Protótipo (só casos complexos)
 - Branch `prototype/<tema>`: <link> — validar antes da implementação a sério.

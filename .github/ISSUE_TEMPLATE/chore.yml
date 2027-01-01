@@ -1,0 +1,50 @@
+name: Chore
+description: Processo, infra ou manutenção (sem decisão de produto — essas são do Jair)
+title: "[chore] "
+labels: ["type:task", "ready"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: O quê e porquê
+      description: Trabalho, motivo e onde fica registado (AGENTS.md/docs) se for regra de processo.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceitação
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Prioridade (aplicar também a label priority:P0|P1|P2)
+      options:
+        - "P0 — bloqueia login/lançamento ou pedido explícito do Jair"
+        - "P1 — caminho core v1"
+        - "P2 — v1 posterior/operacional"
+    validations:
+      required: true
+  - type: textarea
+    id: deps
+    attributes:
+      label: Dependências (manter os dois lados do grafo; — se vazio)
+      value: |
+        ## Depends on
+        - —
+        ## Blocked by
+        - —
+        ## Blocks
+        - —
+    validations:
+      required: true
+  - type: checkboxes
+    id: fastlane
+    attributes:
+      label: Fast lane (docs/process/bug-triage.md)
+      options:
+        - label: Trivial/reversível — salta grill/spec/prototype; nunca salta E2E+QA antes de preview
+        - label: Labels priority:*/type:*/ready|blocked aplicadas

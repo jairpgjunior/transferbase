@@ -68,7 +68,7 @@ cooldown, trocar e-mail, estados loading/erro/sucesso com motion.
   respiro generoso entre símbolo e quadrado azul (Jair, 1 Jan 2027:
   espaçamento inicial era pouco); aplicar igual em logo e favicon.
   Rejeitados: rota com pontos pequenos, variante 6 "Base" e o primeiro
-  volante solto ("ficou feio"). Explorações ficam em `/prototype/logo`.
+  volante solto ("ficou feio"). Explorações de protótipo foram removidas após a escolha.
 - **Regra de legibilidade:** o mark tem de ler-se a **16px** (favicon/aba do
   browser) e em thumbnail — traço mínimo 6/48 (≈2px a 16px), pontos com
   raio ≥5/48, sem tracejados nem detalhe fino. Testar sempre 96/48/32/16px
@@ -77,19 +77,13 @@ cooldown, trocar e-mail, estados loading/erro/sucesso com motion.
   landing, thumbnails e favicon (`app/icon.svg` + `app/apple-icon.png`,
   substituindo o `favicon.ico`) — nunca ícones diferentes por superfície.
 
-## Login: moods em protótipo (escolher 1)
-Protótipo visual (skill `prototype`): mesmo formulário funcional
-(OTP por e-mail + Google, sem senha), 3 moods em
-`/login?variant=a|b|c` (default `a`), switcher flutuante removível
-"Protótipo — escolhe o visual":
-- **A · Foto destino**: split `login-02`, foto Douro/Pinhão com Ken Burns
-  lento + overlay gradiente, logo branco + headline, stagger de entrada.
-- **B · Card mood**: gradiente suave accent + pattern de pontos, route dots
-  flutuantes, logo acima do card, entrada spring + hover lift, CTA pill.
-- **C · Dark ink**: fundo ink, glow orb accent, linha de rota tracejada
-  animada, card branco, slots OTP com pop ao focar.
-Foto de destino em protótipo vem de banco público; produção usa fonte
-licenciada (Unsplash/Pexels) — registar crédito/licença ao trocar.
+## Login final: variante A (Jair, 1 Jan 2027)
+Split `login-02` foto destino: foto Douro/Pinhão com Ken Burns lento +
+overlay gradiente, logo branco + headline, stagger de entrada, formulário
+e-mail (link interim) + Google, sem senha. Variantes B/C e switcher de
+protótipo removidos após a escolha — lixo de protótipo apaga-se sempre.
+Foto de destino vem de banco público; produção usa fonte licenciada
+(Unsplash/Pexels) — registar crédito/licença ao trocar.
 
 ## Motion: regras de delight
 - Customizar sempre o visual: cores, mood e motion da marca em cada tela,
@@ -103,5 +97,5 @@ licenciada (Unsplash/Pexels) — registar crédito/licença ao trocar.
   leitura, foco ou toque (alvos ≥48px intactos).
 
 - Logo v2 (1 Jan 2027): primeiro volante rejeitado ("ficou feio"); das 6
-  variações refinadas em `/prototype/logo` o Jair escolheu a **opção 6
+  variações refinadas o Jair escolheu a **opção 6
   Tile**, aplicada em logo + favicon (`app/icon.svg`).

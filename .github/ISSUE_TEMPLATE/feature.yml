@@ -1,0 +1,59 @@
+name: Feature
+description: Capacidade nova/melhoria (backlog por feature, não por tela; decisão de produto é do Jair)
+title: "[feature] "
+labels: ["type:implementation", "ready"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Objetivo
+      description: Quem ganha o quê. Tela da exploração de referência (docs/screens/), se houver — implementar exatamente.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Âmbito
+      description: Inclui/exclui. Blocks shadcn primeiro, customizados (DESIGN.md); copy em todos os dicionários i18n; SEO por locale se público.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceitação
+      value: |
+        - [ ]
+        - [ ] E2E Playwright desktop+mobile verde antes do preview; QA no PR com screenshots
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Prioridade (aplicar também a label priority:P0|P1|P2)
+      options:
+        - "P0 — bloqueia login/lançamento ou pedido explícito do Jair"
+        - "P1 — caminho core v1"
+        - "P2 — v1 posterior/operacional"
+    validations:
+      required: true
+  - type: textarea
+    id: deps
+    attributes:
+      label: Dependências (manter os dois lados do grafo; — se vazio)
+      value: |
+        ## Depends on
+        - —
+        ## Blocked by
+        - —
+        ## Blocks
+        - —
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Regras
+      options:
+        - label: Dúvida de design/estado/fluxo → prototype 3 opções + preview para o Jair escolher; apagar lixo após escolha
+        - label: Decisão importante/arriscada → ADR visual em docs/adr/ + OK do Jair antes de implementar
+        - label: Labels priority:*/type:*/ready|blocked aplicadas (blocked ⇔ Blocked by não vazio)

@@ -28,14 +28,16 @@ export async function generateMetadata({
     description: t("description"),
     alternates: {
       canonical: locale === "pt-BR" ? "/" : `/${locale}`,
-      languages: { "pt-BR": "/", en: "/en", "x-default": "/" },
+      languages: { "pt-BR": "/", en: "/en", es: "/es", "x-default": "/" },
     },
     openGraph: {
       title: t("ogTitle"),
       description: t("description"),
       type: "website",
-      locale: locale === "pt-BR" ? "pt_BR" : "en_US",
-      alternateLocale: locale === "pt-BR" ? ["en_US"] : ["pt_BR"],
+      locale: { "pt-BR": "pt_BR", en: "en_US", es: "es_ES" }[locale] ?? "pt_BR",
+      alternateLocale: ["pt_BR", "en_US", "es_ES"].filter(
+        (l) => l !== { "pt-BR": "pt_BR", en: "en_US", es: "es_ES" }[locale],
+      ),
     },
   };
 }

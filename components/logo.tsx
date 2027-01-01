@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Transferbase logo — steering-wheel option 6 "Tile", chosen by Jair
- * 1 Jan 2027 from the refined wheel variations in /prototype/logo:
+ * 1 Jan 2027 from the refined wheel variations (prototype, removed after choice):
  * white wheel on blue accent rounded-square tile, thick ring, three
  * spokes (left/right/bottom), rounded corners/joins everywhere, solid
  * hub — NO centre circle/hole, so it never reads as a pokeball. The tile

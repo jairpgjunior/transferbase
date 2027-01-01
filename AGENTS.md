@@ -74,7 +74,7 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 - **DESIGN.md** (raiz) é a fonte de verdade de design: UX tipo Airbnb adaptada,
   identidade Transferbase (Figtree, ink #17191F, accent #0B6FC2, fundo #F2F4F5,
   pill buttons, radii grandes), motion system com `prefers-reduced-motion`.
-- **i18n:** pt-BR é o primeiro mercado e o default (sem prefixo), en em `/en`
+- **i18n:** pt-BR é o primeiro mercado e o default (sem prefixo), en em `/en`, es em `/es` (dropdown com bandeiras SVG)
   (next-intl). Toda a copy nova nasce nos dois dicionários (`messages/`).
   SEO por locale: metadata, hreflang pt-BR/en/x-default, `lang` correto, OG locale.
 - **ADR visual obrigatório** para decisões importantes/arriscadas: `docs/adr/`
@@ -125,3 +125,70 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 - **Comentários Vercel (Jair, 1 Jan 2027):** verificar sempre os comentários
   (toolbar threads via MCP Vercel) e responder começando com `By muse:`.
   Polling de hora em hora (não há webhook de comentários na Vercel).
+
+## Testes E2E + QA no PR (Jair, 1 Jan 2027) — obrigatório
+- **Antes de entregar qualquer preview ao Jair**, correr Playwright E2E
+  (`npm run test:e2e`, desktop + mobile) além de unit/lint/typecheck/build,
+  para ele não encontrar problemas ao testar. E2E local é o gate; preview
+  Vercel atrás de SSO limita teste externo — quando acessível, correr também
+  contra o preview (`PLAYWRIGHT_BASE_URL=<preview> npm run test:e2e`).
+- Mocks de rede nos E2E (ex.: Supabase Auth) — nunca enviar e-mails reais
+  nem bater em rate limits em teste.
+- **Relatório QA sempre no PR, com screenshots:** cada entrega atualiza o PR
+  com comentário de QA (testes unit/E2E/lint/typecheck/build exatos,
+  features para QA, edge cases) incluindo screenshots desktop+mobile das
+  telas-chave, commitadas em `docs/qa/<data-ou-fatia>/` e embutidas no
+  comentário via URLs raw do GitHub. Usar `docs/qa-report-template.md`.
+- **Remover sempre o lixo de protótipo após a escolha:** variantes
+  rejeitadas, switchers, páginas `/prototype/*` e componentes de exploração
+  são apagados na mesma fatia em que a variante vencedora vira final
+  (login final = variante A, 1 Jan 2027).
+
+## Dependências/bloqueios nas issues (1 Jan 2027)
+- Toda a issue declara `## Depends on` / `## Blocked by` / `## Blocks` (usar `—` se
+  vazio) e labels `priority:P0|P1|P2`, `type:research|prototype|grilling|implementation|task`
+  e `ready` ou `blocked` (`blocked` ⇔ Blocked by não vazio). Padrão completo e grafo
+  atual em `docs/backlog.md` (§ Padrão de dependências/bloqueios).
+- Manter os dois lados do grafo (Blocked by ⇄ Blocks), sem ciclos; ao fechar um
+  bloqueador, atualizar as issues que ele bloqueava e trocar `blocked`→`ready`
+  quando o último bloqueio cai. Só trabalhar a frontier (`ready`), salvo pedido do Jair.
+
+## Triage de bugs/chores/features (1 Jan 2027)
+- Processo completo em `docs/process/bug-triage.md`; templates em
+  `.github/ISSUE_TEMPLATE/` (bug/chore/feature); snapshot do dia em
+  `docs/triage-2027-01-01.md`. Skills Matt Pocock: `triage` +
+  `diagnosing-bugs` instaladas (`.agents/skills/`); não há skill `qa` —
+  QA = Playwright + `docs/qa-report-template.md`.
+- **Intake:** comentários Vercel (polling horário, respostas `By muse:`,
+  #40), feedback PostHog na plataforma (#43 sobre #21), chat e relatório
+  diário PostHog (#21), GitHub. Trabalho rastreável vira issue ou agrupa-se
+  a uma existente (sem duplicados).
+- **Classificar antes de trabalhar:** classe bug/chore/feature, labels
+  `priority:P0|P1|P2` + `type:*` + `ready|blocked`, secções
+  Depends on/Blocked by/Blocks nos dois lados do grafo. Decisões de
+  produto são do Jair — triage recomenda, não decide; dúvida → prototype
+  3 opções.
+- **Bug:** reproduzir primeiro (loop vermelho, Playwright com mocks);
+  sem repro, pedir info em vez de hipotetizar. Fix em branch pequena →
+  E2E+QA com screenshots no PR (#38) → **Jair faz merge**.
+- **Fast lane:** trivial/reversível salta grill/spec/prototype/ADR;
+  nunca salta repro não-trivial, gate E2E+QA, labels/dependências,
+  apagar lixo de protótipo (#39) nem merge pelo Jair.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
