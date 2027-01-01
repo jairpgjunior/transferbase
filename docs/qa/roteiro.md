@@ -81,3 +81,12 @@ resultado esperado em cada passo. Vale neste ficheiro e no comentário da PR.
 - [ ] Info pages switcher e footer links discretos. Esperado troca idioma e navega sem 404.
 - [ ] 404 title específico localizado. Esperado Page not found/Página no encontrada transferbase.
 - [ ] Pricing sem preço inventado, legal draft entidade/data pendentes, contato mailto real. Esperado honesto.
+
+## Booking variante A protótipo (Jair, 1 Jan 2027)
+- [ ] Abrir `/prototype/booking`. Esperado só variante A, sem B/C, sem placeholders.
+- [ ] De onde e para onde. Esperado só pontos pré-configurados do operador, sem endereço livre.
+- [ ] Mapa e timeline. Esperado pickup, píer Conceição de Jacareí, Vila do Abraão, van e barco.
+- [ ] Horário 14:00. Esperado janela 13:00 a 14:30 e lista de espera.
+- [ ] Bagagem extra e cancelamento. Esperado visíveis antes do checkout inativo.
+- [ ] Copiar link. Esperado feedback Link copiado.
+- [ ] En e es. Esperado copy completa no idioma, preço consistente.
