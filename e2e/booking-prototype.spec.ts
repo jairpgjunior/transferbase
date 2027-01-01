@@ -10,7 +10,7 @@ test("booking A B C bottom nav, live summary, map, validation, waitlist, share U
   await expect(page.getByLabel("De onde")).toHaveValue("ipanema");
   await expect(page.getByLabel("Para onde")).toHaveValue("araca");
   await expect(bookingTotal()).toHaveText(/R\$\s?480/);
-  await expect(page.getByText(/janela de horário/).first()).toBeVisible();
+  await expect(page.getByText(/janela de horário/).filter({ visible: true }).first()).toBeVisible();
 
   // Address click renders on map with complete-address popup. Zoom controls work.
   await page.getByRole("button", { name: /Praia do Araçá\. Píer da Praia do Araçá/ }).last().click();
@@ -66,7 +66,7 @@ test("booking A B C bottom nav, live summary, map, validation, waitlist, share U
   await expect(page).toHaveURL(/\/en\/prototype\/booking\?.*bags=1/);
   await expect(page.getByLabel("From")).toHaveValue("ipanema", { timeout: 15_000 });
   await expect(bookingTotal()).toHaveText(/R\$510/);
-  await expect(page.getByText(/Jun 12, 2027/).first()).toBeVisible();
+  await expect(page.getByText(/Jun 12, 2027/).filter({ visible: true }).first()).toBeVisible();
   await page.getByRole("button", { name: /Idioma|Language/ }).click();
   await page.getByRole("menuitem", { name: /Português/ }).click();
   await expect(page.getByLabel("De onde")).toHaveValue("ipanema", { timeout: 15_000 });
@@ -84,7 +84,7 @@ test("booking A B C bottom nav, live summary, map, validation, waitlist, share U
   await page.getByRole("button", { name: "Continuar" }).click();
   await expect(page.getByLabel("Data")).toBeVisible();
   await page.getByRole("button", { name: "Continuar" }).click();
-  await expect(page.getByText(/revisar e reservar/i).first()).toBeVisible();
+  await expect(page.getByText(/revisar e reservar/i).filter({ visible: true }).first()).toBeVisible();
   await page.getByRole("button", { name: "Voltar" }).click();
   await expect(page.getByLabel("Data")).toBeVisible();
   await page.getByRole("navigation", { name: "Variants" }).getByRole("button", { name: "A" }).click();
@@ -92,6 +92,6 @@ test("booking A B C bottom nav, live summary, map, validation, waitlist, share U
   // Galeão flight field, surcharge, complete address.
   await page.getByLabel("De onde").selectOption("galeao");
   await expect(page.getByLabel("Número do voo")).toBeVisible();
-  await expect(page.getByText(/Terminal 2, Ilha do Governador/).first()).toBeVisible();
+  await expect(page.getByText(/Terminal 2, Ilha do Governador/).filter({ visible: true }).first()).toBeVisible();
   await expect(bookingTotal()).toHaveText(/R\$\s?590/);
 });
