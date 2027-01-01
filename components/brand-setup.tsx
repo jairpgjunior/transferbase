@@ -350,7 +350,7 @@ export function BrandSetup() {
                     className={`${inputClass} min-w-0 flex-1`}
                   />
                   <span className="shrink-0 text-muted-foreground">
-                    .transferbase.com
+                    .transferbase.app
                   </span>
                 </div>
                 {slugError ? (

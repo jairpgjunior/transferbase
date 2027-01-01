@@ -196,7 +196,7 @@ test.describe("brand setup #22 (screen 07)", () => {
       "Vagalume Transfers",
     );
     await expect(page.getByLabel("Endereço web")).toHaveValue("vagalume");
-    await expect(page.getByText(".transferbase.com")).toBeVisible();
+    await expect(page.getByText(".transferbase.app")).toBeVisible();
     await expect(page.getByRole("button", { name: "Verde-azulado" })).toHaveAttribute(
       "aria-pressed",
       "true",

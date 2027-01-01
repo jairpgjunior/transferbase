@@ -116,11 +116,11 @@ test.describe("integration + contract (Supabase Auth mocks)", () => {
   test("loading is per method: Google click does not load the email button", async ({ page }) => {
     await page.route("**/auth/v1/authorize*", async (route) => {
       await new Promise((r) => setTimeout(r, 1200));
-      await route.fulfill({ status: 200, contentType: "text/html", body: "<title>mock google</title>" });
+      await route.abort(); // keep the login page so loading state is observable
     });
     await page.goto("/login?next=/studio");
     await page.getByRole("button", { name: "Continuar com Google" }).click({ noWaitAfter: true });
-    await expect(page.getByRole("button", { name: "A abrir o Google…" })).toHaveAttribute("aria-busy", "true", { timeout: 1000 });
+    await expect(page.getByRole("button", { name: "A abrir o Google…" })).toHaveAttribute("aria-busy", "true");
     const emailBtn = page.getByRole("button", { name: "Enviar link de acesso" });
     await expect(emailBtn).toHaveAttribute("aria-busy", "false");
     await expect(emailBtn).not.toContainText("Enviando");

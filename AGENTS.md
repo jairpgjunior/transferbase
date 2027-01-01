@@ -91,7 +91,7 @@ Rever o conteúdo de cada skill antes de a seguir; skills externas não autoriza
 
 ## Produto (exploração inicial, 1 Jan 2027)
 SaaS para operadores de transfers turísticos: site de reservas próprio com a marca do operador
-(subdomínio `*.transferbase.com`, "powered by transferbase"), pagamentos Stripe para a conta do
+(subdomínio `*.transferbase.app`, "powered by transferbase"), pagamentos Stripe para a conta do
 operador, rotas partilhadas com pontos de pickup e janelas de 10–20 min, reserva/alteração/
 cancelamento pelo viajante, tracking do motorista ao vivo. Exemplo da exploração: Vagalume
 Transfers, Porto Airport → Pinhão (Douro) €76, motorista Rui.

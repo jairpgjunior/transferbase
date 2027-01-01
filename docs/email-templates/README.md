@@ -31,7 +31,7 @@ Authentication → **URL Configuration**:
 ## 3. Remetente "transferbase" (não Supabase) — exige SMTP próprio
 
 O remetente embutido do Supabase **não pode ser renomeado**. Para sair como
-`transferbase <no-reply@transferbase.com>` (ou domínio do Jair):
+`transferbase <no-reply@transferbase.app>` (ou domínio do Jair):
 
 1. Criar conta num provider SMTP transacional — recomendado **Resend**
    (alternativas: Postmark, SES, SendGrid).

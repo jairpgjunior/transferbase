@@ -155,7 +155,7 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
               <p className="mt-3 text-sm font-bold">{studio("webAddress")}</p>
               <p className="mt-1.5 flex h-11 items-center gap-1 rounded-2xl border border-input bg-white px-3.5 text-[15px]">
                 vagalume
-                <span className="text-muted-foreground">.transferbase.com</span>
+                <span className="text-muted-foreground">.transferbase.app</span>
               </p>
               <div className="mt-4 flex items-center gap-3">
                 {BRAND_COLORS.map((colour, index) => (
