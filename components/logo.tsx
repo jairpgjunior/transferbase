@@ -1,10 +1,13 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Transferbase logo — variant 6 "Base", chosen by Jair 1 Jan 2027:
- * big route dot over a bold arc + thick platform bar. Bold geometry only,
- * readable at 16px (favicon/thumbnail). Wordmark: "transfer" ink/white,
- * "base" accent/light-blue. Same mark in app/icon.svg for consistency.
+ * Transferbase logo — steering wheel, chosen by Jair 1 Jan 2027 from his
+ * reference image (original SVG drawn here): SINGLE COLOUR blue accent
+ * (white on dark/photo), thick outer ring, three spokes (left/right/bottom)
+ * with rounded corners/joins everywhere, solid filled hub — NO centre
+ * circle/hole, so it never reads as a pokeball. Bold geometry, readable at
+ * 16px (favicon/thumbnail). Wordmark: "transfer" ink/white, "base"
+ * accent/light-blue. Same mark in app/icon.svg for consistency.
  */
 export function LogoMark({
   className,
@@ -13,8 +16,7 @@ export function LogoMark({
   className?: string;
   tone?: "color" | "white";
 }) {
-  const primary = tone === "white" ? "#FFFFFF" : "#0B6FC2";
-  const secondary = tone === "white" ? "#7FC1EE" : "#17191F";
+  const color = tone === "white" ? "#FFFFFF" : "#0B6FC2";
   return (
     <svg
       viewBox="0 0 48 48"
@@ -22,15 +24,19 @@ export function LogoMark({
       aria-hidden="true"
       className={cn("size-10 shrink-0", className)}
     >
-      <circle cx="24" cy="13" r="7" fill={primary} />
-      <path
-        d="M8 32 a17 17 0 0 1 32 0"
+      <g
         fill="none"
-        stroke={secondary}
+        stroke={color}
         strokeWidth="7"
         strokeLinecap="round"
-      />
-      <rect x="4" y="37" width="40" height="8" rx="4" fill={primary} />
+        strokeLinejoin="round"
+      >
+        <circle cx="24" cy="24" r="18.5" />
+        <path d="M24 24 H6.5" />
+        <path d="M24 24 H41.5" />
+        <path d="M24 24 V41.5" />
+      </g>
+      <circle cx="24" cy="24" r="6.5" fill={color} />
     </svg>
   );
 }

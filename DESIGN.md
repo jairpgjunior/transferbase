@@ -58,10 +58,12 @@ identificador, estados loading/erro/sucesso com motion.
 - Wordmark: "transfer" ink / "base" accent (sobre foto/dark: "transfer"
   branco / "base" `#7FC1EE`), via `Logo` em `components/logo.tsx`. Nunca
   recriar o wordmark em texto solto.
-- **Ícone/mark escolhido (Jair, 1 Jan 2027): variante 6 "Base"** — ponto de
-  rota grande sobre arco grosso + barra-plataforma. O mark anterior de rota
-  com pontos pequenos foi rejeitado (ilegível em thumbnail/favicon); as 6
-  opções exploradas ficam em `/prototype/logo` para referência.
+- **Ícone/mark escolhido (Jair, 1 Jan 2027): volante (steering wheel)
+  single color azul** accent (branco sobre dark/foto), aro grosso, 3 raios
+  (esquerda/direita/baixo) com **cantos arredondados** em todas as junções e
+  **sem círculo central** — cubo sólido, nunca parecer uma pokebola.
+  Rejeitados: rota com pontos pequenos (ilegível thumbnail/favicon) e a
+  variante 6 "Base". As 6 opções exploradas ficam em `/prototype/logo`.
 - **Regra de legibilidade:** o mark tem de ler-se a **16px** (favicon/aba do
   browser) e em thumbnail — traço mínimo 6/48 (≈2px a 16px), pontos com
   raio ≥5/48, sem tracejados nem detalhe fino. Testar sempre 96/48/32/16px
