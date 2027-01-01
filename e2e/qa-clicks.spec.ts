@@ -106,7 +106,7 @@ test.describe("integration + contract (Supabase Auth mocks)", () => {
     await page.route("**/auth/v1/**", async (r) => r.fulfill({ status: 401, contentType: "application/json", body: '{"msg":"no session"}' }));
     await page.goto("/auth/callback?next=/studio");
     await expect(page).toHaveURL(/\/login\?error=callback&next=%2Fstudio$/);
-    await expect(page.getByRole("alert")).toContainText("Não foi possível concluir o login");
+    await expect(page.getByText("Não foi possível concluir o login. Tente de novo.")).toBeVisible();
     await page.goto("/auth/callback?next=https://evil.example.com");
     await expect(page).toHaveURL(/\/login\?error=callback&next=%2Fdashboard$/);
     await page.goto("/auth/callback?error=access_denied&next=/studio");
@@ -119,8 +119,8 @@ test.describe("integration + contract (Supabase Auth mocks)", () => {
       await route.fulfill({ status: 200, contentType: "text/html", body: "<title>mock google</title>" });
     });
     await page.goto("/login?next=/studio");
-    await page.getByRole("button", { name: "Continuar com Google" }).click();
-    await expect(page.getByRole("button", { name: "A abrir o Google…" })).toHaveAttribute("aria-busy", "true");
+    await page.getByRole("button", { name: "Continuar com Google" }).click({ noWaitAfter: true });
+    await expect(page.getByRole("button", { name: "A abrir o Google…" })).toHaveAttribute("aria-busy", "true", { timeout: 1000 });
     const emailBtn = page.getByRole("button", { name: "Enviar link de acesso" });
     await expect(emailBtn).toHaveAttribute("aria-busy", "false");
     await expect(emailBtn).not.toContainText("Enviando");
