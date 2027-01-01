@@ -139,6 +139,22 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   features para QA, edge cases) incluindo screenshots desktop+mobile das
   telas-chave, commitadas em `docs/qa/<data-ou-fatia>/` e embutidas no
   comentário via URLs raw do GitHub com SHA do commit (nunca nome de branch com `/`); screenshots são binários reais commitados via git/gh CLI — nunca via API contents com base64 em texto, que grava texto e não renderiza. Usar `docs/qa-report-template.md`.
+- **QA = última camada antes do Jair (1 Jan 2027):** fluxos críticos (login,
+  criação de conta, pagamento) testados por código E2E com **cliques reais**
+  nos elementos + edge cases (vazio/inválido/longo/teclado/429/sem sessão) e
+  testes de **integração/contrato** (shape dos pedidos/respostas Supabase,
+  callback sem open redirect, sessão que o dashboard consome, paridade i18n).
+  Produto não lança com login/conta partidos — se não está verde, não entrega.
+- **Gate de consola/DevTools:** qualquer `console.error`/`pageerror` falha o
+  E2E (fixture automática; allowlist só "Failed to load resource" dos mocks).
+  Julgar sempre screenshot visualmente + consola antes de declarar correto.
+- **Destaque em screenshot seletivo:** outline nos elementos só em passos
+  críticos ou falhas — nem sempre (tempo/tokens).
+- **CI gate (Jair, 1 Jan 2027):** `.github/workflows/ci.yml` corre lint/typecheck/unit/build + Playwright E2E em cada PR e push para main, sem secrets (env mock); relatório Playwright como artifact em falha. Branch protection a exigir estes checks pode precisar de ativação do Jair nas settings.
+- **Roteiro + dados de teste:** seguir `docs/qa/roteiro.md` em cada fatia;
+  usuário de teste `qa+transferbase@example.com` pode ser mantido, dados de
+  teste apagados no fim da corrida; criação real do usuário só via Dashboard/
+  Management API com secret key do painel, nunca chave no chat.
 - **Remover sempre o lixo de protótipo após a escolha:** variantes
   rejeitadas, switchers, páginas `/prototype/*` e componentes de exploração
   são apagados na mesma fatia em que a variante vencedora vira final

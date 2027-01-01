@@ -39,3 +39,8 @@ describe("parseIdentifier", () => {
     expect(parseIdentifier("+0123")).toBeNull();
   });
 });
+// edge: >254-char email rejected (QA roteiro)
+import { parseIdentifier as parse2 } from "./identifier";
+describe("long email edge", () => {
+  it("rejects >254 chars", () => { expect(parse2("x".repeat(300) + "@example.com")).toBeNull(); });
+});

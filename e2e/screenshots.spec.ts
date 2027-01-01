@@ -1,4 +1,4 @@
-import { test } from "@playwright/test";
+import { test } from "./fixtures";
 
 /**
  * QA screenshots for the PR report (docs/qa/<slice>/).

@@ -1,4 +1,5 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "./fixtures";
+import type { Page } from "@playwright/test";
 
 /** Collect console errors; fail the test if any appear. */
 function watchConsole(page: Page): string[] {

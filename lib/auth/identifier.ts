@@ -21,7 +21,7 @@ export function parseIdentifier(
 
   if (input.includes("@")) {
     const email = input.toLowerCase();
-    return EMAIL_RE.test(email) ? { kind: "email", value: email } : null;
+    return email.length <= 254 && EMAIL_RE.test(email) ? { kind: "email", value: email } : null; // RFC 5321 max
   }
 
   // Phone: strip formatting (spaces, dashes, parentheses, dots).

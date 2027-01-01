@@ -58,7 +58,7 @@ export function LocaleSwitcher() {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label="Idioma / Language / Idioma"
-        className="flex items-center gap-2 rounded-full bg-white px-3 py-2 text-sm font-bold shadow-sm transition hover:shadow focus-visible:outline-2 focus-visible:outline-accent"
+        className="flex cursor-pointer items-center gap-2 rounded-full bg-white px-3 py-2 text-sm font-bold shadow-sm transition hover:shadow focus-visible:outline-2 focus-visible:outline-accent"
       >
         <Flag code={current.code} />
         <span>{current.label}</span>
