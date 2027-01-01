@@ -153,6 +153,37 @@
     "tabBrand": "Brand",
     "tabPayments": "Payments",
     "title": "Make it yours",
-    "webAddress": "Web address"
+    "webAddress": "Web address",
+    "routesTitle": "Routes and departures",
+    "routesCopy": "Fixed price, van and boat legs, pickup window, vehicle capacity and waitlist.",
+    "origin": "Origin",
+    "destination": "Destination",
+    "price": "Price",
+    "addRoute": "Add route",
+    "publish": "Publish site",
+    "unpublish": "Back to draft",
+    "draftLink": "Private draft link",
+    "copyDraft": "Copy link",
+    "savedRoute": "Route saved ✓",
+    "routeError": "Could not save the route.",
+    "capacity": "Vehicle capacity",
+    "departure": "Next departure",
+    "addDeparture": "Add departure",
+    "headline": "Site headline",
+    "description": "Site description",
+    "saveTexts": "Save texts",
+    "importSeed": "Import Rio Ilha Grande draft"
+  },
+  "publicSite": {
+    "draftPreview": "Private preview. Draft",
+    "fixedPrice": "Fixed price per person",
+    "pickupWindow": "Pickup window",
+    "included": "Included",
+    "notIncluded": "Not included",
+    "seatsLeft": "seats left",
+    "waitlist": "Full. Waitlist available",
+    "seeRoute": "See route",
+    "book": "Book",
+    "comingSoon": "Coming soon"
   }
 }

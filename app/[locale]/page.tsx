@@ -105,15 +105,9 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
               >
                 {t("createSite")}
               </Link>
-              <button
-                type="button"
-                disabled
-                aria-disabled="true"
-                title={t("comingSoon")}
-                className={cn(buttonVariants(), pill56, "cursor-not-allowed bg-white text-ink opacity-60")}
-              >
-                {t("tryTraveller")}. {t("comingSoon")}
-              </button>
+              <Link href="/s/vagalume" className={cn(buttonVariants(), pill56, "bg-white text-ink")}>
+                {t("tryTraveller")}
+              </Link>
             </div>
           </div>
 

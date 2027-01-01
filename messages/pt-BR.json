@@ -153,6 +153,37 @@
     "tabBrand": "Marca",
     "tabPayments": "Pagamentos",
     "title": "Deixe com a sua cara",
-    "webAddress": "Endereço web"
+    "webAddress": "Endereço web",
+    "routesTitle": "Rotas e saídas",
+    "routesCopy": "Preço fixo, trechos van e barco, janela de pickup, capacidade por veículo e lista de espera.",
+    "origin": "Origem",
+    "destination": "Destino",
+    "price": "Preço",
+    "addRoute": "Adicionar rota",
+    "publish": "Publicar site",
+    "unpublish": "Voltar a rascunho",
+    "draftLink": "Link privado de rascunho",
+    "copyDraft": "Copiar link",
+    "savedRoute": "Rota salva ✓",
+    "routeError": "Não foi possível salvar a rota.",
+    "capacity": "Capacidade do veículo",
+    "departure": "Próxima saída",
+    "addDeparture": "Adicionar saída",
+    "headline": "Título do site",
+    "description": "Descrição do site",
+    "saveTexts": "Salvar textos",
+    "importSeed": "Importar rascunho Rio Ilha Grande"
+  },
+  "publicSite": {
+    "draftPreview": "Prévia privada. Rascunho",
+    "fixedPrice": "Preço fixo por pessoa",
+    "pickupWindow": "Janela de pickup",
+    "included": "Incluído",
+    "notIncluded": "Não incluído",
+    "seatsLeft": "lugares livres",
+    "waitlist": "Lotado. Lista de espera disponível",
+    "seeRoute": "Ver rota",
+    "book": "Reservar",
+    "comingSoon": "Em breve"
   }
 }

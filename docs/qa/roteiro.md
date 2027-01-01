@@ -40,3 +40,12 @@ resultado esperado em cada passo. Vale neste ficheiro e no comentário da PR.
 - [ ] Screenshots desktop e mobile julgados visualmente. Esperado: layout e copy corretos, destaque só em passos críticos.
 - [ ] Imagens QA anteriores apagadas. Esperado: só screenshots atuais referenciados na PR.
 - [ ] Relatório QA na PR. Esperado: preview, roteiro linkado, checklist manual, comandos e contagens exatas, screenshots atuais.
+
+## Site público, draft e rotas (#23 #24 #25)
+- [ ] Homepage clicar visão do viajante. Esperado: abre `/s/vagalume` sem 404.
+- [ ] Site público ver rota e preço fixo. Esperado: legs incluídos e pickup windows visíveis.
+- [ ] Clicar Ver rota. Esperado: página SEO da rota abre com preço e pickups.
+- [ ] Abrir draft sem token. Esperado: 404 sem vazar dados.
+- [ ] Abrir draft com token secreto. Esperado: prévia privada com van e barco.
+- [ ] Botão Reservar. Esperado: inativo em breve, sem 404.
+- [ ] Studio criar rota, saída com capacidade e publicar. Esperado: salvo com RLS owner.
