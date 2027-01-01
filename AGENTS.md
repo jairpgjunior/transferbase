@@ -236,6 +236,12 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   usuário de teste `qa+transferbase@example.com` pode ser mantido, dados de
   teste apagados no fim da corrida; criação real do usuário só via Dashboard/
   Management API com secret key do painel, nunca chave no chat.
+- **Apagar imagens QA anteriores (Jair, 1 Jan 2027):** em cada fatia apagar
+  screenshots QA substituídas de `docs/qa/` para não poluir. Manter só o
+  conjunto atual referenciado no PR. Atualizar links do PR antes de apagar.
+- **PR sempre com preview e passos manuais (Jair, 1 Jan 2027):** todo o PR
+  inclui link do preview Vercel atual e passos numerados de validação manual
+  para o Jair. Usar `.github/pull_request_template.md`.
 - **Remover sempre o lixo de protótipo após a escolha:** variantes
   rejeitadas, switchers, páginas `/prototype/*` e componentes de exploração
   são apagados na mesma fatia em que a variante vencedora vira final
