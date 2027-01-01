@@ -29,5 +29,5 @@ test("Ilha Grande fixture route page is fully localized, SEO organized", async (
   expect(esBody).not.toMatch(/Fixed price|Frequently asked/i);
 
   await page.goto("/s/nao-existe");
-  await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Página não encontrada" })).toBeVisible();
 });

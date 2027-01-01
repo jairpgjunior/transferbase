@@ -192,7 +192,7 @@ test.describe("highlighted QA screenshots (critical only)", () => {
 
 
 test.describe("GTM client critical fixes", () => {
-  test("CTA all locales to studio, crawl no 404, footer inactive", async ({ page }) => {
+  test("CTA all locales to studio, crawl no 404, footer info links", async ({ page }) => {
     for (const path of ["/", "/en", "/es"]) {
       await page.goto(path);
       const ctas = page.locator("a[href$='/studio']");
@@ -207,9 +207,12 @@ test.describe("GTM client critical fixes", () => {
     await page.goto("/");
     await expect(page.getByText("Rio de Janeiro. Ilha Grande").first()).toBeVisible();
     await expect(page.getByText(/R\$ 240/).first()).toBeVisible();
-    for (const name of [/Preço da plataforma/, /Termos/, /Privacidade/, /Contacto/]) {
-      await expect(page.getByRole("button", { name })).toBeDisabled();
+    await expect(page.getByText(/© 2027 transferbase/)).toBeVisible();
+    for (const name of [/Preço da plataforma/, /Termos/, /Privacidade/, /Contato/]) {
+      await expect(page.getByRole("link", { name })).toBeVisible();
     }
+    await page.getByRole("link", { name: /Termos/ }).click();
+    await expect(page.getByRole("heading", { name: "Termos" })).toBeVisible();
   });
   test("sitemap robots and branded localized 404", async ({ page }) => {
     const sm = await page.request.get("/sitemap.xml");
@@ -227,5 +230,20 @@ test.describe("GTM client critical fixes", () => {
     await context.addCookies([{ name: "NEXT_LOCALE", value: "en", url: "http://localhost:3000" }]);
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+  });
+});
+
+test.describe("GTM retest consistency", () => {
+  test("redirects pt signup legal and route shortcut, localized 404", async ({ page }) => {
+    await page.goto("/pt"); await expect(page).toHaveURL(/localhost:3000\/$/);
+    await page.goto("/en/signup"); await expect(page).toHaveURL(/\/en\/login/);
+    await page.goto("/terms"); await expect(page.getByRole("heading", { name: "Termos" })).toBeVisible();
+    await page.goto("/en/privacy"); await expect(page.getByRole("heading", { name: "Privacy" })).toBeVisible();
+    await page.goto("/s/easy-transfer/rio-ilha-grande");
+    await expect(page).toHaveURL(/\/s\/easy-transfer\/routes\/rio-ilha-grande$/);
+    await page.goto("/en/s/easy-transfer/nope");
+    await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+    await page.getByRole("link", { name: "Back to homepage" }).click();
+    await expect(page).toHaveURL(/\/en$/);
   });
 });

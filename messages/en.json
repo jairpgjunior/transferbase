@@ -76,7 +76,13 @@
     "notFoundHome": "Back to homepage",
     "heroRoute": "Rio de Janeiro. Ilha Grande",
     "heroPrice": "R$ 240 per person",
-    "heroWindow": "Pickup 06:30–08:00. Van and boat"
+    "heroWindow": "Pickup 06:30–08:00. Van and boat",
+    "termsTitle": "Terms",
+    "privacyTitle": "Privacy",
+    "contactTitle": "Contact",
+    "pricingTitle": "Platform pricing",
+    "comingSoonCopy": "This page is coming soon. Check back in a few days.",
+    "copyright": "© 2027 transferbase. All rights reserved."
   },
   "login": {
     "backHome": "Back to home",

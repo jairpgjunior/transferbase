@@ -55,3 +55,12 @@ resultado esperado em cada passo. Vale neste ficheiro e no comentário da PR.
 - [ ] Abrir rota pt-BR e es. Esperado: copy completa no idioma, sem mistura.
 - [ ] Ver title, canonical, hreflang pt-BR en es x-default e JSON-LD Trip mais FAQPage. Esperado: presentes e localizados.
 - [ ] Confirmar base sem operadores seed. Esperado: só sites reais do Jair, seed é do GTM.
+
+## GTM retest consistência (1 Jan 2027)
+- [ ] /en/xyz mostra Page not found com volta /en. Esperado 404 localizado.
+- [ ] /es/xyz mostra Página no encontrada. Esperado 404 localizado.
+- [ ] /pt redireciona /. Esperado home pt-BR.
+- [ ] /en/signup redireciona /en/login next studio. Esperado sem 404.
+- [ ] /terms e /en/privacy abrem info localizada em breve. Esperado sem 404.
+- [ ] Footer marca, copyright, Contato. Esperado links info reais.
+- [ ] /s/easy-transfer/rio-ilha-grande atalho rota canónica. Esperado rota Ilha Grande.

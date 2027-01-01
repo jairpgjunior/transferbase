@@ -304,10 +304,14 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
           </FeatureCard>
           </div>
         </section>
-        <footer className="flex flex-wrap gap-3 border-t border-hairline pt-6">
-          {[t("footerPrice"), t("terms"), t("privacy"), t("contact")].map((label) => (
-            <button key={label} type="button" disabled className="cursor-not-allowed rounded-full bg-white px-4 py-2 text-sm font-bold opacity-60">{label}</button>
-          ))}
+        <footer className="border-t border-hairline pt-6">
+          <div className="flex flex-wrap items-center gap-3">
+            <Logo />
+            {([["/info/pricing", t("footerPrice")], ["/info/terms", t("terms")], ["/info/privacy", t("privacy")], ["/info/contact", t("contact")]] as const).map(([href, label]) => (
+              <Link key={href} href={href} className="cursor-pointer rounded-full bg-white px-4 py-2 text-sm font-bold hover:no-underline">{label}</Link>
+            ))}
+          </div>
+          <p className="mt-4 text-sm text-muted-foreground">{t("copyright")}</p>
         </footer>
       </div>
     </main>
