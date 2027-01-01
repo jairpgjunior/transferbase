@@ -26,8 +26,8 @@ export function PublicSiteView({ site, locale, t }: { site: PublicSite; locale: 
               <p key={d.id} className="mt-3 text-sm">{new Date(d.starts_at).toLocaleString(locale)}. {seatsLeft(d) > 0 ? `${seatsLeft(d)} ${t.seatsLeft}` : t.waitlist}</p>
             ))}
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href={`/s/${site.slug}/routes/${r.slug}`} className="rounded-full px-5 py-3 font-semibold text-white" style={{ background: site.brand_color }}>{t.seeRoute}</Link>
-              <button type="button" disabled title={t.comingSoon} className="cursor-not-allowed rounded-full bg-hairline px-5 py-3 font-semibold opacity-60">{t.book}. {t.comingSoon}</button>
+              <Link href={`/s/${site.slug}/routes/${r.slug}`} className="inline-flex min-h-11 items-center rounded-full border border-input px-5 py-3 font-semibold">{t.seeRoute}</Link>
+              <Link href={`/prototype/booking?variant=a&from=copacabana&to=abraao&date=2027-06-12&time=07%3A00&pax=2`} className="inline-flex min-h-11 items-center rounded-full px-5 py-3 font-semibold text-white" style={{ background: site.brand_color }}>{t.book}</Link>
             </div>
           </article>
         ))}

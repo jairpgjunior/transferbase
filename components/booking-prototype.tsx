@@ -69,31 +69,33 @@ function RouteMap({from,to,labels,highlight,onSelect}:{from:Point;to:Point;label
   const ids=points.map(p=>p.id);
   const focus=pts[ids.indexOf(highlight)] ?? pts[0];
   const routeSpanX=Math.max(...pts.map(p=>p.x))-Math.min(...pts.map(p=>p.x));
-  const spanX=Math.round(highlight==="route" ? routeSpanX+18000*scale : 11000*scale);
-  const spanY=Math.round(spanX*0.55);
-  const minX=Math.round(highlight==="route" ? Math.min(...pts.map(p=>p.x))-9000*scale : focus.x-spanX/2);
+  const spanX=Math.round((highlight==="route" ? routeSpanX+170 : 280)/scale);
+  const spanY=Math.round(spanX*0.58);
+  const minX=Math.round(highlight==="route" ? Math.min(...pts.map(p=>p.x))-85/scale : focus.x-spanX/2);
   const minY=Math.round(highlight==="route" ? (Math.min(...pts.map(p=>p.y))+Math.max(...pts.map(p=>p.y)))/2-spanY/2 : focus.y-spanY/2);
   const tiles:{x:number;y:number}[]=[];
   for(let tx=Math.floor(minX/256);tx<=Math.floor((minX+spanX)/256);tx++)
     for(let ty=Math.floor(minY/256);ty<=Math.floor((minY+spanY)/256);ty++) tiles.push({x:tx,y:ty});
-  const pin=(p:{x:number;y:number},color:string,point:Point)=>(<g key={point.id} role="button" aria-label={`${point.label}. ${point.address}`} tabIndex={0} onClick={()=>onSelect(point.id)} onKeyDown={e=>{if(e.key==="Enter")onSelect(point.id);}} className="cursor-pointer"><circle cx={p.x} cy={p.y} r={(highlight===point.id?300:210)*scale} fill={color} stroke={highlight===point.id?"#17191F":"#fff"} strokeWidth={(highlight===point.id?110:70)*scale}/><title>{point.label}. {point.address}</title></g>);
+  const pin=(p:{x:number;y:number},color:string,point:Point,index:number)=>(<g key={point.id} role="button" aria-label={`${point.label}. ${point.address}`} tabIndex={0} onClick={()=>onSelect(point.id)} onKeyDown={e=>{if(e.key==="Enter")onSelect(point.id);}} className="cursor-pointer"><circle cx={p.x} cy={p.y} r={30/scale} fill="transparent"/><circle cx={p.x} cy={p.y} r={(highlight===point.id?17:14)/scale} fill={color} stroke={highlight===point.id?"#17191F":"#fff"} strokeWidth={(highlight===point.id?4:3)/scale}/><text x={p.x} y={p.y+5/scale} textAnchor="middle" fontSize={15/scale} fontWeight="700" fill="#fff" pointerEvents="none">{index+1}</text><title>{point.label}. {point.address}</title></g>);
   const popup=points[ids.indexOf(highlight)];
-  const controlBtn="flex h-10 w-10 items-center justify-center rounded-full bg-white text-lg font-bold shadow-md transition hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-40";
+  const controlBtn="flex h-11 w-11 items-center justify-center rounded-full bg-white text-lg font-bold shadow-md transition hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-40";
   return <div className="relative">
     <svg role="img" aria-label={labels.route} viewBox={`${minX} ${minY} ${spanX} ${spanY}`} className="h-[320px] w-full bg-[#E4ECEA] transition-all duration-500 md:h-[380px]" preserveAspectRatio="xMidYMid slice">
       {!tileError && tiles.map(tl=><image key={`${zoom}-${tl.x}-${tl.y}`} href={`https://tile.openstreetmap.org/${zoom}/${tl.x}/${tl.y}.png`} x={tl.x*256} y={tl.y*256} width={256} height={256} onError={()=>{if(mountedRef.current)setTileError(true);}}/>)}
-      <polyline points={pts.map(p=>`${p.x},${p.y}`).join(" ")} fill="none" stroke="#0B6FC2" strokeWidth={110*scale} strokeLinejoin="round" strokeDasharray={`${420*scale} ${240*scale}`}/>
-      {pin(pts[0],"#0B6FC2",from)}{pin(pts[1],"#B4460F",PIER)}{pin(pts[2],"#0F766E",to)}
+      {tileError && <><rect x={minX} y={minY} width={spanX} height={spanY} fill="#DCEBE6"/><path d={`M ${minX} ${minY+spanY*0.72} Q ${minX+spanX*0.45} ${minY+spanY*0.45} ${minX+spanX} ${minY+spanY*0.62} L ${minX+spanX} ${minY+spanY} L ${minX} ${minY+spanY} Z`} fill="#B9D9E8"/></>}
+      <polyline points={pts.map(p=>`${p.x},${p.y}`).join(" ")} fill="none" stroke="#fff" strokeWidth={10/scale} strokeLinejoin="round" strokeLinecap="round" opacity={0.9}/>
+      <polyline data-testid="route-line" points={pts.map(p=>`${p.x},${p.y}`).join(" ")} fill="none" stroke="#0B6FC2" strokeWidth={5/scale} strokeLinejoin="round" strokeLinecap="round"/>
+      {pin(pts[0],"#0B6FC2",from,0)}{pin(pts[1],"#B4460F",PIER,1)}{pin(pts[2],"#0F766E",to,2)}
     </svg>
     <div className="absolute right-3 top-3 flex flex-col gap-2">
       <button type="button" aria-label={labels.zoomIn} disabled={zoomOffset>=3} onClick={()=>setZoomOffset(z=>Math.min(3,z+1))} className={controlBtn}>+</button>
       <button type="button" aria-label={labels.zoomOut} disabled={zoomOffset<=-1} onClick={()=>setZoomOffset(z=>Math.max(-1,z-1))} className={controlBtn}>−</button>
       <button type="button" aria-label={labels.fitRoute} title={labels.fitRoute} onClick={()=>{onSelect("route");setZoomOffset(0);}} className={`${controlBtn} text-sm`}>⤢</button>
     </div>
-    {popup && <div role="status" className="absolute left-3 top-3 max-w-[calc(100%-5.5rem)] rounded-2xl bg-white/97 px-4 py-3 shadow-md sm:max-w-sm">
+    {popup && <div role="status" className="absolute left-3 top-3 max-w-[calc(100%-5.5rem)] rounded-2xl bg-white/97 py-3 pl-4 pr-12 shadow-md sm:max-w-sm">
       <p className="font-bold">{popup.label}</p>
       <p className="mt-0.5 text-sm text-muted-foreground">{popup.address}</p>
-      <button type="button" aria-label={labels.close} onClick={()=>onSelect("route")} className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full font-bold hover:bg-muted">×</button>
+      <button type="button" aria-label={labels.close} onClick={()=>onSelect("route")} className="absolute right-1 top-1 flex h-11 w-11 items-center justify-center rounded-full font-bold hover:bg-muted">×</button>
     </div>}
     {tileError && <p className="absolute inset-x-3 bottom-8 rounded-2xl bg-white/95 px-4 py-3 text-sm font-medium shadow-sm">{labels.fallback}</p>}
     <p className="absolute bottom-2 right-3 rounded bg-white/85 px-1.5 text-[11px] text-muted-foreground">© OpenStreetMap contributors</p>
@@ -107,12 +109,12 @@ function RouteMap({from,to,labels,highlight,onSelect}:{from:Point;to:Point;label
  */
 const WEEKDAYS = {
   "pt-BR": ["dom.","seg.","ter.","qua.","qui.","sex.","sáb."],
-  en: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
+  en: ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
   es: ["dom","lun","mar","mié","jue","vie","sáb"],
 } as const;
 const MONTHS = {
   "pt-BR": ["jan.","fev.","mar.","abr.","mai.","jun.","jul.","ago.","set.","out.","nov.","dez."],
-  en: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+  en: ["January","February","March","April","May","June","July","August","September","October","November","December"],
   es: ["ene","feb","mar","abr","may","jun","jul","ago","sept","oct","nov","dic"],
 } as const;
 function formatMoney(locale:string,v:number){
@@ -124,7 +126,7 @@ function formatDate(locale:string,iso:string){
   const [y,m,d]=iso.split("-").map(Number);
   const weekday=new Date(Date.UTC(y,m-1,d)).getUTCDay();
   const loc=(locale==="en"||locale==="es" ? locale : "pt-BR") as keyof typeof WEEKDAYS;
-  if(loc==="en") return `${WEEKDAYS.en[weekday]}, ${MONTHS.en[m-1]} ${d}, ${y}`;
+  if(loc==="en") return `${WEEKDAYS.en[weekday]}, ${d} ${MONTHS.en[m-1]} ${y}`;
   if(loc==="es") return `${WEEKDAYS.es[weekday]}, ${d} ${MONTHS.es[m-1]} ${y}`;
   return `${WEEKDAYS["pt-BR"][weekday]}, ${d} de ${MONTHS["pt-BR"][m-1]} de ${y}`;
 }
@@ -172,13 +174,13 @@ export function BookingPrototype({locale,initial}:{locale:string;initial?:Record
   }
   const field="min-w-0 flex-1 px-4 py-3";
   const label="block text-xs font-semibold uppercase tracking-wide text-muted-foreground";
-  const control="w-full min-w-0 bg-transparent text-base font-semibold outline-none";
+  const control="min-h-11 w-full min-w-0 bg-transparent text-base font-semibold outline-none";
   const cta = waitlist ? t.joinWaitlist : t.checkout;
   const showPoints=variant!=="c"||step===1;
   const showWhen=variant!=="c"||step===2;
   const showReview=variant==="c"&&step===3;
 
-  return <main className="mx-auto w-full max-w-6xl px-5 pb-48 pt-10 lg:pb-28">
+  return <main className="mx-auto w-full max-w-6xl px-5 pb-72 pt-10 lg:pb-32">
     <div className="flex items-start justify-between gap-4">
       <div>
         <p className="text-sm font-bold text-accent">Ilha Grande Transfers. transferbase.app</p>
@@ -189,15 +191,15 @@ export function BookingPrototype({locale,initial}:{locale:string;initial?:Record
     </div>
 
     {variant==="c" && <ol className="mt-6 flex flex-wrap gap-2" aria-label="Steps">
-      {t.steps.map((name,i)=><li key={name}><button onClick={()=>setStep(i+1)} aria-current={step===i+1?"step":undefined} className={`rounded-full px-4 py-2 font-semibold ${step===i+1?"bg-accent text-white":"bg-white"}`}>{i+1}. {name}</button></li>)}
+      {t.steps.map((name,i)=><li key={name}><button onClick={()=>setStep(i+1)} aria-current={step===i+1?"step":undefined} className={`min-h-11 rounded-full px-4 py-2 font-semibold ${step===i+1?"bg-accent text-white":"bg-white"}`}>{i+1}. {name}</button></li>)}
     </ol>}
 
     <section aria-label={t.search} className="mt-6 flex flex-col gap-2 rounded-[28px] bg-white p-3 shadow-sm md:flex-row md:items-center md:rounded-full">
       {showPoints && <>
         <div className={field}><label className={label} htmlFor="from">{t.from}</label>
-          <select id="from" title={`${fromPoint.label}. ${fromPoint.address}`} className={control} value={sel.from} onChange={e=>{update({from:e.target.value});setHighlight(e.target.value);}}>{PICKUPS.map(p=><option key={p.id} value={p.id}>{p.label}. {p.address}</option>)}</select></div>
+          <select id="from" title={`${fromPoint.label}. ${fromPoint.address}`} className={`${control} min-h-11`} value={sel.from} onChange={e=>{update({from:e.target.value});setHighlight(e.target.value);}}>{PICKUPS.map(p=><option key={p.id} value={p.id}>{p.label}</option>)}</select><p className="mt-1 break-words text-sm font-normal leading-snug text-muted-foreground">{fromPoint.address}</p></div>
         <div className={field}><label className={label} htmlFor="to">{t.to}</label>
-          <select id="to" title={`${toPoint.label}. ${toPoint.address}`} className={control} value={sel.to} onChange={e=>{update({to:e.target.value});setHighlight(e.target.value);}}>{DROPOFFS.map(p=><option key={p.id} value={p.id}>{p.label}. {p.address}</option>)}</select></div>
+          <select id="to" title={`${toPoint.label}. ${toPoint.address}`} className={`${control} min-h-11`} value={sel.to} onChange={e=>{update({to:e.target.value});setHighlight(e.target.value);}}>{DROPOFFS.map(p=><option key={p.id} value={p.id}>{p.label}</option>)}</select><p className="mt-1 break-words text-sm font-normal leading-snug text-muted-foreground">{toPoint.address}</p></div>
       </>}
       {showWhen && <>
         <div className={field}><label className={label} htmlFor="date">{t.date}</label>
@@ -210,10 +212,10 @@ export function BookingPrototype({locale,initial}:{locale:string;initial?:Record
       {showReview && <p className="min-w-0 flex-1 px-4 py-3 font-semibold">{fromPoint.label} → {toPoint.label}. {dateLabel} · {sel.time} · {sel.pax} {t.pax.toLowerCase()}.</p>}
       {variant==="c"
         ? <div className="flex shrink-0 gap-2 px-2">
-            {step>1 && <button onClick={()=>setStep(step-1)} className="rounded-full border border-input px-6 py-4 font-semibold">{t.back}</button>}
+            {step>1 && <button onClick={()=>setStep(step-1)} className="min-h-11 rounded-full border border-input px-6 py-4 font-semibold">{t.back}</button>}
             {step<3 && <button onClick={()=>setStep(step+1)} disabled={step===2&&invalid} className="rounded-full bg-accent px-7 py-4 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">{t.next}</button>}
           </div>
-        : <button onClick={()=>document.getElementById("booking-summary")?.scrollIntoView({behavior:"smooth",block:"center"})} disabled={invalid} className="shrink-0 rounded-full bg-accent px-7 py-4 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">{t.search}</button>}
+        : <button onClick={()=>document.getElementById("booking-summary")?.scrollIntoView({behavior:"smooth",block:"center"})} disabled={invalid} className="min-h-11 shrink-0 scroll-mb-64 rounded-full bg-accent px-7 py-4 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">{t.search}</button>}
     </section>
 
     {variant==="b" && <div className="mt-4 grid gap-3 sm:grid-cols-3" role="group" aria-label={t.time}>
@@ -228,7 +230,7 @@ export function BookingPrototype({locale,initial}:{locale:string;initial?:Record
     {minPax && <p role="alert" className="mt-3 font-medium text-red-700">{t.minPax}</p>}
     {sel.from==="galeao" && showPoints && <div className="mt-4 max-w-md rounded-[20px] bg-white p-4 shadow-sm">
       <label className={label} htmlFor="flight">{t.flight}</label>
-      <input id="flight" value={sel.flight} onChange={e=>update({flight:e.target.value.toUpperCase()})} placeholder="LA1234" className="mt-1 w-full rounded-2xl border border-input px-4 py-3 font-semibold"/>
+      <input id="flight" value={sel.flight} onChange={e=>update({flight:e.target.value.toUpperCase()})} placeholder="LA1234" className="mt-1 min-h-11 w-full rounded-2xl border border-input px-4 py-3 font-semibold"/>
       <p className="mt-2 text-sm text-muted-foreground">{t.flightNote}</p>
     </div>}
 
@@ -238,9 +240,9 @@ export function BookingPrototype({locale,initial}:{locale:string;initial?:Record
         <div className="p-5">
           <h2 className="text-xl font-bold">{t.route}</h2>
           <ol className="mt-4 space-y-4">
-            <li><button onClick={()=>selectPoint(fromPoint.id)} aria-pressed={highlight===fromPoint.id} className="block w-full text-left font-bold">{`1. ${fromPoint.label}. ${fromPoint.address}`}</button><span className="text-muted-foreground">{t.van}. {t.pickupWindow} {windowLabel}.</span></li>
-            <li><button onClick={()=>selectPoint("pier")} aria-pressed={highlight==="pier"} className="block w-full text-left font-bold">{`2. ${PIER.label}. ${PIER.address}`}</button><span className="text-muted-foreground">{selected.pierArrival}. {t.pierWait} {selected.wait}. {t.boat} {selected.boat}.</span></li>
-            <li><button onClick={()=>selectPoint(toPoint.id)} aria-pressed={highlight===toPoint.id} className="block w-full text-left font-bold">{`3. ${toPoint.label}. ${toPoint.address}`}</button><span className="text-muted-foreground">{t.arrival} {selected.arrival}. {t.duration} {durationLabel}.</span></li>
+            <li><button onClick={()=>selectPoint(fromPoint.id)} aria-pressed={highlight===fromPoint.id} className="block min-h-11 w-full break-words text-left font-bold leading-snug">{`1. ${fromPoint.label}. ${fromPoint.address}`}</button><span className="text-muted-foreground">{t.van}. {t.pickupWindow} {windowLabel}.</span></li>
+            <li><button onClick={()=>selectPoint("pier")} aria-pressed={highlight==="pier"} className="block min-h-11 w-full break-words text-left font-bold leading-snug">{`2. ${PIER.label}. ${PIER.address}`}</button><span className="text-muted-foreground">{selected.pierArrival}. {t.pierWait} {selected.wait}. {t.boat} {selected.boat}.</span></li>
+            <li><button onClick={()=>selectPoint(toPoint.id)} aria-pressed={highlight===toPoint.id} className="block min-h-11 w-full break-words text-left font-bold leading-snug">{`3. ${toPoint.label}. ${toPoint.address}`}</button><span className="text-muted-foreground">{t.arrival} {selected.arrival}. {t.duration} {durationLabel}.</span></li>
           </ol>
           <p className="mt-4 rounded-2xl bg-[#E6EEF4] px-4 py-3 text-sm"><strong>{t.pickupWindow} {windowLabel}.</strong> {t.windowExplain}</p>
           <p className="mt-3 text-sm text-muted-foreground">{t.delay}</p>
@@ -253,7 +255,7 @@ export function BookingPrototype({locale,initial}:{locale:string;initial?:Record
         <p className="mt-2">{dateLabel} · {sel.time} · {waitlist?t.waitlist:`${selected.seats} ${t.seats}`}</p>
         <p className="mt-1 text-sm text-muted-foreground">{t.pickupWindow} {windowLabel}. {t.windowExplain}</p>
         <label className="mt-5 block">{t.baggage}
-          <input aria-label={t.baggage} type="number" min={0} max={10} value={sel.bags} onChange={e=>update({bags:Math.max(0,Math.min(10,Number(e.target.value)||0))})} className="mt-1 w-full rounded-2xl border border-input px-4 py-3"/>
+          <input aria-label={t.baggage} type="number" min={0} max={10} value={sel.bags} onChange={e=>update({bags:Math.max(0,Math.min(10,Number(e.target.value)||0))})} className="mt-1 min-h-11 w-full rounded-2xl border border-input px-4 py-3"/>
         </label>
         <p className="mt-2 text-sm text-muted-foreground">{t.baggageNote}</p>
         <h3 className="mt-4 font-bold">{t.cancelTitle}</h3>
@@ -272,14 +274,14 @@ export function BookingPrototype({locale,initial}:{locale:string;initial?:Record
         {done && !invalid
           ? <p role="status" className="mt-5 rounded-2xl bg-emerald-50 px-4 py-3 font-semibold text-emerald-900">{waitlist?t.joined:t.reserved}</p>
           : <button onClick={()=>setDone(true)} disabled={invalid} className="mt-5 w-full rounded-full bg-accent px-5 py-4 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">{cta}</button>}
-        <button onClick={copyLink} aria-live="polite" className="mt-3 w-full rounded-full border border-input px-5 py-3 font-semibold">{copied==="ok"?`✓ ${t.copied}`:copied==="fail"?t.copyFail:t.copy}</button>
+        <button onClick={copyLink} aria-live="polite" className="mt-3 min-h-11 w-full rounded-full border border-input px-5 py-3 font-semibold">{copied==="ok"?`✓ ${t.copied}`:copied==="fail"?t.copyFail:t.copy}</button>
       </aside>
     </div>
 
-    <nav aria-label="Variants" className="fixed bottom-24 left-1/2 z-20 flex -translate-x-1/2 gap-1 rounded-full bg-[#17191F] p-1.5 shadow-xl lg:bottom-5">
-      {([["a","A"],["b","B"],["c","C"]] as const).map(([v,name])=><button key={v} onClick={()=>setVariant(v)} aria-pressed={variant===v} className={`rounded-full px-5 py-2.5 font-bold ${variant===v?"bg-white text-[#17191F]":"text-white"}`}>{name}</button>)}
+    <nav aria-label="Variants" data-testid="variant-switcher" className="fixed inset-x-0 bottom-0 z-30 flex justify-center gap-1 bg-[#17191F] px-4 py-2 shadow-xl">
+      {([["a","A"],["b","B"],["c","C"]] as const).map(([v,name])=><button key={v} onClick={()=>setVariant(v)} aria-pressed={variant===v} className={`flex min-h-11 min-w-11 items-center justify-center rounded-full px-4 py-2 font-bold ${variant===v?"bg-white text-[#17191F]":"text-white"}`}>{name}</button>)}
     </nav>
-    <div className="fixed inset-x-0 bottom-0 z-10 flex items-center justify-between gap-4 border-t bg-white/95 px-5 py-3 shadow-lg backdrop-blur lg:hidden">
+    <div className="fixed inset-x-0 bottom-14 z-20 flex items-center justify-between gap-4 border-t bg-white/95 px-5 py-3 shadow-lg backdrop-blur lg:hidden">
       <div className="min-w-0"><p className="truncate font-bold">{invalid?"—":money(total)}</p><p className="truncate text-xs text-muted-foreground">{dateLabel} · {sel.time}</p></div>
       <button onClick={()=>setDone(true)} disabled={invalid} className="shrink-0 rounded-full bg-accent px-6 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">{cta}</button>
     </div>

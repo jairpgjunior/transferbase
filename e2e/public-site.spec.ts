@@ -4,7 +4,11 @@ test("Ilha Grande fixture route page is fully localized, SEO organized", async (
   await expect(page.getByRole("heading", { name: /Rio de Janeiro to Ilha Grande/ })).toBeVisible();
   await expect(page.getByText(/Boat\. Conceição de Jacareí/)).toBeVisible();
   await expect(page.getByText(/Frequently asked questions/)).toBeVisible();
-  await expect(page.getByRole("button", { name: /Book\. Coming soon/ })).toBeDisabled();
+  await expect(page.getByText(/Coming soon|Em breve|Muy pronto/)).toHaveCount(0);
+  await page.getByRole("link", { name: "Book", exact: true }).click();
+  await expect(page).toHaveURL(/\/en\/prototype\/booking\?variant=a/);
+  await expect(page.getByRole("button", { name: "Book now" }).first()).toBeEnabled();
+  await page.goto("/en/s/easy-transfer/routes/rio-ilha-grande");
   const body = await page.locator("body").innerText();
   expect(body).not.toMatch(/preço fixo|Barco|incluídos|lista de espera|Ver rota|Reservar|Perguntas frequentes/i);
   await expect(page).toHaveTitle(/Rio de Janeiro to Ilha Grande.*transfer/i);
