@@ -1,45 +1,92 @@
 import { test, expect } from "./fixtures";
-test("booking A B C bottom nav, map points, validation, waitlist, share URL", async ({page, context})=>{
-  await context.grantPermissions(["clipboard-read","clipboard-write"]);
+
+test("booking A B C bottom nav, live summary, map, validation, waitlist, share URL", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/prototype/booking?from=ipanema&to=araca&date=2027-06-12&time=10:30&pax=2");
   await expect(page.getByText(/\{origin\}|\{destination\}|Em breve|Coming soon/)).toHaveCount(0);
   await expect(page.getByLabel("De onde")).toHaveValue("ipanema");
   await expect(page.getByLabel("Para onde")).toHaveValue("araca");
-  await expect(page.getByText(/R\$\s?480/).first()).toBeVisible();
-  // map: click point in list highlights and popup shows
-  await page.getByRole("button",{name:/Vila do Abraão|Praia do Araçá/}).first().click();
-  await expect(page.locator("p[role=status]").filter({hasText:"Araçá"})).toBeVisible();
-  // click marker selects point
-  await page.getByRole("button",{name:/Conceição de Jacareí/}).first().click();
-  await expect(page.locator("p[role=status]").filter({hasText:"Conceição"})).toBeVisible();
-  // validation capacity: 10:30 has 3 seats
+  await expect(page.getByTestId("booking-total")).toHaveText(/R\$\s?480/);
+  await expect(page.getByText(/janela de horário/).first()).toBeVisible();
+
+  // Address click renders on map with complete-address popup. Zoom controls work.
+  await page.getByRole("button", { name: /Praia do Araçá\. Píer da Praia do Araçá/ }).last().click();
+  await expect(page.locator("div[role=status]").filter({ hasText: "Píer da Praia do Araçá, Ilha Grande, Angra dos Reis" })).toBeVisible();
+  await page.getByRole("button", { name: "Aproximar mapa" }).click();
+  await page.getByRole("button", { name: "Afastar mapa" }).click();
+  await page.getByRole("button", { name: "Ver rota inteira" }).click();
+  // Marker click selects point and popup.
+  await page.locator('svg g[role="button"][aria-label^="Conceição de Jacareí"]').click();
+  await expect(page.locator("div[role=status]").filter({ hasText: "Mangaratiba" })).toBeVisible();
+
+  // Extra bag priced live, no Buscar needed, persisted in URL.
+  await page.getByLabel("Bagagem extra").fill("1");
+  await expect(page.getByTestId("booking-total")).toHaveText(/R\$\s?510/);
+  await expect(page).toHaveURL(/bags=1/);
+
+  // Invalid passengers disables Reservar and total.
   await page.getByLabel("Passageiros").fill("5");
   await expect(page.getByText(/acima dos lugares/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Reservar agora" }).first()).toBeDisabled();
+  await expect(page.getByTestId("booking-total")).toHaveText("—");
   await page.getByLabel("Passageiros").fill("2");
-  // past date
+  await expect(page.getByRole("button", { name: "Reservar agora" }).first()).toBeEnabled();
+
+  // Past date disables Reservar and total.
   await page.getByLabel("Data").fill("2020-01-01");
   await expect(page.getByText(/a partir de hoje/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Reservar agora" }).first()).toBeDisabled();
+  await expect(page.getByTestId("booking-total")).toHaveText("—");
   await page.getByLabel("Data").fill("2027-06-12");
-  // waitlist no payment today
+
+  // Waitlist live, no payment today, no Buscar click.
   await page.getByLabel("Horário").selectOption("14:00");
-  await page.getByRole("button",{name:"Buscar",exact:true}).click();
   await expect(page.getByText(/Nada a pagar hoje/)).toBeVisible();
   await expect(page.getByText(/Sinal de 50%/)).toHaveCount(0);
-  // copy link verified clipboard + reload preserve
-  await page.getByRole("button",{name:"Copiar link"}).click();
-  await expect(page.getByRole("button",{name:/Link copiado/})).toBeVisible();
-  const clip=await page.evaluate(()=>navigator.clipboard.readText());
+  await expect(page).toHaveURL(/time=14%3A00/);
+
+  // Copy link verified clipboard, reload preserves selection including bags.
+  await page.getByRole("button", { name: "Copiar link" }).click();
+  await expect(page.getByRole("button", { name: /Link copiado/ })).toBeVisible();
+  const clip = await page.evaluate(() => navigator.clipboard.readText());
   expect(clip).toContain("time=14%3A00");
+  expect(clip).toContain("bags=1");
   await page.reload();
   await expect(page.getByLabel("Horário")).toHaveValue("14:00");
-  // variants bottom navigation
-  await page.getByRole("navigation",{name:"Variants"}).getByRole("button",{name:"B"}).click();
-  await expect(page.getByRole("button",{name:/07:00/})).toBeVisible();
-  await page.getByRole("navigation",{name:"Variants"}).getByRole("button",{name:"C"}).click();
-  await expect(page.getByRole("button",{name:/1\. De onde/})).toBeVisible();
-  await page.getByRole("navigation",{name:"Variants"}).getByRole("button",{name:"A"}).click();
-  // Galeão flight field + surcharge note
+  await expect(page.getByLabel("Bagagem extra")).toHaveValue("1");
+
+  // Language switch preserves selection, translates currency and date.
+  await page.getByRole("button", { name: /Idioma/ }).click();
+  await page.getByRole("menuitem", { name: /English/ }).click();
+  await expect(page).toHaveURL(/\/en\/prototype\/booking\?.*bags=1/);
+  await expect(page.getByLabel("From")).toHaveValue("ipanema");
+  await expect(page.getByTestId("booking-total")).toHaveText(/R\$510/);
+  await expect(page.getByText(/Jun 12, 2027/).first()).toBeVisible();
+  await page.getByRole("button", { name: /Idioma|Language/ }).click();
+  await page.getByRole("menuitem", { name: /Português/ }).click();
+  await expect(page.getByLabel("De onde")).toHaveValue("ipanema");
+
+  // B: time cards only, no duplicate time dropdown.
+  await page.getByRole("navigation", { name: "Variants" }).getByRole("button", { name: "B" }).click();
+  await expect(page.getByLabel("Horário")).toHaveCount(0);
+  await page.getByRole("button", { name: /07:00/ }).click();
+  await expect(page.getByText(/Sinal de 50%/)).toBeVisible();
+
+  // C: functional steps gate fields and advance.
+  await page.getByRole("navigation", { name: "Variants" }).getByRole("button", { name: "C" }).click();
+  await expect(page.getByLabel("De onde")).toBeVisible();
+  await expect(page.getByLabel("Data")).toHaveCount(0);
+  await page.getByRole("button", { name: "Continuar" }).click();
+  await expect(page.getByLabel("Data")).toBeVisible();
+  await page.getByRole("button", { name: "Continuar" }).click();
+  await expect(page.getByText(/revisar e reservar/i).first()).toBeVisible();
+  await page.getByRole("button", { name: "Voltar" }).click();
+  await expect(page.getByLabel("Data")).toBeVisible();
+  await page.getByRole("navigation", { name: "Variants" }).getByRole("button", { name: "A" }).click();
+
+  // Galeão flight field, surcharge, complete address.
   await page.getByLabel("De onde").selectOption("galeao");
   await expect(page.getByLabel("Número do voo")).toBeVisible();
-  await expect(page.getByText(/acréscimo de R\$ 40/).first()).toBeVisible();
+  await expect(page.getByText(/Terminal 2, Ilha do Governador/).first()).toBeVisible();
+  await expect(page.getByTestId("booking-total")).toHaveText(/R\$\s?590/);
 });

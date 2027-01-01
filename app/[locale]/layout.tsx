@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { Figtree } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import { PostHogProvider } from "@/components/posthog-provider";
 import "../globals.css";
 
 const figtree = Figtree({
@@ -56,7 +56,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={`${figtree.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <NextIntlClientProvider><Suspense>{children}</Suspense></NextIntlClientProvider>
+        <NextIntlClientProvider><PostHogProvider>{children}</PostHogProvider></NextIntlClientProvider>
       </body>
     </html>
   );

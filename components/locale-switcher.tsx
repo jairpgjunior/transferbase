@@ -1,5 +1,7 @@
 "use client";
 
+import { Suspense } from "react";
+
 import { useLocale } from "next-intl";
 import { Check, ChevronDown } from "lucide-react";
 import { usePathname, useRouter } from "@/i18n/navigation";
@@ -49,7 +51,7 @@ const LOCALES = [
   { code: "es", label: "Español" },
 ] as const;
 
-export function LocaleSwitcher() {
+function LocaleSwitcherInner() {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
@@ -68,7 +70,17 @@ export function LocaleSwitcher() {
         {LOCALES.map((l) => (
           <DropdownMenuItem
             key={l.code}
-            onClick={() => router.replace(pathname, { locale: l.code })}
+            onClick={() =>
+              router.replace(
+                {
+                  pathname,
+                  query: Object.fromEntries(
+                    new URLSearchParams(window.location.search),
+                  ),
+                },
+                { locale: l.code },
+              )
+            }
             className="flex cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-semibold"
           >
             <Flag code={l.code} />
@@ -78,5 +90,23 @@ export function LocaleSwitcher() {
         ))}
       </DropdownMenuContent>
     </DropdownMenu>
+  );
+}
+
+export function LocaleSwitcher() {
+  const locale = useLocale();
+  const current = LOCALES.find((l) => l.code === locale) ?? LOCALES[0];
+  return (
+    <Suspense
+      fallback={
+        <span className="flex items-center gap-2 rounded-full bg-white px-3 py-2 text-sm font-bold shadow-sm">
+          <Flag code={current.code} />
+          <span>{current.label}</span>
+          <ChevronDown className="size-4 opacity-60" aria-hidden="true" />
+        </span>
+      }
+    >
+      <LocaleSwitcherInner />
+    </Suspense>
   );
 }

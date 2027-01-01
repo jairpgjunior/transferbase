@@ -21,6 +21,7 @@
     "lucide-react": "^1.98.0",
     "next": "16.5.3",
     "next-intl": "^4.17.5",
+    "posthog-js": "^1.469.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "shadcn": "^4.24.1",

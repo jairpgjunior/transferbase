@@ -85,15 +85,19 @@ resultado esperado em cada passo. Vale neste ficheiro e no comentário da PR.
 ## Booking protótipo A B C (Jair, 1 Jan 2027)
 - [ ] Abrir `/prototype/booking`. Esperado variantes A B C com navegação fixa no fundo, sem placeholders nem copy dev.
 - [ ] De onde e para onde. Esperado só pontos pré-configurados, truncados com title, sem endereço livre.
-- [ ] Mapa. Esperado dois pins e píer enquadrados, rota desenhada, tiles com fallback.
+- [ ] Mapa. Esperado rota enquadrada, marcadores, popup endereço completo, zoom mais menos e ver rota inteira, tiles com fallback.
 - [ ] Clicar ponto na lista. Esperado mapa centra, zoom, pin destacado e popup com endereço.
 - [ ] Clicar marcador no mapa. Esperado ponto selecionado e popup.
-- [ ] Passageiros acima da capacidade e data passada. Esperado erro claro, Buscar desativado.
-- [ ] Alterar seleção. Esperado aviso para buscar de novo antes de preço atualizar.
+- [ ] Passageiros acima da capacidade e data passada. Esperado erro claro, Reservar e total desativados.
+- [ ] Alterar seleção, horário ou bagagem extra. Esperado resumo e total ao vivo, sem estado stale de Buscar, URL atualizada.
 - [ ] Horário 14:00 waitlist. Esperado nada a pagar hoje, sem sinal, total estimado.
 - [ ] Copiar link e recarregar. Esperado Link copiado, clipboard com seleção, reload preserva.
 - [ ] Galeão. Esperado campo voo e nota acréscimo R$ 40 por pessoa.
 - [ ] Timeline. Esperado espera no píer, duração, atraso trânsito e mar.
-- [ ] Breakdown moeda e data localizadas pt en es, switcher presente. Esperado formatos Intl.
+- [ ] Trocar idioma. Esperado seleção preservada na URL, moeda e data traduzidas pt en es.
 - [ ] Cancelamento. Esperado tiers 48h total, 24h 50%, menos 24h sem reembolso.
 - [ ] Mobile. Esperado CTA sticky com total, navegação variantes acima sem tapar.
+- [ ] Variante B. Esperado cards de horário sem dropdown duplicado. Variante C. Esperado passos funcionais continuar voltar.
+- [ ] Janela de embarque. Esperado explicação van vários pontos, pronto no início, horário exato WhatsApp véspera.
+- [ ] Endereços completos nos pontos e popup. Esperado rua, bairro e cidade sem truncar.
+- [ ] Navegação variantes fundo. Esperado acima do CTA mobile, sem sobrepor conteúdo final.
