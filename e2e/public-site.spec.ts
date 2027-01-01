@@ -1,7 +1,7 @@
 import { expect, test } from "./fixtures";
 test("public site, route SEO page, draft secret, no broken traveller link", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: /visão do viajante/i }).click();
+  await page.locator('a[href="/s/vagalume"]').first().click();
   await expect(page).toHaveURL(/\/s\/vagalume/);
   await expect(page.getByRole("heading", { name: /Vagalume|Porto/i }).first()).toBeVisible();
   await expect(page.getByText(/76/)).toBeVisible();

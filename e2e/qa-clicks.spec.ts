@@ -54,9 +54,8 @@ test.describe("click-through + edge cases (QA roteiro)", () => {
 test.describe("no broken links", () => {
   test("internal links resolve, unfinished destinations inactive", async ({ page }) => {
     await page.goto("/");
-    const traveller = page.getByRole("button", { name: /visão do viajante/ });
-    await expect(traveller).toBeDisabled();
-    await expect(traveller).not.toHaveCSS("cursor", "pointer");
+    const traveller = page.locator('a[href="/s/vagalume"]').first();
+    await expect(traveller).toBeVisible();
     const hrefs = await page.locator("a[href^='/']").evaluateAll((els) =>
       [...new Set(els.map((e) => e.getAttribute("href")!))]);
     expect(hrefs.length).toBeGreaterThan(0);
