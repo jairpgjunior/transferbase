@@ -10,8 +10,7 @@
   template ADR (`docs/adr/template.md`): sequência, ER e navegação.
   **TODOS os diagramas mostram cores**: 🟩 verde novo, 🟧 laranja alterado,
   🟥 vermelho removido, existente em tom neutro. Vale para ER e sequência
-  também, não só navegação. Em ER usar `classDef`/`class` por entidade. Em
-  sequência usar `box` coloridos por grupo e mensagens claras.
+  também, não só navegação. Em ER usar `classDef`/`class` por entidade. Os elementos em si têm a cor. Sem retângulos ou boxes de agrupamento. Em sequência, se o Mermaid não colorir participantes individualmente, usar flowchart de sequência com nós coloridos por classDef.
 - **Colunas de sequência são específicas, nunca vagas.** Cada participante é
   uma só tabela, um serviço ou API externa com endpoint específico, ou uma
   página ou componente da aplicação. Sempre com referência entre parênteses:
