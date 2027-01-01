@@ -1,5 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
-import { LOGO_OPTIONS, type LogoTone } from "@/components/logo-options";
+import { WHEEL_OPTIONS, type WheelTone } from "@/components/wheel-options";
 import { LogoMark } from "@/components/logo";
 import { Link } from "@/i18n/navigation";
 
@@ -14,8 +14,8 @@ const COPY = {
   "pt-BR": {
     title: "Protótipo — logo / ícone",
     intro:
-      "Referência anterior: 6 direções com geometria grossa, sem pontos pequenos. Cada opção é mostrada a 96/48/32/16px, em fundo claro/escuro/accent, numa aba do browser e num thumbnail. Escolhe uma — depois aplico a vencedora no login, na landing e no favicon (ícone da janela do browser).",
-    current: "Escolhido e aplicado: volante single color azul, cantos arredondados, sem círculo central",
+      "6 variações de volante refinadas: single color azul, cantos arredondados, sem círculo central. Cada opção a 96/48/32/16px, fundo claro/escuro/accent, aba do browser e thumbnail. Escolhe uma — aplico no login, landing e favicon.",
+    current: "Atual na app (rejeitado — \"ficou feio\", 1 jan 2027), fica até escolheres",
     chosen: "✓ Escolhida (1 jan 2027)",
     sizes: "Tamanhos",
     backgrounds: "Fundos",
@@ -30,8 +30,8 @@ const COPY = {
   en: {
     title: "Prototype — logo / icon",
     intro:
-      "Earlier exploration: 6 directions in bold geometry, no tiny dots. Each option is shown at 96/48/32/16px, on light/dark/accent backgrounds, in a browser tab and a thumbnail. Pick one — the winner then goes into login, landing and the favicon.",
-    current: "Chosen and applied: steering wheel, single-colour blue, rounded corners, no centre circle",
+      "6 refined steering-wheel variations: single-colour blue, rounded corners, no centre circle. Each at 96/48/32/16px, light/dark/accent backgrounds, browser tab and thumbnail. Pick one — it goes into login, landing and favicon.",
+    current: "Currently in app (rejected — \"ficou feio\", 1 Jan 2027), stays until you choose",
     chosen: "✓ Chosen (1 Jan 2027)",
     sizes: "Sizes",
     backgrounds: "Backgrounds",
@@ -46,7 +46,7 @@ const COPY = {
 } as const;
 
 const SIZES = [96, 48, 32, 16] as const;
-const BACKGROUNDS: { label: string; bg: string; tone: LogoTone }[] = [
+const BACKGROUNDS: { label: string; bg: string; tone: WheelTone }[] = [
   { label: "claro", bg: "#FFFFFF", tone: "color" },
   { label: "escuro", bg: "#17191F", tone: "white" },
   { label: "accent", bg: "#0B6FC2", tone: "white" },
@@ -87,7 +87,7 @@ export default async function LogoPrototypePage({
         </header>
 
         <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {LOGO_OPTIONS.map((option, i) => {
+          {WHEEL_OPTIONS.map((option, i) => {
             const { Mark } = option;
             return (
               <section

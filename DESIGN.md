@@ -96,3 +96,8 @@ licenciada (Unsplash/Pexels) — registar crédito/licença ao trocar.
   micro-recompensas; loops ambientes lentos (Ken Burns 24s, glow 7s).
 - `prefers-reduced-motion` desliga tudo, sempre. Motion nunca bloqueia
   leitura, foco ou toque (alvos ≥48px intactos).
+
+- Logo v2 (1 Jan 2027): primeiro volante aplicado foi rejeitado pelo Jair
+  ("ficou feio"); 6 variações refinadas de volante em `/prototype/logo`
+  (clássico/slim/aberto/sport/geométrico/tile), single color azul, cantos
+  arredondados, sem círculo central. Atual fica na app até ele escolher.
