@@ -1,8 +1,11 @@
 "use client";
 
 // Based on shadcn block login-02, adapted to Transferbase tokens/i18n/Supabase.
-// Facilitated login: email + 6-digit validation code (OTP) and Google OAuth
-// only (Jair, 1 Jan 2027). No password, no phone in the UI.
+// Facilitated login: email magic link (interim) and Google OAuth only
+// (Jair, 1 Jan 2027). No password, no phone in the UI.
+// TODO(issue #20): re-enable 6-digit email OTP code once Resend SMTP is
+// configured — free-tier Supabase blocks editing the email template to
+// include {{ .Token }}, so the email currently only carries the link.
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
@@ -14,17 +17,18 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSlot,
-} from "@/components/ui/input-otp";
+// TODO(issue #20): uncomment with OTP code input below.
+// import {
+//   InputOTP,
+//   InputOTPGroup,
+//   InputOTPSlot,
+// } from "@/components/ui/input-otp";
 import { Separator } from "@/components/ui/separator";
 import { createClient } from "@/lib/supabase/client";
 import { parseIdentifier, type Identifier } from "@/lib/auth/identifier";
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation"; // TODO(issue #20): + useRouter
 
-type Step = "identifier" | "otp";
+type Step = "identifier" | "sent"; // TODO(issue #20): | "otp"
 type Status = "idle" | "loading" | "error" | "success";
 
 const RESEND_COOLDOWN_S = 30;
@@ -43,11 +47,11 @@ function GoogleIcon() {
 export function LoginForm({ className, ...props }: React.ComponentProps<"form">) {
   const t = useTranslations("login");
   const locale = useLocale();
-  const router = useRouter();
+  // TODO(issue #20): const router = useRouter();
   const [step, setStep] = useState<Step>("identifier");
   const [identifierInput, setIdentifierInput] = useState("");
   const [identifier, setIdentifier] = useState<Identifier | null>(null);
-  const [code, setCode] = useState("");
+  // TODO(issue #20): const [code, setCode] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [errorKey, setErrorKey] = useState<string>("error");
   const [cooldown, setCooldown] = useState(0);
@@ -64,16 +68,20 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
     setStatus("error");
   }
 
-  function done() {
-    setStatus("success");
-    router.push("/dashboard");
-    router.refresh();
-  }
+  // TODO(issue #20): OTP success handler.
+  // function done() {
+  //   setStatus("success");
+  //   router.push("/dashboard");
+  //   router.refresh();
+  // }
 
-  async function sendCode(target: Identifier) {
+  async function sendLink(target: Identifier) {
     if (!supabase) return false;
     const { error } = await supabase.auth.signInWithOtp({
       email: target.value,
+      options: {
+        emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(locale === "pt-BR" ? "/dashboard" : `/${locale}/dashboard`)}`,
+      },
     });
     if (error) {
       fail("sendError");
@@ -89,31 +97,32 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
     if (!parsed || parsed.kind !== "email")
       return fail("invalidIdentifier");
     setStatus("loading");
-    if (await sendCode(parsed)) {
+    if (await sendLink(parsed)) {
       setIdentifier(parsed);
-      setCode("");
-      setStep("otp");
+      setStep("sent");
       setStatus("idle");
     }
   }
 
-  async function onOtpSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!supabase || !identifier || code.length !== 6) return;
-    setStatus("loading");
-    const { error } = await supabase.auth.verifyOtp({
-      email: identifier.value,
-      token: code,
-      type: "email",
-    });
-    if (error) return fail("codeError");
-    done();
-  }
+  // TODO(issue #20): re-enable OTP verify after Resend SMTP + template
+  // with {{ .Token }}.
+  // async function onOtpSubmit(e: React.FormEvent) {
+  //   e.preventDefault();
+  //   if (!supabase || !identifier || code.length !== 6) return;
+  //   setStatus("loading");
+  //   const { error } = await supabase.auth.verifyOtp({
+  //     email: identifier.value,
+  //     token: code,
+  //     type: "email",
+  //   });
+  //   if (error) return fail("codeError");
+  //   done();
+  // }
 
   async function onResend() {
     if (!identifier || cooldown > 0) return;
     setStatus("loading");
-    if (await sendCode(identifier)) setStatus("idle");
+    if (await sendLink(identifier)) setStatus("idle");
   }
 
   async function onGoogle() {
@@ -132,11 +141,11 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
   const header = (
     <div className="flex flex-col items-center gap-1 text-center">
       <h1 className="text-2xl font-semibold tracking-[-0.02em]">
-        {step === "otp" ? t("codeTitle") : t("title")}
+        {step === "sent" ? t("linkTitle") : t("title")}
       </h1>
       <p className="text-sm text-balance text-muted-foreground">
-        {step === "otp" && identifier
-          ? t("codeSentEmail", { destination: identifier.value })
+        {step === "sent" && identifier
+          ? t("linkSentEmail", { destination: identifier.value })
           : t("subtitle")}
       </p>
     </div>
@@ -188,41 +197,16 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
     </>
   );
 
-  if (step === "otp") {
+  if (step === "sent") {
     return (
-      <form onSubmit={onOtpSubmit} className={cn("flex flex-col gap-6", className)} {...props}>
+      <div className={cn("flex flex-col gap-6", className)}>
         <FieldGroup>
           {header}
-          <Field className="items-center">
-            <FieldLabel htmlFor="otp">{t("code")}</FieldLabel>
-            <InputOTP
-              id="otp"
-              maxLength={6}
-              value={code}
-              onChange={setCode}
-              autoComplete="one-time-code"
-              containerClassName="justify-center"
-            >
-              <InputOTPGroup>
-                {[0, 1, 2, 3, 4, 5].map((i) => (
-                  <InputOTPSlot
-                    key={i}
-                    index={i}
-                    className="size-12 rounded-2xl border bg-white text-lg font-bold first:rounded-2xl last:rounded-2xl"
-                  />
-                ))}
-              </InputOTPGroup>
-            </InputOTP>
-          </Field>
+          <p role="status" className="rounded-2xl bg-pale-panel p-4 text-[15px]">
+            {t("linkHint")}
+          </p>
           {feedback}
           <Field>
-            <Button
-              type="submit"
-              disabled={status === "loading" || code.length !== 6}
-              className="tb-press h-14 rounded-[28px] bg-accent text-[17px] font-bold text-white hover:bg-accent/90"
-            >
-              {status === "loading" ? t("verifying") : t("verify")}
-            </Button>
             <div className="flex items-center justify-between text-sm">
               <button
                 type="button"
@@ -245,9 +229,71 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
             </div>
           </Field>
         </FieldGroup>
-      </form>
+      </div>
     );
   }
+
+  // TODO(issue #20): OTP code input step, re-enable after Resend SMTP.
+//   if (step === "otp") {
+//     return (
+//       <form onSubmit={onOtpSubmit} className={cn("flex flex-col gap-6", className)} {...props}>
+//         <FieldGroup>
+//           {header}
+//           <Field className="items-center">
+//             <FieldLabel htmlFor="otp">{t("code")}</FieldLabel>
+//             <InputOTP
+//               id="otp"
+//               maxLength={6}
+//               value={code}
+//               onChange={setCode}
+//               autoComplete="one-time-code"
+//               containerClassName="justify-center"
+//             >
+//               <InputOTPGroup>
+//                 {[0, 1, 2, 3, 4, 5].map((i) => (
+//                   <InputOTPSlot
+//                     key={i}
+//                     index={i}
+//                     className="size-12 rounded-2xl border bg-white text-lg font-bold first:rounded-2xl last:rounded-2xl"
+//                   />
+//                 ))}
+//               </InputOTPGroup>
+//             </InputOTP>
+//           </Field>
+//           {feedback}
+//           <Field>
+//             <Button
+//               type="submit"
+//               disabled={status === "loading" || code.length !== 6}
+//               className="tb-press h-14 rounded-[28px] bg-accent text-[17px] font-bold text-white hover:bg-accent/90"
+//             >
+//               {status === "loading" ? t("verifying") : t("verify")}
+//             </Button>
+//             <div className="flex items-center justify-between text-sm">
+//               <button
+//                 type="button"
+//                 onClick={onResend}
+//                 disabled={cooldown > 0 || status === "loading"}
+//                 className="font-bold text-accent disabled:text-muted-foreground"
+//               >
+//                 {cooldown > 0 ? t("resendIn", { seconds: cooldown }) : t("resend")}
+//               </button>
+//               <button
+//                 type="button"
+//                 onClick={() => {
+//                   setStep("identifier");
+//                   setStatus("idle");
+//                 }}
+//                 className="underline underline-offset-4"
+//               >
+//                 {t("changeIdentifier")}
+//               </button>
+//             </div>
+//           </Field>
+//         </FieldGroup>
+//       </form>
+//     );
+//   }
 
   return (
     <form

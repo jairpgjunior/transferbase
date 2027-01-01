@@ -50,8 +50,9 @@ Tokens em `app/globals.css`: `--motion-fast 150ms`, `--motion-base 260ms`,
 ## Blocks prontos
 Usar blocks do shadcn sempre que possível (ex.: login = `login-02` split-screen)
 e adaptar a tokens/i18n/motion daqui, em vez de desenhar do zero.
-Login facilitado (Jair, 1 Jan 2027): SÓ código OTP de 6 dígitos por e-mail
-(`input-otp`) e botão Google — sem senha, sem telefone na UI; reenviar com
+Login facilitado (Jair, 1 Jan 2027): interim link no e-mail ("clique no
+link para entrar") e botão Google — sem senha, sem telefone na UI; código
+OTP comentado até Resend (issue #20); reenviar com
 cooldown, trocar e-mail, estados loading/erro/sucesso com motion.
 
 ## Logo

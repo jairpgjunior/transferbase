@@ -84,8 +84,10 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 - Supabase: clientes em `lib/supabase/` (browser/server), env
   `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
   (fallback anon key); sem env, a app não crasha e o login avisa.
-- **Login facilitado (Jair, 1 Jan 2027):** SÓ código de validação OTP de 6
-  dígitos por e-mail (Supabase `signInWithOtp`/`verifyOtp`) e Google OAuth.
+- **Login facilitado (Jair, 1 Jan 2027):** interim = link no e-mail
+  (`signInWithOtp` + `emailRedirectTo` callback→dashboard) e Google OAuth;
+  código OTP de 6 dígitos comentado no código até Resend SMTP/template
+  `{{ .Token }}` (issue #20 — free tier bloqueia editar template).
   Sem e-mail+senha, sem telefone na UI (SMS adiado; helper de identificador
   mantido para futuro). Keys do Supabase salvas na Vercel e Google adicionado
   pelo Jair; testar o fluxo.
