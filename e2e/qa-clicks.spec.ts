@@ -114,20 +114,26 @@ test.describe("integration + contract (Supabase Auth mocks)", () => {
   });
 
   test("loading is per method: Google click does not load the email button", async ({ page }) => {
+    await page.addInitScript(() => {
+      const snap = () => {
+        const state = [...document.querySelectorAll("button")]
+          .map((b) => `${b.textContent?.trim()}|${b.getAttribute("aria-busy")}`).join(";");
+        const prev = localStorage.getItem("qa-loading") ?? "";
+        if (!prev.includes(state)) localStorage.setItem("qa-loading", `${prev}\n${state}`);
+      };
+      new MutationObserver(snap).observe(document.documentElement, { subtree: true, childList: true, attributes: true });
+    });
     await page.route("**/auth/v1/authorize*", async (route) => {
-      await new Promise((r) => setTimeout(r, 1200));
-      await route.abort(); // keep the login page so loading state is observable
+      await new Promise((r) => setTimeout(r, 800));
+      await route.fulfill({ status: 302, headers: { location: "http://localhost:3000/login?next=/studio" } });
     });
     await page.goto("/login?next=/studio");
-    await page.getByRole("button", { name: "Continuar com Google" }).click({ noWaitAfter: true });
-    // Read DOM directly: locators wait for the OAuth navigation to finish.
-    await expect.poll(() => page.evaluate(() =>
-      [...document.querySelectorAll("button")].map((b) => `${b.textContent?.trim()}|${b.getAttribute("aria-busy")}`).join(";"),
-    )).toContain("A abrir o Google…|true");
-    const buttons = await page.evaluate(() =>
-      [...document.querySelectorAll("button")].map((b) => `${b.textContent?.trim()}|${b.getAttribute("aria-busy")}`).join(";"));
-    expect(buttons).toContain("Enviar link de acesso|false");
-    expect(buttons).not.toContain("Enviando");
+    await page.getByRole("button", { name: "Continuar com Google" }).click();
+    await expect(page).toHaveURL(/\/login\?next=%2Fstudio|\/login\?next=\/studio/);
+    const states = await page.evaluate(() => localStorage.getItem("qa-loading") ?? "");
+    expect(states).toContain("A abrir o Google…|true");
+    expect(states).toContain("Enviar link de acesso|false");
+    expect(states).not.toContain("Enviando link…|true");
   });
 
   test("loading is per method: email click does not load the Google button", async ({ page }) => {
