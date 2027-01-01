@@ -138,7 +138,7 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   com comentário de QA (testes unit/E2E/lint/typecheck/build exatos,
   features para QA, edge cases) incluindo screenshots desktop+mobile das
   telas-chave, commitadas em `docs/qa/<data-ou-fatia>/` e embutidas no
-  comentário via URLs raw do GitHub com SHA do commit (nunca nome de branch com `/`, parte o URL). Usar `docs/qa-report-template.md`.
+  comentário via URLs raw do GitHub com SHA do commit (nunca nome de branch com `/`); screenshots são binários reais commitados via git/gh CLI — nunca via API contents com base64 em texto, que grava texto e não renderiza. Usar `docs/qa-report-template.md`.
 - **Remover sempre o lixo de protótipo após a escolha:** variantes
   rejeitadas, switchers, páginas `/prototype/*` e componentes de exploração
   são apagados na mesma fatia em que a variante vencedora vira final
