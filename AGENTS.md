@@ -6,7 +6,7 @@
 - Supabase: Postgres, Auth, Storage, Realtime e Edge Functions quando fizer sentido
 - PostHog: analytics de produto, feature flags e erros (via MCP para leitura/gestão)
 - GitHub: código, branches, issues e PRs
-- Deploy do frontend Next.js: Vercel proposto a 1 Jan 2027, a confirmar pelo Jair (o Supabase não aloja apps Next.js; aloja backend/Edge Functions)
+- Deploy do frontend Next.js: Vercel confirmado pelo Jair a 1 Jan 2027 (Supabase = backend)
 
 ## Skills a usar
 Instalar no repo (project scope) antes da primeira feature:
@@ -69,3 +69,53 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 - MCP do Supabase: scoped a um projeto (`project_ref`), read-only por defeito;
   escrita/migrations só quando a tarefa pede.
 - MCP do PostHog: OAuth quando possível; senão personal API key com preset "MCP Server".
+
+## Design, i18n, ADR (1 Jan 2027)
+- **DESIGN.md** (raiz) é a fonte de verdade de design: UX tipo Airbnb adaptada,
+  identidade Transferbase (Figtree, ink #17191F, accent #0B6FC2, fundo #F2F4F5,
+  pill buttons, radii grandes), motion system com `prefers-reduced-motion`.
+- **i18n:** pt-BR é o primeiro mercado e o default (sem prefixo), en em `/en`
+  (next-intl). Toda a copy nova nasce nos dois dicionários (`messages/`).
+  SEO por locale: metadata, hreflang pt-BR/en/x-default, `lang` correto, OG locale.
+- **ADR visual obrigatório** para decisões importantes/arriscadas: `docs/adr/`
+  (template + legenda 🟩 novo/🟨 alterado/🟥 removido, diagramas Mermaid de
+  sequência/ER/navegação). Enviar o link ao Jair e esperar OK antes de implementar.
+- **Validação visual:** cada fatia/feature entrega link de preview Vercel ao Jair.
+- Supabase: clientes em `lib/supabase/` (browser/server), env
+  `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+  (fallback anon key); sem env, a app não crasha e o login avisa.
+- **Login facilitado (Jair):** e-mail OU telefone (+55 default) com código de
+  validação OTP de 6 dígitos (Supabase `signInWithOtp`/`verifyOtp`), Google
+  OAuth, senha só como opção secundária. SMS/Google configuram-se no dashboard
+  do Supabase (provider SMS tem custo — ver ADR 0001, validar com o Jair).
+
+## Skills — quando usar cada uma
+| Skill | Quando |
+|---|---|
+| Matt Pocock `wayfinder` | Esforço multi-sessão: mapa de decisões no GitHub, um ticket da frontier de cada vez |
+| Matt Pocock `grill-with-docs` | Pedido vago/ambíguo: clarificar com o Jair antes de construir |
+| Matt Pocock `to-spec` | Transformar conversa/decisão em spec da feature |
+| Matt Pocock `to-tickets` | Partir a spec em tickets pequenos com dependências |
+| Matt Pocock `prototype` | Decisão complexa de design/estado/fluxo: protótipo pequeno por feature em branch + preview |
+| Matt Pocock `implement` + `tdd` | Implementar ticket a ticket, red-green-refactor nas seams |
+| Matt Pocock `code-review` | Antes de commit/PR de cada fatia |
+| `shadcn` | Componentes UI, tema, registry — sempre com os tokens do DESIGN.md |
+| Vercel React/Next (`vercel-react-best-practices`, composition, web-design-guidelines) | Performance React/Next, composição de componentes, revisão de UI |
+| `supabase` + `supabase-postgres-best-practices` | Schema, RLS, Auth, Storage, queries e migrations |
+| Sanity `seo-aeo-best-practices` | Metadata, JSON-LD, sitemap, hreflang, EEAT, CWV, AI answers — páginas do cliente |
+- **Blocks prontos primeiro:** sempre que possível usar telas/blocks prontos do
+  shadcn (`npx shadcn@latest add <block>`, ex. `login-02`) e adaptar a
+  tokens/i18n, em vez de criar do zero.
+
+## Visual, protótipos e escolha (Jair, 1 Jan 2027)
+- **Customizar sempre o visual** — cores, mood e motion da marca (DESIGN.md)
+  em cada tela, incluindo blocks prontos do shadcn; logo (`components/logo.tsx`)
+  presente nas superfícies de marca (landing, login, admin).
+- **Na dúvida, prototipar 3 opções**: skill `prototype` do Matt Pocock à risca —
+  protótipo pequeno e descartável que responde a uma pergunta, variantes
+  comparáveis no mesmo preview (ex.: `/login?variant=a|b|c` + switcher
+  removível), tudo público no GitHub (branch) + link de preview Vercel para o
+  Jair escolher. Só depois da escolha a variante vencedora vira implementação
+  final e o chrome do protótipo é removido.
+- Seguir as skills do Matt Pocock à risca (wayfinder → grill → spec → tickets
+  → prototype quando há dúvida → implement/tdd → code-review → testes/QA).
