@@ -10,7 +10,7 @@ test("booking A B C bottom nav, live summary, map, validation, waitlist, share U
   await expect(page.getByText(/janela de horário/).first()).toBeVisible();
 
   // Address click renders on map with complete-address popup. Zoom controls work.
-  await page.getByRole("button", { name: /Praia do Araçá\. Píer da Praia do Araçá/ }).click();
+  await page.getByRole("button", { name: /Praia do Araçá\. Píer da Praia do Araçá/ }).last().click();
   await expect(page.locator("div[role=status]").filter({ hasText: "Píer da Praia do Araçá, Ilha Grande, Angra dos Reis" })).toBeVisible();
   await page.getByRole("button", { name: "Aproximar mapa" }).click();
   await page.getByRole("button", { name: "Afastar mapa" }).click();

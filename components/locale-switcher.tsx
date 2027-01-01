@@ -1,5 +1,7 @@
 "use client";
 
+import { Suspense } from "react";
+
 import { useLocale } from "next-intl";
 import { Check, ChevronDown } from "lucide-react";
 import { usePathname, useRouter } from "@/i18n/navigation";
@@ -49,7 +51,7 @@ const LOCALES = [
   { code: "es", label: "Español" },
 ] as const;
 
-export function LocaleSwitcher() {
+function LocaleSwitcherInner() {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
@@ -88,5 +90,13 @@ export function LocaleSwitcher() {
         ))}
       </DropdownMenuContent>
     </DropdownMenu>
+  );
+}
+
+export function LocaleSwitcher() {
+  return (
+    <Suspense fallback={null}>
+      <LocaleSwitcherInner />
+    </Suspense>
   );
 }
