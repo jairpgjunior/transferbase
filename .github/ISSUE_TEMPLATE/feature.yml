@@ -79,8 +79,7 @@ body:
       options:
         - label: Dúvida de design/estado/fluxo → prototype 3 opções em localhost + screenshots para o Jair escolher; apagar lixo após escolha
         - label: Decisão importante/arriscada → ADR visual em docs/adr/ + OK do Jair antes de implementar
-        - label: Label type:* only. Project Roadmap #2 Status Priority Order Stage atualizados
-        - label: Labels priority:*/type:*/ready|blocked aplicadas (blocked ⇔ Blocked by não vazio)
+        - label: Label type:* only. Project Roadmap #2 Status Priority Order Stage atualizados. Se Stage Blocked, issue assigned a @jairpgjunior
   - type: textarea
     id: client-impact
     attributes:

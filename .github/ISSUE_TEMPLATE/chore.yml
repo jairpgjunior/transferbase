@@ -69,8 +69,7 @@ body:
     attributes:
       label: Fast lane (AGENTS.md, secção Triage)
       options:
-        - label: Trivial/reversível — salta grill/spec/prototype; nunca salta gate local (testes + localhost + Playwright + QA) antes de abrir PR
-        - label: Labels priority:*/type:*/ready|blocked aplicadas
+        - label: Label type:* only. Project Roadmap #2 Status Priority Order Stage atualizados. Se Stage Blocked, issue assigned a @jairpgjunior
   - type: textarea
     id: client-impact
     attributes:

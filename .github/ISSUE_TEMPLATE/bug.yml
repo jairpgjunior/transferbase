@@ -69,7 +69,7 @@ body:
       label: Triage
       options:
         - label: Reproduzido (Playwright/teste vermelho no sintoma exato) ou marcado à espera de info
-        - label: Label type:* only. Project Roadmap #2 Status Priority Order Stage atualizados
+        - label: Label type:* only. Project Roadmap #2 Status Priority Order Stage atualizados. Se Stage Blocked, issue assigned a @jairpgjunior
         - label: Sem duplicado (procurado por conceito, não só pela frase)
   - type: textarea
     id: client-impact

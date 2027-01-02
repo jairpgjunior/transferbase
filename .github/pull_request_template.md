@@ -59,3 +59,4 @@ abrir, antes de declarar pronto. Jair faz merge. -->
 - [ ] Auditoria launch consistency. Links, i18n, placeholders, feedback, footer, 404
 - [ ] Lixo de protótipo e QA antigo apagado
 - [ ] Branch deletada depois do merge (remota e local). Nunca deletar branch de PR aberto ou protótipo ativo
+- [ ] Issue que ficar Blocked no Project Roadmap #2 assigned a @jairpgjunior
