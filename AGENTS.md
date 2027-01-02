@@ -309,9 +309,16 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   localhost, Playwright e screenshots verdes/prontos. Todo o PR inclui os
   comandos exatos para subir o localhost, a URL local testada, screenshots
   desktop+mobile e passos numerados de validação manual para o Jair. Sem
-  link de preview Vercel e sem depender dele. Depois de abrir, CI verde é
-  condição para declarar pronto; Jair faz merge. Usar
-  `.github/pull_request_template.md`.
+  depender de preview Vercel. Depois de abrir, CI verde é condição para
+  declarar pronto. Usar `.github/pull_request_template.md`.
+- **Preview certo quando existir, verificado por nós (Jair, 1 Jan 2027):**
+  antes de enviar um preview, confirmar que o alias corresponde à branch da
+  PR. Nunca enviar preview de outra branch. Testar network/consola por conta
+  própria (Playwright/CDP) antes de pedir ao Jair para testar. Nota PostHog:
+  browser headless parece bot e o PostHog descarta eventos antes do request
+  `/e/` (config/flags disparam na mesma). Em E2E usar
+  `NEXT_PUBLIC_POSTHOG_OPT_OUT_UA_FILTER=true` com key mock e network
+  intercetada. Nunca essa flag em produção.
 - **Remover lixo de protótipo só após escolha final em produção:**
   variantes rejeitadas, switcher de fundo, páginas `/prototype/*` e
   componentes de exploração são apagados na fatia em que a variante

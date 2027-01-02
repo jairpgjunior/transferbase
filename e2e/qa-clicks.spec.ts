@@ -123,7 +123,7 @@ test.describe("integration + contract (Supabase Auth mocks)", () => {
     });
     await page.route("**/auth/v1/authorize*", async (route) => {
       await new Promise((r) => setTimeout(r, 800));
-      await route.fulfill({ status: 302, headers: { location: "http://localhost:3000/login?next=/studio" } });
+      await route.fulfill({ status: 302, headers: { location: new URL("/login?next=/studio", page.url()).href } });
     });
     await page.goto("/login?next=/studio");
     await page.getByRole("button", { name: "Continuar com Google" }).click();
@@ -224,8 +224,8 @@ test.describe("GTM client critical fixes", () => {
     await page.goto("/es/no-existe");
     await expect(page.getByRole("heading", { name: "Página no encontrada" })).toBeVisible();
   });
-  test("locale cookie does not override unprefixed shared link", async ({ page, context }) => {
-    await context.addCookies([{ name: "NEXT_LOCALE", value: "en", url: "http://localhost:3000" }]);
+  test("locale cookie does not override unprefixed shared link", async ({ page, context, baseURL }) => {
+    await context.addCookies([{ name: "NEXT_LOCALE", value: "en", url: baseURL ?? "http://localhost:3000" }]);
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
   });
@@ -233,7 +233,7 @@ test.describe("GTM client critical fixes", () => {
 
 test.describe("GTM retest consistency", () => {
   test("redirects pt signup legal and route shortcut, localized 404", async ({ page }) => {
-    await page.goto("/pt"); await expect(page).toHaveURL(/localhost:3000\/$/);
+    await page.goto("/pt"); await expect(page).toHaveURL(/:\d+\/$/);
     await page.goto("/en/signup"); await expect(page).toHaveURL(/\/en\/login/);
     await page.goto("/terms"); await expect(page.getByRole("heading", { name: "Termos" })).toBeVisible();
     await page.goto("/en/privacy"); await expect(page.getByRole("heading", { name: "Privacy" })).toBeVisible();
