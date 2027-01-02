@@ -1,27 +1,42 @@
 export type LogoVariant = "a" | "b" | "c";
 
-const PATHS: Record<LogoVariant, { upper: string; lower: string; label: string; note: string }> = {
+/**
+ * Referência exata escolhida pelo Jair: ícone teste 2.
+ * Elementos superiores grandes, um à esquerda e outro à direita, pontas
+ * perto do eixo central. Elemento inferior mais estreito que a largura
+ * total dos superiores. As variantes mudam só o tamanho relativo dos
+ * elementos, para comparar proporções harmônicas sem trocar o desenho.
+ */
+const PATHS: Record<
+  LogoVariant,
+  { upper: string; lower: string; label: string; note: string; proportions: string }
+> = {
   a: {
-    label: "A. Fiel à referência",
-    note: "Faróis grandes e inclinados, pontas perto do centro. Tile azul Transferbase.",
+    label: "A. Referência teste 2",
+    note: "Proporção fiel à imagem escolhida. Superiores grandes, inferior mais estreito e respiro generoso.",
+    proportions: "Superiores 100%. Inferior 71% da largura total. Respiro central 6.",
     upper:
-      "M14 27 Q14 23 18 24 L35 32 Q43 36 45 48 Q45 51 42 50 L21 46 Q14 44 14 36 Z",
+      "M13 25 Q13 21 17 22.5 L34 30 Q43 35 45.5 44.5 Q46 47 43 46.5 L22 42.5 Q13 41 13 33 Z",
     lower:
-      "M14 56 H82 L79 68 Q77 74 69 74 H27 Q19 74 17 68 Z",
+      "M23 55 H73 L71 64 Q69.5 70 62 70 H34 Q26.5 70 25 64 Z",
   },
   b: {
-    label: "B. Suave",
-    note: "Mesma geometria, curvas mais redondas e leitura mais amigável. Tile preto.",
+    label: "B. Equilibrada",
+    note: "Superiores um pouco menores e inferior um pouco maior. Peso visual mais repartido entre cima e baixo.",
+    proportions: "Superiores 94%. Inferior 79% da largura total. Respiro central 6.",
     upper:
-      "M15 29 Q15 23 21 25 L34 31 Q44 35 45 47 Q45 51 40 50 L23 47 Q15 45 15 37 Z",
+      "M15 26 Q15 22 19 23.5 L34 30 Q42.5 34.5 45 42.5 Q45.5 45 42.5 44.8 L23 41.5 Q15 40 15 33 Z",
     lower:
-      "M14 56 H82 L80 66 Q78 74 68 74 H28 Q18 74 16 66 Z",
+      "M22 54 H74 L72 64 Q70.5 70.5 63 70.5 H33 Q25.5 70.5 24 64 Z",
   },
   c: {
-    label: "C. Geométrica",
-    note: "Arestas mais retas, símbolo compacto e forte em tamanho pequeno. Tile branco.",
-    upper: "M14 25 L34 32 L45 50 L14 44 Z",
-    lower: "M14 56 H82 L78 74 H18 Z",
+    label: "C. Superiores fortes",
+    note: "Superiores maiores e mais espessos, inferior menor. Leitura mais forte em favicon e tamanhos pequenos.",
+    proportions: "Superiores 103%. Inferior 64% da largura total. Respiro central 7.",
+    upper:
+      "M12 24 Q12 20 16.5 21.5 L33 29 Q42 34 44.5 45 Q45 47.5 42 47 L21 43 Q12 41.5 12 32 Z",
+    lower:
+      "M25 56 H71 L69.5 63.5 Q68 69 61 69 H35 Q28 69 26.5 63.5 Z",
   },
 };
 
@@ -29,7 +44,7 @@ export const LOGO_VARIANTS = PATHS;
 
 export function LogoPrototypeMark({
   variant,
-  tile = "#0B6FC2",
+  tile = "#111111",
   ink = "#FFFFFF",
   size = 192,
   title,
@@ -52,8 +67,6 @@ export function LogoPrototypeMark({
       className="shrink-0"
     >
       <rect x="2" y="2" width="92" height="92" rx="22" fill={tile} />
-      {/* Geometria comum. Largura total 14 a 82 nos elementos de cima e no de baixo.
-          Respiro central entre pontas: 6. Respiro vertical até ao elemento baixo: 6. */}
       <path d={p.upper} fill={ink} />
       <path d={p.upper} fill={ink} transform="translate(96 0) scale(-1 1)" />
       <path d={p.lower} fill={ink} />
@@ -68,8 +81,8 @@ export function LogoPrototypeWordmark({
   variant: LogoVariant;
   dark?: boolean;
 }) {
-  const tile = variant === "a" ? "#0B6FC2" : variant === "b" ? "#111111" : "#FFFFFF";
-  const ink = variant === "c" ? "#0B6FC2" : "#FFFFFF";
+  const tile = variant === "a" ? "#111111" : variant === "b" ? "#0B6FC2" : "#FFFFFF";
+  const ink = variant === "c" ? "#111111" : "#FFFFFF";
   return (
     <span className="inline-flex items-center gap-3" aria-label="transferbase">
       <LogoPrototypeMark variant={variant} tile={tile} ink={ink} size={44} />

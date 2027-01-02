@@ -23,8 +23,8 @@ export default async function LogoPrototypePage({
   const raw = (await searchParams).variant;
   const variant: LogoVariant = raw === "b" || raw === "c" ? raw : "a";
   const meta = LOGO_VARIANTS[variant];
-  const primaryTile = variant === "a" ? "#0B6FC2" : variant === "b" ? "#111111" : "#FFFFFF";
-  const primaryInk = variant === "c" ? "#0B6FC2" : "#FFFFFF";
+  const primaryTile = variant === "a" ? "#111111" : variant === "b" ? "#0B6FC2" : "#FFFFFF";
+  const primaryInk = variant === "c" ? "#111111" : "#FFFFFF";
   const prefix = locale === "pt-BR" ? "" : `/${locale}`;
 
   return (
@@ -36,10 +36,11 @@ export default async function LogoPrototypePage({
         <h1 className="mt-2 text-4xl font-bold tracking-tight">{meta.label}</h1>
         <p className="mt-3 max-w-2xl text-lg text-[#555C69]">{meta.note}</p>
         <p className="mt-2 max-w-2xl text-[#555C69]">
-          Elementos superiores maiores, um à esquerda e outro à direita, pontas perto do eixo
-          central. Elemento inferior com a mesma largura total. Respiro central e respiro
-          vertical iguais.
+          Referência exata do ícone teste 2. Elementos superiores grandes, um à esquerda e
+          outro à direita, pontas perto do eixo central. Elemento inferior mais estreito que
+          a largura total dos superiores. As variantes mudam só o tamanho relativo.
         </p>
+        <p className="mt-2 font-medium text-[#17191F]">{meta.proportions}</p>
 
         <section aria-label="Logo principal" className="mt-8 grid gap-4 md:grid-cols-2">
           <div className="flex min-h-80 items-center justify-center rounded-[28px] bg-white p-8 shadow-sm">
@@ -108,15 +109,11 @@ export default async function LogoPrototypePage({
               }`}
             >
               <span className="flex justify-center">
-                <LogoPrototypeMark
-                  variant={item}
-                  tile={item === "a" ? "#0B6FC2" : item === "b" ? "#111111" : "#FFFFFF"}
-                  ink={item === "c" ? "#0B6FC2" : "#FFFFFF"}
-                  size={112}
-                />
+                <LogoPrototypeMark variant={item} tile="#111111" ink="#FFFFFF" size={144} />
               </span>
               <span className="mt-4 block font-bold">{LOGO_VARIANTS[item].label}</span>
               <span className="mt-1 block text-sm text-[#555C69]">{LOGO_VARIANTS[item].note}</span>
+              <span className="mt-2 block text-sm font-medium">{LOGO_VARIANTS[item].proportions}</span>
             </Link>
           ))}
         </section>
