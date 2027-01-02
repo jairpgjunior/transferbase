@@ -1,40 +1,52 @@
 export type LogoVariant = "a" | "b" | "c";
 
 /**
- * Direção aprovada pelo Jair em 2 Jan 2027.
- * Dois elementos espelhados. Em cada elemento, a base maior inferior é
- * uma linha perfeitamente horizontal e reta, a ponta interna fica embaixo,
- * o canto inferior externo é arredondado, a lateral externa é diagonal e
- * o topo é curvo. O elemento direito é o espelho exato do esquerdo.
- * As variantes mudam só escala e espaçamento central.
+ * Direção aprovada pelo Jair em 2 Jan 2027, corrigida no mesmo dia.
+ * Dois elementos largos e baixos, espelhados, fiéis à imagem aprovada.
+ * Base maior inferior perfeitamente horizontal e reta, ponta interna
+ * embaixo, canto inferior externo arredondado, diagonal externa e curva
+ * superior. Padding generoso no tile e gap central largo nas 3 variantes,
+ * todas próximas do respiro da antiga variante C.
+ *
+ * Elemento esquerdo em caixa local 100 x 56. O direito é espelho exato.
  */
 const LEFT_ELEMENT =
-  "M7 36 Q6 31 12 31.5 L23 34 C32 37 40 46 47 64 L22 64 Q15 64 12.5 57 L7.5 41 Q7 38.5 7 36 Z";
+  "M10 5 Q3 5 4 12 L24 42 Q30 55 44 55 L100 55 C88 32 70 16 44 12 L10 5 Z";
 
 const PATHS: Record<
   LogoVariant,
-  { scale: number; gap: number; label: string; note: string; proportions: string }
+  {
+    padding: number;
+    gap: number;
+    height: number;
+    label: string;
+    note: string;
+    proportions: string;
+  }
 > = {
   a: {
-    label: "A. Fiel à aprovada",
-    note: "Dois elementos espelhados, base inferior reta e horizontal, ponta interna embaixo. Escala e respiro da imagem aprovada.",
-    proportions: "Escala 100%. Espaçamento central harmônico.",
-    scale: 1,
-    gap: 0,
+    label: "A. Respiro equilibrado",
+    note: "Shape fiel à aprovada, largo e baixo. Padding generoso e gap central largo, perto da antiga C.",
+    proportions: "Padding 11. Gap central 8. Altura do elemento 20,5.",
+    padding: 11,
+    gap: 8,
+    height: 20.5,
   },
   b: {
-    label: "B. Maior e próxima",
-    note: "Mesmo shape aprovado, um pouco maior e com as pontas internas mais próximas do centro. Leitura mais forte em favicon.",
-    proportions: "Escala 105%. Pontas internas mais próximas.",
-    scale: 1.05,
-    gap: -0.8,
+    label: "B. Respiro forte",
+    note: "Mesmo shape, um pouco maior, ainda com padding e gap central largos. Leitura mais forte em favicon.",
+    proportions: "Padding 10. Gap central 7. Altura do elemento 21,5.",
+    padding: 10,
+    gap: 7,
+    height: 21.5,
   },
   c: {
-    label: "C. Com respiro",
-    note: "Mesmo shape aprovado, um pouco menor e com mais respiro em volta e entre as pontas internas.",
-    proportions: "Escala 93%. Mais respiro lateral e central.",
-    scale: 0.93,
-    gap: 1.4,
+    label: "C. Mais respiro",
+    note: "Mesmo shape, menor, com o maior padding e o maior gap central. Direção pedida pelo Jair.",
+    proportions: "Padding 12,5. Gap central 9,5. Altura do elemento 19,5.",
+    padding: 12.5,
+    gap: 9.5,
+    height: 19.5,
   },
 };
 
@@ -54,6 +66,11 @@ export function LogoPrototypeMark({
   title?: string;
 }) {
   const p = PATHS[variant];
+  const width = (96 - p.padding * 2 - p.gap) / 2;
+  const x = p.padding;
+  const y = (96 - p.height) / 2;
+  const scaleX = width / 100;
+  const scaleY = p.height / 56;
   return (
     <svg
       viewBox="0 0 96 96"
@@ -62,18 +79,23 @@ export function LogoPrototypeMark({
       role="img"
       aria-label={title ?? `Logo protótipo variante ${variant.toUpperCase()}`}
       data-testid={`logo-mark-${variant}`}
+      data-padding={p.padding}
+      data-gap={p.gap}
       className="shrink-0"
     >
       <rect x="2" y="2" width="92" height="92" rx="22" fill={tile} />
-      <g transform={`translate(48 48) scale(${p.scale}) translate(-48 -48)`}>
-        <path d={LEFT_ELEMENT} fill={ink} data-element="left" transform={`translate(${-p.gap} 0)`} />
-        <path
-          d={LEFT_ELEMENT}
-          fill={ink}
-          data-element="right"
-          transform={`translate(${96 + p.gap} 0) scale(-1 1)`}
-        />
-      </g>
+      <path
+        d={LEFT_ELEMENT}
+        fill={ink}
+        data-element="left"
+        transform={`translate(${x} ${y}) scale(${scaleX} ${scaleY})`}
+      />
+      <path
+        d={LEFT_ELEMENT}
+        fill={ink}
+        data-element="right"
+        transform={`translate(${96 - x} ${y}) scale(${-scaleX} ${scaleY})`}
+      />
     </svg>
   );
 }
