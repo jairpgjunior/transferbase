@@ -312,6 +312,14 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   desktop+mobile e passos numerados de validação manual para o Jair. Sem
   depender de preview Vercel. Depois de abrir, CI verde é condição para
   declarar pronto. Usar `.github/pull_request_template.md`.
+- **Links de preview/teste sempre no início da PR (Jair, 2 Jan 2027):** o corpo
+  de toda a PR começa com `By muse: DEV` ou `By muse: GTM` e, logo a seguir, a
+  secção `## Links para testar`, antes de qualquer outro conteúdo. Nela vão o
+  preview Vercel da branch (alias verificado, nunca de outra branch), a rota
+  exata de teste clicável e, em protótipos, um link por variante A, B e C, mais
+  o localhost como fallback com porta e rota exatas. Verificar cada link com
+  resposta 200 antes de declarar pronto. Nunca deixar o Jair à procura do link
+  em comentários ou no fim da descrição.
 - **Preview certo quando existir, verificado por nós (Jair, 1 Jan 2027):**
   antes de enviar um preview, confirmar que o alias corresponde à branch da
   PR. Nunca enviar preview de outra branch. Testar network/consola por conta

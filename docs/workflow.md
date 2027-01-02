@@ -85,6 +85,11 @@ skips QA, GTM client test when user visible, launch audit, or green-check merge 
   operator account, Studio draft, private token link.
 - Specific always. What, where, value, next step. PR, issue, preview
   always clickable links.
+- Preview/test links always at the top of the PR (Jair, 2 Jan 2027). PR body
+  starts with the By muse role line, then `## Links para testar` before any
+  other content: verified Vercel branch preview, exact clickable test route,
+  one link per prototype variant A, B and C, and localhost fallback with exact
+  port and route. Verify every link returns 200 before declaring ready.
 
 ## Manual rule. Issue 67
 

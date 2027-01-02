@@ -1,7 +1,19 @@
 <!-- Comentários neste PR e nas issues começam exatamente, na primeira linha,
 com "By muse: DEV" no papel DEV ou "By muse: GTM" no papel GTM.
 Sem título, emoji ou texto antes. Depois, linha em branco e o conteúdo. -->
-## Preview
+By muse: DEV
+
+## Links para testar
+<!-- SEMPRE no início da PR, antes de qualquer outro conteúdo (Jair, 2 Jan 2027).
+Preview Vercel da branch com alias verificado, rota exata de teste clicável,
+um link por variante A, B e C em protótipos, localhost fallback com porta e
+rota exatas. Verificar cada link com resposta 200 antes de declarar pronto. -->
+Preview Vercel desta branch:
+- [ ] A:
+- [ ] B:
+- [ ] C:
+Localhost (fallback):
+
 ## GTM workflow
 - [ ] Epic/feature issue linked, GTM impact order
 - [ ] Label type:* only. Project Roadmap #2 Status Priority Order Stage atualizados
@@ -65,4 +77,5 @@ abrir, antes de declarar pronto. PR com todos os checks verdes, DEV pode fazer m
 - [ ] Lixo de protótipo e QA antigo apagado
 - [ ] Branch deletada depois do merge (remota e local). Nunca deletar branch de PR aberto ou protótipo ativo
 - [ ] Comentários no PR e nas issues começam exatamente `By muse: DEV` ou `By muse: GTM`, conforme o papel
+- [ ] Links de preview/teste no início da PR, secção `## Links para testar` com rota exata por variante e localhost fallback, todos verificados 200
 - [ ] Issue que ficar Blocked no Project Roadmap #2 assigned a @jairpgjunior
