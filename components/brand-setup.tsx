@@ -7,7 +7,7 @@
  * the operator-logos storage bucket. Unauthenticated visitors go to login.
  */
 import { useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Logo } from "@/components/logo";
 import { Link, useRouter } from "@/i18n/navigation";
 import { BRAND_COLORS, brandInitial, onAccentColor } from "@/lib/brand";
@@ -39,6 +39,7 @@ type LoadState = "loading" | "ready" | "loadError" | "notConfigured";
 
 export function BrandSetup() {
   const t = useTranslations("studio");
+  const locale = useLocale();
   const router = useRouter();
   const slugRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -47,10 +48,12 @@ export function BrandSetup() {
     createClient() ? "loading" : "notConfigured",
   );
   const [reloadKey, setReloadKey] = useState(0);
+  const [showSkeleton, setShowSkeleton] = useState(false);
+  useEffect(() => { const id = setTimeout(() => setShowSkeleton(true), 350); return () => clearTimeout(id); }, []);
   const [userId, setUserId] = useState<string | null>(null);
 
-  const [companyName, setCompanyName] = useState("Vagalume Transfers");
-  const [slug, setSlug] = useState("vagalume");
+  const [companyName, setCompanyName] = useState("");
+  const [slug, setSlug] = useState("");
   const [brandColor, setBrandColor] = useState<string>(BRAND_COLORS[0]);
   const [logoPreview, setLogoPreview] = useState<string | null>(null);
   const [logoPath, setLogoPath] = useState<string | null>(null);
@@ -72,7 +75,7 @@ export function BrandSetup() {
       if (!active) return;
       const user = data.session?.user;
       if (!user) {
-        router.replace({ pathname: "/login", query: { next: "/studio" } });
+        router.replace({ pathname: "/login", query: { next: locale === "pt-BR" ? "/studio" : `/${locale}/studio` } });
         return;
       }
       setUserId(user.id);
@@ -104,7 +107,7 @@ export function BrandSetup() {
     return () => {
       active = false;
     };
-  }, [router, reloadKey]);
+  }, [router, reloadKey, locale]);
 
   function edited() {
     setSaved(false);
@@ -225,6 +228,7 @@ export function BrandSetup() {
     "h-[52px] w-full rounded-2xl border border-input bg-white px-4 text-base text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 aria-[invalid=true]:border-[#B3261E]";
   const errorClass = "text-sm font-medium text-[#B3261E]";
 
+  if (loadState === "loading" && !showSkeleton) return <main aria-busy="true" className="min-h-screen bg-background" />;
   return (
     <main className="min-h-[900px] bg-background px-[clamp(20px,4vw,56px)] py-7 text-ink">
       <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-7">
@@ -246,12 +250,12 @@ export function BrandSetup() {
               title={t("paymentsSoon")}
               className="flex h-12 cursor-not-allowed items-center rounded-3xl bg-white px-6 font-bold text-ink opacity-60"
             >
-              {t("paymentsSoon")}
+              {t("tabPayments")} · {t("paymentsSoon").split(". ")[1] ?? t("paymentsSoon")}
             </button>
           </nav>
         </header>
 
-        {loadState === "loading" ? (
+        {loadState === "loading" && showSkeleton ? (
           <div aria-busy="true" className="flex flex-wrap items-start gap-7">
             <div className="flex flex-[1_1_min(480px,100%)] flex-col gap-[22px] rounded-[28px] bg-white p-7">
               <div className="tb-skeleton h-10 w-56 rounded-2xl bg-pale-panel" />
@@ -262,7 +266,7 @@ export function BrandSetup() {
             <div className="tb-skeleton mx-auto h-[660px] w-full max-w-[340px] flex-[0_1_340px] rounded-[44px] bg-pale-panel" />
             <span className="sr-only">{t("loading")}</span>
           </div>
-        ) : loadState !== "ready" ? (
+        ) : loadState === "loading" ? <div aria-busy="true" className="min-h-[400px]" /> : loadState !== "ready" ? (
           <div className="tb-rise flex max-w-[640px] flex-col items-start gap-5 rounded-[28px] bg-white p-7">
             <p role="alert" className="text-[17px] text-muted-foreground">
               {loadState === "notConfigured" ? t("notConfigured") : t("loadError")}
@@ -496,9 +500,7 @@ export function BrandSetup() {
                   <path d="M0 292 C70 262 120 316 190 292 C240 276 272 296 300 284 L300 380 L0 380 Z" fill="#0B6FC2" opacity="0.55" />
                   <path d="M18 188 H282 M34 224 H266 M52 258 H248" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" opacity="0.5" />
                 </svg>
-                <span className="absolute top-3 left-3 rounded-full bg-white/85 px-3 py-1 text-[11px] font-bold text-muted-foreground">
-                  {t("previewPlaceholder")}
-                </span>
+                
                 <div className="absolute right-2.5 bottom-2.5 left-2.5 flex flex-col gap-2.5 rounded-[20px] bg-white p-3.5">
                   <span className="font-bold">{t("previewRoute")}</span>
                   <span

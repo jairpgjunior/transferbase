@@ -113,3 +113,45 @@ validada ou quando é barata e reforça a venda.
   o placeholder correspondente pela interface real.
 - Depois de lançar, a métrica decide: sem uso ou sem efeito, simplifica ou
   remove.
+
+## Blind spots das auditorias GTM Rio ⇄ Ilha Grande (1 Jan 2027)
+
+Comparação do relatório gratuito GTM (Easy 16/100, Rupe 29, Paradise 58,
+Top 68) com backlog e roadmap acima. Itens abaixo não estão explícitos nas
+issues atuais ou estão escondidos dentro de features genéricas. Estado
+`proposto` significa para o Jair analisar. Nada aqui é compromisso nem
+decisão de arquitetura. Dificuldade: P pequeno, M médio, G grande.
+
+| Item | Evidência na auditoria | Prioridade | Dificuldade | Impacto | Estado | Depende de |
+|---|---|---|---|---|---|---|
+| Secção FAQ por operador e por rota, editável, com schema SEO | Easy e Rupe mandam preço, horário, barco e cancelamento para WhatsApp. FAQ boa desvia conversa repetida e ranqueia perguntas reais | P0 | P | G | proposto | Site público #23, SEO #33 |
+| Rota multi-trecho van mais barco como um produto | Barco incluído ou não é ambíguo na Easy. Cais, espera de conexão e destino na ilha mudam a compra | P0 | M | G | proposto | Rotas #24, departures #25 |
+| Total completo antes de pagar. Taxa turística, depósito, resto, mala extra, criança, zona e aeroporto | Paradise exclui TurisAngra sem valor e mala extra custa R$100 no checkout e R$150 na FAQ. Top não mostra breakdown | P0 | M | G | proposto | Booking #26 #27, checkout #29 |
+| Pix e métodos locais do Brasil além de cartão | Operadores cobram Pix, cartão, PayPal e Cielo. Roadmap só fala Stripe genérico | P0 | M | G | proposto | Stripe #28 #29, entidade BR |
+| Zonas de pickup com cobertura, exclusões e pontos de encontro | Paradise vende Barra e Recreio e a FAQ contradiz. Top exige endereço exato antes do preço | P0 | M | G | proposto | Rotas #24 |
+| Hora exata de pickup automática na véspera | Mercado confirma por WhatsApp até às 20h ou 22h. Sem isto o WhatsApp continua a ser o sistema | P1 | M | G | proposto | Booking, notificações, motorista #35 |
+| Duração e chegada honestas, com buffer de conexão e guia de voo | Top anuncia 2h30 para até 4h05. Rupe anuncia 2h30 sem chegada. Viajante planeia mal | P1 | P | M | proposto | Rotas #24 |
+| Confiança e legal gerados. CNPJ, Cadastur, termos, cancelamento, reviews | Rupe tem políticas vazias e CNPJ em formato CPF. Easy não mostra CNPJ nem termos | P1 | P | M | proposto | Site #23, cancelamento #32 |
+| WhatsApp híbrido, não só substituição | Operador vive no WhatsApp. Contexto da reserva, templates da véspera e link de pagamento dentro da conversa | P1 | M | G | proposto | Payment links #30, notificações |
+| Add-ons claros. Mala extra, cadeira de criança, prancha, bicicleta, acessibilidade, animal | Mala extra é disputa real. Criança no colo, assento e idade variam por operador | P1 | P | M | proposto | Booking #26, total completo |
+| Compartilhado, privado e VIP sem misturar unidade | Rupe mistura por pessoa e por grupo. Top mistura card privado R$289 com linha R$220 | P1 | M | M | proposto | Rotas #24, capacidade #25 |
+| Disponibilidade honesta. Lugares reais, cutoff mesmo dia, antecedência mínima | Top diz poucas vagas nas três saídas sem número. Paradise mostra vagas e isso vende | P1 | P | M | proposto | Departures #25, waitlist |
+| Performance mobile com orçamento. Hero leve, CTA visível, alvos 44px, nada fixo sobre compra | Paradise hero em vídeo começa em branco. Popup, cookie e WhatsApp flutuante cobrem conteúdo | P1 | M | M | proposto | Site #23, QA #38 |
+| Conteúdo traduzido por rota com URL própria e formatos locais | Inglês partido nos quatro. Data, moeda e FAQ ficam em português | P1 | M | M | proposto | i18n #42, SEO #33 |
+| Disrupção por mar e tempo. Barco cancelado, remarcação, reembolso, aviso | Ilha depende de flexboat. Roadmap trata cancelamento do viajante, não do operador | P1 | M | M | proposto | Change #31, cancel #32, notificações |
+| Importação do operador atual. Rotas, preços e FAQ a partir do site existente | Draft GTM manual não escala. Paytour e TourOn já têm dados presos | P1 | M | G | proposto | Draft GTM, onboarding #22 |
+| Funil por rota e recuperação de checkout abandonado | PostHog genérico não diz onde a rota perde. Agregador fica com a venda | P1 | M | M | proposto | PostHog #21, booking |
+| Sincronização com agregadores e canais | 12Go, GetYourGuide e Bookaway vendem o mesmo lugar. Sem sync há overbooking | P2 | G | M | proposto | Capacidade #25, booking |
+| Reviews pós-viagem e prova social verificada | Reviews contraditórias ou escondidas tiram confiança no pré-pagamento | P2 | M | M | proposto | Booking, notificações |
+| Rede multi-cidade e volta aberta | Rio, Paraty, Búzios, Arraial e Ilha ligam-se. Uma rota isolada vende menos que a rede | P2 | G | M | proposto | Rotas #24 |
+| Tool interna GTM. Auditoria, screenshots desktop e mobile, relatório e draft por cliente | Relatório gratuito é a arma de venda. Não é feature do produto, é pipeline interno | P0 | M | G | proposto | Draft privado, script Playwright |
+
+Leitura rápida para analisar depois:
+
+1. P0 de produto que o backlog esconde: FAQ, multi-trecho, total completo,
+   Pix, zonas de pickup.
+2. P0 de GTM: tool interna de auditoria e draft. Sem ela cada relatório é
+   trabalho manual.
+3. P1 barato e visível: duração honesta, confiança legal, add-ons,
+   disponibilidade honesta.
+4. P2 só com volume: agregadores, reviews, rede multi-cidade.

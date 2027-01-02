@@ -54,9 +54,7 @@ test.describe("click-through + edge cases (QA roteiro)", () => {
 test.describe("no broken links", () => {
   test("internal links resolve, unfinished destinations inactive", async ({ page }) => {
     await page.goto("/");
-    const traveller = page.getByRole("button", { name: /visão do viajante/ });
-    await expect(traveller).toBeDisabled();
-    await expect(traveller).not.toHaveCSS("cursor", "pointer");
+    await expect(page.getByText(/Em breve|Visão do viajante/)).toHaveCount(0);
     const hrefs = await page.locator("a[href^='/']").evaluateAll((els) =>
       [...new Set(els.map((e) => e.getAttribute("href")!))]);
     expect(hrefs.length).toBeGreaterThan(0);
@@ -190,3 +188,99 @@ test.describe("highlighted QA screenshots (critical only)", () => {
   });
 });
 
+
+test.describe("GTM client critical fixes", () => {
+  test("CTA all locales to studio, crawl no 404, footer info links", async ({ page }) => {
+    for (const path of ["/", "/en", "/es"]) {
+      await page.goto(path);
+      const ctas = page.locator("a[href$='/studio']");
+      expect(await ctas.count()).toBeGreaterThanOrEqual(2);
+      const hrefs = await page.locator("a[href^='/']").evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute("href")!))]);
+      expect(hrefs.join(" ")).not.toContain("signup");
+      for (const href of hrefs) {
+        const res = await page.request.get(href.split("#")[0] || "/");
+        expect(res.status(), href).toBeLessThan(400);
+      }
+    }
+    await page.goto("/");
+    await expect(page.getByText("Rio de Janeiro → Ilha Grande").first()).toBeVisible();
+    await expect(page.getByText(/R\$ 240/).first()).toBeVisible();
+    await expect(page.getByText(/© 2027 transferbase/)).toBeVisible();
+    for (const name of [/Preço da plataforma/, /Termos/, /Privacidade/, /Contato/]) {
+      await expect(page.getByRole("link", { name })).toBeVisible();
+    }
+    await page.getByRole("link", { name: /Termos/ }).click();
+    await expect(page.getByRole("heading", { name: "Termos" })).toBeVisible();
+  });
+  test("sitemap robots and branded localized 404", async ({ page }) => {
+    const sm = await page.request.get("/sitemap.xml");
+    expect(sm.status()).toBe(200); const smText = await sm.text(); for (const u of ["/info/pricing","/en/info/terms","/es/info/privacy","/info/contact"]) expect(smText).toContain(u);
+    const rb = await page.request.get("/robots.txt");
+    expect(rb.status()).toBe(200); const rbText = await rb.text(); for (const u of ["/login","/en/login","/es/login","/studio","/en/studio","/es/studio"]) expect(rbText).toContain(u);
+    await page.goto("/en/does-not-exist");
+    await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+    await page.getByRole("link", { name: "Back to homepage" }).click();
+    await expect(page).toHaveURL(/\/en$/);
+    await page.goto("/es/no-existe");
+    await expect(page.getByRole("heading", { name: "Página no encontrada" })).toBeVisible();
+  });
+  test("locale cookie does not override unprefixed shared link", async ({ page, context }) => {
+    await context.addCookies([{ name: "NEXT_LOCALE", value: "en", url: "http://localhost:3000" }]);
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+  });
+});
+
+test.describe("GTM retest consistency", () => {
+  test("redirects pt signup legal and route shortcut, localized 404", async ({ page }) => {
+    await page.goto("/pt"); await expect(page).toHaveURL(/localhost:3000\/$/);
+    await page.goto("/en/signup"); await expect(page).toHaveURL(/\/en\/login/);
+    await page.goto("/terms"); await expect(page.getByRole("heading", { name: "Termos" })).toBeVisible();
+    await page.goto("/en/privacy"); await expect(page.getByRole("heading", { name: "Privacy" })).toBeVisible();
+    await page.goto("/s/easy-transfer/rio-ilha-grande");
+    await expect(page).toHaveURL(/\/s\/easy-transfer\/routes\/rio-ilha-grande$/);
+    await page.goto("/en/s/easy-transfer/nope");
+    await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+    await page.getByRole("link", { name: "Back to homepage" }).click();
+    await expect(page).toHaveURL(/\/en$/);
+  });
+});
+
+test.describe("launch consistency", () => {
+  test("info pages real content, login links, titles, no placeholders", async ({ page }) => {
+    for (const [path, heading, text] of [["/info/pricing","Preço da plataforma","Sem comissão"],["/en/info/terms","Terms","no commission"],["/es/info/privacy","Privacidad","No vendemos"],["/info/contact","Contato","jjunior@muse.ai"]] as const) {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { name: heading })).toBeVisible();
+      await expect(page.getByText(new RegExp(text))).toBeVisible();
+      await expect(page).toHaveTitle(new RegExp(heading));
+      await expect(page.getByText(/Em breve|Coming soon|Muy pronto/)).toHaveCount(0);
+    }
+    await page.goto("/login");
+    await expect(page).toHaveTitle(/Crie seu site/);
+    await page.getByRole("link", { name: "Termos" }).click();
+    await expect(page).toHaveURL(/\/info\/terms$/);
+    await page.goto("/es");
+    await expect(page.getByText(/240 R\$/).first()).toBeVisible();
+    await expect(page.getByText(/Muy pronto|Vista del viajero/)).toHaveCount(0);
+    await page.goto("/en/does-not-exist");
+    await expect(page).toHaveTitle(/Page not found/);
+  });
+});
+
+test.describe("GTM launch medium low", () => {
+  test("mock CTA price info footer switcher legal pricing contact", async ({ page }) => {
+    await page.goto("/en");
+    await expect(page.getByText("R$ 240 per person")).toBeVisible();
+    await expect(page.getByText("Book", { exact: true }).first()).toBeVisible();
+    await page.goto("/en/info/pricing");
+    await expect(page.getByText(/announced during onboarding/)).toBeVisible();
+    await expect(page.getByRole("link", { name: /Terms/ })).toBeVisible();
+    await page.goto("/info/terms");
+    await expect(page.getByText(/Entidade legal e data de vigência pendentes/)).toBeVisible();
+    await page.goto("/es/info/contact");
+    await expect(page.getByRole("link", { name: "jjunior@muse.ai" })).toHaveAttribute("href", "mailto:jjunior@muse.ai");
+    const rb = await page.request.get("/robots.txt"); const txt = await rb.text();
+    for (const u of ["/studio","/en/studio","/es/studio","/login","/en/login","/es/login"]) expect(txt).toContain(`Disallow: ${u}`);
+    await page.goto("/es/xyz"); await expect(page).toHaveTitle(/Página no encontrada\. transferbase/);
+  });
+});

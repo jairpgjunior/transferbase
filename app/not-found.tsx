@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound(){return <main className="flex min-h-screen flex-col items-center justify-center gap-5 bg-background px-6 text-center text-ink"><p className="text-xl font-bold">transferbase</p><h1 className="text-4xl font-semibold">Página não encontrada</h1><p className="text-muted-foreground">Este endereço não existe ou foi movido.</p><Link href="/" className="rounded-full bg-ink px-6 py-3 font-bold text-white">Voltar à página inicial</Link></main>}
