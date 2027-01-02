@@ -15,3 +15,10 @@ Aprovado pelo Jair, 1 Jan 2027. Nenhuma feature nova começa sem passar as etapa
 | 9 Limpeza | DEV | Escolha feita | Protótipo e QA antigos apagados | Sem lixo, só screenshots atuais |
 
 Regras sempre. Sem placeholders de template visíveis. Sem links partidos. Inativo em breve claro. Feedback em toda ação. Copiar, guardar e loading por método. i18n pt-BR en es sem mistura. Seed é GTM. Nada Supabase sem OK do Jair. Backlog por impacto no cliente. P0 bloqueia vender ou reservar. Relationships blocked_by, labels coloridas.
+
+## Comentários GitHub. DEV ou GTM (Jair, 2 Jan 2027)
+
+Todo comentário do Muse numa issue ou PR do GitHub começa exatamente, na
+primeira linha, com `By muse: DEV` no papel DEV ou `By muse: GTM` no papel
+GTM. Sem título, emoji ou texto antes. Depois, linha em branco e o conteúdo.
+Vale para QA, status, respostas de review e bloqueio ou desbloqueio.

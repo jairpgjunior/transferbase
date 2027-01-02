@@ -1,3 +1,6 @@
+<!-- Comentários neste PR e nas issues começam exatamente, na primeira linha,
+com "By muse: DEV" no papel DEV ou "By muse: GTM" no papel GTM.
+Sem título, emoji ou texto antes. Depois, linha em branco e o conteúdo. -->
 ## Preview
 <!-- Link do preview Vercel atual. Atualizar a cada push relevante. -->
 Preview:
@@ -43,3 +46,4 @@ mobile atuais apenas. Apagar imagens QA anteriores substituídas. -->
 - [ ] GTM testou como cliente. Críticos corrigidos
 - [ ] Auditoria launch consistency. Links, i18n, placeholders, feedback, footer, 404
 - [ ] Lixo de protótipo e QA antigo apagado
+- [ ] Comentários no PR e nas issues começam exatamente `By muse: DEV` ou `By muse: GTM`, conforme o papel

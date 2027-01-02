@@ -3,6 +3,10 @@ description: Algo está partido (intake também via comentários Vercel e feedba
 title: "[bug] "
 labels: ["type:implementation", "ready"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **Comentários nesta issue:** todo comentário do Muse começa exatamente, na primeira linha, com `By muse: DEV` no papel DEV ou `By muse: GTM` no papel GTM. Sem título, emoji ou texto antes. Depois, linha em branco e o conteúdo.
   - type: textarea
     id: symptom
     attributes:
