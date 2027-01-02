@@ -1,7 +1,7 @@
 name: Feature
 description: Capacidade nova/melhoria (backlog por feature, não por tela; decisão de produto é do Jair)
 title: "[feature] "
-labels: ["type:implementation", "ready"]
+labels: ["type:feature"]
 body:
   - type: textarea
     id: goal
@@ -29,7 +29,7 @@ body:
   - type: dropdown
     id: priority
     attributes:
-      label: Prioridade (aplicar também a label priority:P0|P1|P2)
+      label: Prioridade (registrar também no Project Roadmap #2, campo Priority)
       options:
         - "P0 — bloqueia login/lançamento ou pedido explícito do Jair"
         - "P1 — caminho core v1"
@@ -56,7 +56,7 @@ body:
       options:
         - label: Dúvida de design/estado/fluxo → prototype 3 opções + preview para o Jair escolher; apagar lixo após escolha
         - label: Decisão importante/arriscada → ADR visual em docs/adr/ + OK do Jair antes de implementar
-        - label: Labels priority:*/type:*/ready|blocked aplicadas (blocked ⇔ Blocked by não vazio)
+        - label: Project Roadmap #2 atualizado (Priority, Order, Stage). Se Stage Blocked, issue assigned a @jairpgjunior
   - type: textarea
     id: client-impact
     attributes:

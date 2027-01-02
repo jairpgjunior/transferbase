@@ -275,6 +275,13 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   sem ciclos; ao fechar um bloqueador, atualizar as issues que ele bloqueava.
   Frontier = issues abertas sem blocked_by aberto. Só trabalhar a frontier,
   salvo pedido do Jair.
+- **Issue Blocked fica assigned ao Jair (Jair, 2 Jan 2027).** Sempre que uma
+  issue entrar em Stage `Blocked` no Project Roadmap #2
+  (https://github.com/users/jairpgjunior/projects/2), fazer assign no GitHub
+  para `@jairpgjunior` no mesmo passo, sem esperar pela triage seguinte.
+  Vale para bloqueio novo e para issue já bloqueada encontrada sem assignee.
+  Ao desbloquear, atualizar Stage e relationships. O assign só sai com
+  decisão registada, nunca em silêncio.
 
 ## Triage de bugs/chores/features (1 Jan 2027)
 - Sem docs de bug/triage separados (Jair): processo vive aqui; templates em
@@ -287,9 +294,10 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   a uma existente (sem duplicados).
 - **Classificar antes de trabalhar:** classe bug/chore/feature, labels coloridas
   `priority:P0|P1|P2` + `type:*`, relationships blocked_by, secções
-  Depends on/Blocked by/Blocks nos dois lados do grafo. Decisões de
-  produto são do Jair — triage recomenda, não decide; dúvida → prototype
-  3 opções.
+  Depends on/Blocked by/Blocks nos dois lados do grafo. Issue em Stage
+  `Blocked` no Project Roadmap #2 fica assigned a `@jairpgjunior` (2 Jan
+  2027). Decisões de produto são do Jair. Triage recomenda, não decide.
+  Dúvida. Prototype 3 opções.
 - **Bug:** reproduzir primeiro (loop vermelho, Playwright com mocks);
   sem repro, pedir info em vez de hipotetizar. Fix em branch pequena →
   E2E+QA com screenshots no PR (#38) → **Jair faz merge**.

@@ -43,3 +43,4 @@ mobile atuais apenas. Apagar imagens QA anteriores substituídas. -->
 - [ ] GTM testou como cliente. Críticos corrigidos
 - [ ] Auditoria launch consistency. Links, i18n, placeholders, feedback, footer, 404
 - [ ] Lixo de protótipo e QA antigo apagado
+- [ ] Issue que ficar Blocked no Project Roadmap #2 assigned a @jairpgjunior

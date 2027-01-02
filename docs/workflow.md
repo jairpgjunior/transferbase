@@ -14,4 +14,4 @@ Aprovado pelo Jair, 1 Jan 2027. Nenhuma feature nova começa sem passar as etapa
 | 8 Merge e produção | Jair + DEV | PR completa | Merge Jair, verificação produção | Produção 200, issue fechada, dependentes desbloqueados |
 | 9 Limpeza | DEV | Escolha feita | Protótipo e QA antigos apagados | Sem lixo, só screenshots atuais |
 
-Regras sempre. Sem placeholders de template visíveis. Sem links partidos. Inativo em breve claro. Feedback em toda ação. Copiar, guardar e loading por método. i18n pt-BR en es sem mistura. Seed é GTM. Nada Supabase sem OK do Jair. Backlog por impacto no cliente. P0 bloqueia vender ou reservar. Relationships blocked_by, labels coloridas.
+Regras sempre. Sem placeholders de template visíveis. Sem links partidos. Inativo em breve claro. Feedback em toda ação. Copiar, guardar e loading por método. i18n pt-BR en es sem mistura. Seed é GTM. Nada Supabase sem OK do Jair. Backlog por impacto no cliente. P0 bloqueia vender ou reservar. Relationships blocked_by, labels coloridas. Issue em Stage Blocked no Project Roadmap #2 (https://github.com/users/jairpgjunior/projects/2) fica assigned a @jairpgjunior no mesmo passo (Jair, 2 Jan 2027).
