@@ -40,8 +40,8 @@ crasha e o login avisa). Nunca commitar segredos.
   (build+start local) e screenshots desktop+mobile do dev server localhost. GTM testa como cliente no
   clone `~/workspace/transferbase-gtm/repo`, também em localhost.
 - PR só abre depois desse gate local completo e do relatório QA pronto;
-  depois de aberto, CI verde antes de declarar pronto. Jair faz merge.
+  depois de aberto, CI verde antes de declarar pronto. PR com todos os checks verdes, DEV pode fazer merge por conta própria (Jair, voz 2 Jan 2027). Revalidar checks, conflitos e comentários antes de cada merge. Conflito resolve-se na branch, retesta e só mergeia verde. Depois do merge, verificar produção e atualizar Project Roadmap #2.
 - Decisões importantes/arriscadas: ADR visual em `docs/adr/`.
   Regras completas de trabalho em `AGENTS.md`; design em `DESIGN.md`.
 - Dores, delight, validação com clientes e priorização: `docs/roadmap.md`.
-- Jair faz merge dos PRs.
+- PR com todos os checks verdes, DEV pode fazer merge por conta própria (Jair, voz 2 Jan 2027). Revalidar checks, conflitos e comentários antes de cada merge. Conflito resolve-se na branch, retesta e só mergeia verde. Depois do merge, verificar produção e atualizar Project Roadmap #2.

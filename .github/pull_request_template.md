@@ -49,12 +49,13 @@ Sintaxe e render validados antes de publicar. -->
 <!-- Testes exatos, features para QA, edge cases. Screenshots desktop e
 mobile atuais apenas, tirados do localhost. Apagar imagens QA anteriores
 substituídas. Gate local verde ANTES de abrir o PR; CI verde depois de
-abrir, antes de declarar pronto. Jair faz merge. -->
+abrir, antes de declarar pronto. PR com todos os checks verdes, DEV pode fazer merge por conta própria (Jair, voz 2 Jan 2027). Revalidar checks, conflitos e comentários antes de cada merge. Conflito resolve-se na branch, retesta e só mergeia verde. Depois do merge, verificar produção e atualizar Project Roadmap #2. -->
 - [ ] Unit. Comando e contagem:
 - [ ] E2E desktop + mobile em localhost (build+start), cliques reais. Comando e contagem:
 - [ ] Lint, typecheck, build. Comandos:
 - [ ] Consola zero erros. Esperado: sem console.error nem pageerror.
 - [ ] CI do GitHub verde (lint/typecheck/unit/build + Playwright E2E).
+- [ ] Todos os checks verdes, sem conflito e comentários revalidados. DEV pode mergear por conta própria (Jair, 2 Jan 2027).
 
 ## Workflow. Impacto no cliente
 - [ ] Discovery GTM ou dor real documentada

@@ -36,11 +36,11 @@ not reorder by technical convenience.
 | 5 Architecture database design | DEV, Jair validates | Chosen variant | Diagrams colored, ER, sequence SVG, navigation, migration proposal | Jair OK before code or Supabase apply. Auth linked identity, never email only |
 | 6 Implement | DEV | Approved architecture | Small vertical slice, TDD | Only chosen variant. Prototype trash deleted same slice |
 | 7 QA launch audit | DEV, GTM | Preview | Checklist, E2E clicks, console zero, desktop mobile screenshots | Launch ready. Consistent copy, i18n, currency, feedback states, no broken link |
-| 8 Merge production | Jair merge, DEV verify | Green CI, QA report | Production link verified | Real flow works production |
+| 8 Merge production | DEV merge green, DEV verify | Green CI, QA report | Production link verified | Real flow works production |
 | 9 Manual | GTM, DEV | Launched tested feature only | Manual page pt en es | Screenshots desktop mobile, edge cases, last verified date, version |
 
 Fast lane trivial reversible fix skips prototype and architecture. Never
-skips QA, GTM client test when user visible, launch audit, or Jair merge.
+skips QA, GTM client test when user visible, launch audit, or green-check merge rule.
 
 ## Prototype rules
 
@@ -135,10 +135,14 @@ Aprovado pelo Jair, 1 Jan 2027. Nenhuma feature nova começa sem passar as etapa
 | 6 QA checklist | DEV | Preview | Roteiro checklist, cliques reais, consola, desktop mobile, screenshots atuais | CI verde, zero console errors |
 | 7 Teste cliente GTM | GTM | Preview | Relatório visão cliente operador e viajante | Críticos corrigidos ou issue priorizada |
 | 8 Auditoria launch | DEV | Produto inteiro | Consistência links i18n placeholders feedback footer 404 sitemap | Launch ready mesmo feature pequena |
-| 9 Merge e produção | Jair + DEV | PR completa | Merge Jair, verificação produção | Produção 200, issue fechada, dependentes desbloqueados |
+| 9 Merge e produção | DEV | PR completa, todos os checks verdes | Merge DEV, verificação produção | Produção 200, issue fechada, dependentes desbloqueados |
 | 10 Limpeza | DEV | Escolha feita | Protótipo e QA antigos apagados | Sem lixo, só screenshots atuais |
 
 Regras sempre. Sem placeholders de template visíveis. Sem links partidos. Inativo em breve claro. Feedback em toda ação. Copiar, guardar e loading por método. i18n pt-BR en es sem mistura. Seed é GTM. Nada Supabase sem OK do Jair. Backlog por impacto no cliente. P0 bloqueia vender ou reservar. Relationships blocked_by, labels coloridas. Issue em Stage Blocked no Project Roadmap #2 (https://github.com/users/jairpgjunior/projects/2) fica assigned a @jairpgjunior no mesmo passo (Jair, 2 Jan 2027).
+
+## Merge autônomo com checks verdes (Jair, voz 2 Jan 2027)
+
+PR com todos os checks verdes, DEV pode fazer merge por conta própria (Jair, voz 2 Jan 2027). Revalidar checks, conflitos e comentários antes de cada merge. Conflito resolve-se na branch, retesta e só mergeia verde. Depois do merge, verificar produção e atualizar Project Roadmap #2.
 
 ## Comentários GitHub. DEV ou GTM (Jair, 2 Jan 2027)
 
