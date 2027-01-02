@@ -1,7 +1,7 @@
 name: Bug
 description: Algo está partido (intake via GitHub, chat e feedback PostHog; reproduzir em localhost, sem preview Vercel)
 title: "[bug] "
-labels: ["type:implementation", "ready"]
+labels: ["type:bug"]
 body:
   - type: textarea
     id: symptom
@@ -20,11 +20,34 @@ body:
   - type: dropdown
     id: priority
     attributes:
-      label: Prioridade (aplicar também a label priority:P0|P1|P2)
+      label: Priority no Project Roadmap #2: P0 P1 P2
       options:
         - "P0 — bloqueia login/lançamento ou pedido explícito do Jair"
         - "P1 — caminho core v1"
         - "P2 — v1 posterior/operacional"
+    validations:
+      required: true
+  - type: dropdown
+    id: gtm-priority
+    attributes:
+      label: Priority GTM no Project Roadmap #2
+      options:
+        - "now — esteira ativa DEV"
+        - "next — próxima leva"
+        - "later — depois do core"
+    validations:
+      required: true
+  - type: dropdown
+    id: order
+    attributes:
+      label: Order no Project Roadmap #2
+      options:
+        - " base, merge, lançamento"
+        - " booking ponta a ponta"
+        - " site operador, SEO, draft"
+        - " Stripe, checkout, ticket"
+        - " pickup, tracking, alterar, cancelar"
+        - " admin, motorista, dinheiro"
     validations:
       required: true
   - type: textarea
@@ -46,7 +69,7 @@ body:
       label: Triage
       options:
         - label: Reproduzido (Playwright/teste vermelho no sintoma exato) ou marcado à espera de info
-        - label: Labels priority:*/type:*/ready|blocked aplicadas (blocked ⇔ Blocked by não vazio)
+        - label: Label type:* only. Project Roadmap #2 Status Priority Order Stage atualizados
         - label: Sem duplicado (procurado por conceito, não só pela frase)
   - type: textarea
     id: client-impact

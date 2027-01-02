@@ -326,12 +326,10 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 
 ## Dependências/bloqueios nas issues (1 Jan 2027)
 - Toda a issue declara `## Depends on` / `## Blocked by` / `## Blocks` (usar `—` se
-  vazio) e labels `priority:P0|P1|P2`, `type:research|prototype|grilling|implementation|task`
+  vazio) e label `type:*` only; Status Priority Order Stage in GitHub Project Roadmap #2 fields
   Bloqueios marcam-se com **relationships do GitHub** (issue dependencies
-  `blocked_by` via API/UI), nunca com labels `ready`/`blocked` (apagadas
-  1 Jan 2027). Labels têm sempre cores distintas: P0 vermelho, P1 laranja,
-  P2 amarelo, implementation/feature verde, bug vermelho, chore/task azul,
-  research roxo, grilling vermelho escuro, prototype rosa, wayfinder roxo.
+  `blocked_by` via API/UI) e Project Stage Blocked; labels simples
+  `ready`/`blocked` continuam proibidas (apagadas 1 Jan 2027). Type labels colored: feature green, bug red, task blue, epic purple, research purple, grilling dark red, prototype pink.
   Depends on = todos os
   pré-requisitos; Blocked by = só os abertos que bloqueiam agora. P0 = bloqueia
   login/lançamento ou pedido explícito do Jair; P1 = core v1; P2 = posterior.
@@ -348,8 +346,9 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 - **Intake:** GitHub, chat, feedback PostHog na plataforma (#43 sobre #21) e relatório
   diário PostHog (#21), GitHub. Trabalho rastreável vira issue ou agrupa-se
   a uma existente (sem duplicados).
-- **Classificar antes de trabalhar:** classe bug/chore/feature, labels coloridas
-  `priority:P0|P1|P2` + `type:*`, relationships blocked_by, secções
+- **Classificar antes de trabalhar:** classe bug/chore/feature, label
+  `type:*` only, Project Roadmap #2 Status Priority Order Stage fields,
+  relationships blocked_by, secções
   Depends on/Blocked by/Blocks nos dois lados do grafo. Decisões de
   produto são do Jair — triage recomenda, não decide; dúvida → prototype
   3 opções.
@@ -409,3 +408,38 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 - CI workflows declare least-privilege `permissions:` (default `contents: read`). CodeQL Analyze actions + javascript-typescript must pass; open code-scanning alerts block merge unless triaged with written reason.
 - Use eresus-pr-security-review and eresus-codeql-heuristics skills for PR security review and CodeQL triage. Never suppress without reason in PR.
+
+## Workflow GTM first, prototype early, manual launched only (Jair, 1 Jan 2027)
+- Full workflow `docs/workflow.md`. GTM owns backlog, priority by user
+  impact. DEV conveyor in GTM order. Epics #62 E1 sell booking, #63 E2
+  pickup, #64 E3 Google convert, #65 E4 operation money, #66 E5 launch
+  reliable. Features #54-#61 in Project Roadmap #2. Manual #67.
+  Wayfinder #7 map index.
+- Order mandatory. GTM backlog impact, prototype e2e early 3 variants
+  bottom navigation, GTM client test prototype, Jair chooses,
+  architecture database design validated, implement, QA launch audit,
+  Jair merge, production verify, manual.
+- Prototype before architecture implementation for new flow. Error in
+  prototype costs less. Real example Rio Ilha Grande. Full clickable
+  flow, feedback every button, validation blocks invalid, URL state,
+  language preserves selection, map address click highlights marker.
+- Database design gate. Auth linked user_id, email snapshot only.
+  Waitlist booking feedback user sees own records, RLS own. Nothing
+  Supabase without Jair OK.
+- Manual only launched tested available features. Screenshots desktop
+  mobile, edge cases, pt en es, last verified, version. Prototype draft
+  coming soon placeholder out of public manual. GTM signs checklist.
+- Specific always. What where value next step. PR issue preview links
+  clickable always.
+
+## GitHub Project Roadmap #2 (Jair, 1 Jan 2027)
+- Project https://github.com/users/jairpgjunior/projects/2 is source of
+  truth. Status Priority Order Stage only in Project fields. Never labels
+  for status priority order stage owner impact. Labels type only.
+- Fields Status Backlog Ready In progress In review Done. Priority
+  P0 P1 P2. Order 01 Base 02 Booking 03 Vender 04 Pagar 05 Operar
+  06 Gerir. Stage Backlog Prototype Ready DEV In DEV In review GTM test
+  Blocked Launched.
+- DEV updates Project item at every PR test merge block change same
+  moment. GTM owns Priority Order. Blocked also blocked_by relationship.
+- Full transitions docs/workflow.md.

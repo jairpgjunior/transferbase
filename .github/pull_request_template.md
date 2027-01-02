@@ -1,3 +1,10 @@
+## GTM workflow
+- [ ] Epic/feature issue linked, GTM impact order
+- [ ] Label type:* only. Project Roadmap #2 Status Priority Order Stage atualizados
+- [ ] DEV atualizou Project Roadmap #2 nesta mudança: PR aberto In review, GTM test, falhou In DEV, bloqueado Blocked, merge + produção Launched Done
+- [ ] Prototype e2e 3 variants bottom navigation, GTM client tested, Jair chose. Or fast lane reason:
+- [ ] Manual. Launched tested only, screenshots desktop mobile edge cases. Or not launched, manual excluded
+
 ## Localhost (sem preview Vercel)
 <!-- Previews Vercel esgotados: nenhum gate depende de preview deploy/link/SSO.
 PR só abre depois do gate local completo. Registar comandos e URL exatos. -->
