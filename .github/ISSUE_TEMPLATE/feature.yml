@@ -1,7 +1,7 @@
 name: Feature
 description: Capacidade nova/melhoria (backlog por feature, não por tela; decisão de produto é do Jair)
 title: "[feature] "
-labels: ["type:implementation", "ready"]
+labels: ["type:feature"]
 body:
   - type: textarea
     id: goal
@@ -23,17 +23,40 @@ body:
       label: Critérios de aceitação
       value: |
         - [ ]
-        - [ ] E2E Playwright desktop+mobile verde antes do preview; QA no PR com screenshots
+        - [ ] Gate local verde antes de abrir PR: unit/lint/typecheck/build + dev server localhost + E2E Playwright desktop+mobile em localhost (build+start); screenshots do dev server localhost; QA no PR com screenshots do localhost; CI verde depois de abrir
     validations:
       required: true
   - type: dropdown
     id: priority
     attributes:
-      label: Prioridade (aplicar também a label priority:P0|P1|P2)
+      label: Priority no Project Roadmap #2: P0 P1 P2
       options:
         - "P0 — bloqueia login/lançamento ou pedido explícito do Jair"
         - "P1 — caminho core v1"
         - "P2 — v1 posterior/operacional"
+    validations:
+      required: true
+  - type: dropdown
+    id: gtm-priority
+    attributes:
+      label: Priority GTM no Project Roadmap #2
+      options:
+        - "now — esteira ativa DEV"
+        - "next — próxima leva"
+        - "later — depois do core"
+    validations:
+      required: true
+  - type: dropdown
+    id: order
+    attributes:
+      label: Order no Project Roadmap #2
+      options:
+        - " base, merge, lançamento"
+        - " booking ponta a ponta"
+        - " site operador, SEO, draft"
+        - " Stripe, checkout, ticket"
+        - " pickup, tracking, alterar, cancelar"
+        - " admin, motorista, dinheiro"
     validations:
       required: true
   - type: textarea
@@ -54,8 +77,9 @@ body:
     attributes:
       label: Regras
       options:
-        - label: Dúvida de design/estado/fluxo → prototype 3 opções + preview para o Jair escolher; apagar lixo após escolha
+        - label: Dúvida de design/estado/fluxo → prototype 3 opções em localhost + screenshots para o Jair escolher; apagar lixo após escolha
         - label: Decisão importante/arriscada → ADR visual em docs/adr/ + OK do Jair antes de implementar
+        - label: Label type:* only. Project Roadmap #2 Status Priority Order Stage atualizados
         - label: Labels priority:*/type:*/ready|blocked aplicadas (blocked ⇔ Blocked by não vazio)
   - type: textarea
     id: client-impact

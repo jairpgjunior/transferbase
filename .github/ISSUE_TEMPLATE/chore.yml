@@ -1,7 +1,7 @@
 name: Chore
 description: Processo, infra ou manutenção (sem decisão de produto — essas são do Jair)
 title: "[chore] "
-labels: ["type:task", "ready"]
+labels: ["type:task"]
 body:
   - type: textarea
     id: what
@@ -21,11 +21,34 @@ body:
   - type: dropdown
     id: priority
     attributes:
-      label: Prioridade (aplicar também a label priority:P0|P1|P2)
+      label: Priority no Project Roadmap #2: P0 P1 P2
       options:
         - "P0 — bloqueia login/lançamento ou pedido explícito do Jair"
         - "P1 — caminho core v1"
         - "P2 — v1 posterior/operacional"
+    validations:
+      required: true
+  - type: dropdown
+    id: gtm-priority
+    attributes:
+      label: Priority GTM no Project Roadmap #2
+      options:
+        - "now — esteira ativa DEV"
+        - "next — próxima leva"
+        - "later — depois do core"
+    validations:
+      required: true
+  - type: dropdown
+    id: order
+    attributes:
+      label: Order no Project Roadmap #2
+      options:
+        - " base, merge, lançamento"
+        - " booking ponta a ponta"
+        - " site operador, SEO, draft"
+        - " Stripe, checkout, ticket"
+        - " pickup, tracking, alterar, cancelar"
+        - " admin, motorista, dinheiro"
     validations:
       required: true
   - type: textarea
@@ -44,9 +67,9 @@ body:
   - type: checkboxes
     id: fastlane
     attributes:
-      label: Fast lane (docs/process/bug-triage.md)
+      label: Fast lane (AGENTS.md, secção Triage)
       options:
-        - label: Trivial/reversível — salta grill/spec/prototype; nunca salta E2E+QA antes de preview
+        - label: Trivial/reversível — salta grill/spec/prototype; nunca salta gate local (testes + localhost + Playwright + QA) antes de abrir PR
         - label: Labels priority:*/type:*/ready|blocked aplicadas
   - type: textarea
     id: client-impact

@@ -109,9 +109,9 @@ na variante B; sem funcionalidades exclusivas de desktop.
 
 ## 3 opções de protótipo (quando desbloqueado)
 
-Mesma fixture e interações; variantes comparáveis no mesmo preview
+Mesma fixture e interações; variantes comparáveis no mesmo localhost
 (ex.: `/prototype/driver?variant=a|b|c` + switcher removível), branch
-`prototype/driver-ops`, link GitHub + preview Vercel para o Jair escolher.
+`prototype/driver-ops`, link GitHub + screenshots desktop/mobile do localhost para o Jair escolher.
 Só depois da escolha a vencedora vira final e o chrome do protótipo é
 apagado na mesma fatia.
 
@@ -136,7 +136,7 @@ apagado na mesma fatia.
   gerados com destino codificado correto (assert no `href`, sem abrir
   apps reais em teste); despesa submete para estado pendente (mock, zero
   chamadas Supabase/Stripe reais; rede mockada como em `e2e/smoke.spec.ts`).
-- Antes de entregar preview ao Jair (AGENTS.md, obrigatório):
+- Antes de abrir PR/entregar ao Jair (AGENTS.md, gate local obrigatório, sem preview Vercel):
   `npm test`, `npm run test:e2e` (Playwright desktop+mobile),
   `npm run lint`, `npm run typecheck`, `npm run build` — tudo verde;
   E2E cobre: próximo pickup e janela, check-in→estado+contador,

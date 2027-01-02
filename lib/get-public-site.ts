@@ -4,7 +4,7 @@ export async function getPublicSite(slug: string, draft?: string): Promise<Publi
   // Test fixture only, gated by env set in Playwright. Never seeded, GTM owns seed.
   if (process.env.E2E_FIXTURES === "1") {
     const { ilhaGrandeFixture } = await import("../e2e/fixtures-data/ilha-grande");
-    if (slug === ilhaGrandeFixture.slug) return ilhaGrandeFixture;
+    return slug === ilhaGrandeFixture.slug ? ilhaGrandeFixture : null;
   }
   const supabase = await createClient();
   if (!supabase) return null;
