@@ -50,6 +50,7 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
       disable_session_recording: false,
       session_recording: { maskAllInputs: true, maskTextSelector: "[data-ph-mask]" },
       persistence: "localStorage+cookie",
+      opt_out_useragent_filter: config.optOutUserAgentFilter,
     });
     initialized = true;
     const onError = (e: ErrorEvent) =>

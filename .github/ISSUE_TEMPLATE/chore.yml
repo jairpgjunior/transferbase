@@ -21,11 +21,34 @@ body:
   - type: dropdown
     id: priority
     attributes:
-      label: Prioridade (registrar também no Project Roadmap #2, campo Priority)
+      label: Priority no Project Roadmap #2: P0 P1 P2
       options:
         - "P0 — bloqueia login/lançamento ou pedido explícito do Jair"
         - "P1 — caminho core v1"
         - "P2 — v1 posterior/operacional"
+    validations:
+      required: true
+  - type: dropdown
+    id: gtm-priority
+    attributes:
+      label: Priority GTM no Project Roadmap #2
+      options:
+        - "now — esteira ativa DEV"
+        - "next — próxima leva"
+        - "later — depois do core"
+    validations:
+      required: true
+  - type: dropdown
+    id: order
+    attributes:
+      label: Order no Project Roadmap #2
+      options:
+        - " base, merge, lançamento"
+        - " booking ponta a ponta"
+        - " site operador, SEO, draft"
+        - " Stripe, checkout, ticket"
+        - " pickup, tracking, alterar, cancelar"
+        - " admin, motorista, dinheiro"
     validations:
       required: true
   - type: textarea
@@ -44,10 +67,9 @@ body:
   - type: checkboxes
     id: fastlane
     attributes:
-      label: Fast lane (docs/process/bug-triage.md)
+      label: Fast lane (AGENTS.md, secção Triage)
       options:
-        - label: Trivial/reversível — salta grill/spec/prototype; nunca salta E2E+QA antes de preview
-        - label: Project Roadmap #2 atualizado (Priority, Order, Stage). Se Stage Blocked, issue assigned a @jairpgjunior
+        - label: Label type:* only. Project Roadmap #2 Status Priority Order Stage atualizados. Se Stage Blocked, issue assigned a @jairpgjunior
   - type: textarea
     id: client-impact
     attributes:

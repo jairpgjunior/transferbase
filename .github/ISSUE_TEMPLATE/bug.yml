@@ -1,5 +1,5 @@
 name: Bug
-description: Algo está partido (intake também via comentários Vercel e feedback PostHog — ver docs/process/bug-triage.md)
+description: Algo está partido (intake via GitHub, chat e feedback PostHog; reproduzir em localhost, sem preview Vercel)
 title: "[bug] "
 labels: ["type:bug"]
 body:
@@ -7,7 +7,7 @@ body:
     id: symptom
     attributes:
       label: Sintoma
-      description: O que acontece, onde (URL/preview, página, papel do utilizador) e desde quando.
+      description: O que acontece, onde (URL localhost/produção, página, papel do utilizador) e desde quando.
     validations:
       required: true
   - type: textarea
@@ -20,11 +20,34 @@ body:
   - type: dropdown
     id: priority
     attributes:
-      label: Prioridade (registrar também no Project Roadmap #2, campo Priority)
+      label: Priority no Project Roadmap #2: P0 P1 P2
       options:
         - "P0 — bloqueia login/lançamento ou pedido explícito do Jair"
         - "P1 — caminho core v1"
         - "P2 — v1 posterior/operacional"
+    validations:
+      required: true
+  - type: dropdown
+    id: gtm-priority
+    attributes:
+      label: Priority GTM no Project Roadmap #2
+      options:
+        - "now — esteira ativa DEV"
+        - "next — próxima leva"
+        - "later — depois do core"
+    validations:
+      required: true
+  - type: dropdown
+    id: order
+    attributes:
+      label: Order no Project Roadmap #2
+      options:
+        - " base, merge, lançamento"
+        - " booking ponta a ponta"
+        - " site operador, SEO, draft"
+        - " Stripe, checkout, ticket"
+        - " pickup, tracking, alterar, cancelar"
+        - " admin, motorista, dinheiro"
     validations:
       required: true
   - type: textarea
@@ -46,7 +69,7 @@ body:
       label: Triage
       options:
         - label: Reproduzido (Playwright/teste vermelho no sintoma exato) ou marcado à espera de info
-        - label: Project Roadmap #2 atualizado (Priority, Order, Stage). Se Stage Blocked, issue assigned a @jairpgjunior
+        - label: Label type:* only. Project Roadmap #2 Status Priority Order Stage atualizados. Se Stage Blocked, issue assigned a @jairpgjunior
         - label: Sem duplicado (procurado por conceito, não só pela frase)
   - type: textarea
     id: client-impact
