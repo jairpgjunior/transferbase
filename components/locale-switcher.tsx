@@ -55,7 +55,7 @@ export function LocaleSwitcher() {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label="Idioma / Language / Idioma"
-        className="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-white px-2.5 py-2 text-sm font-bold whitespace-nowrap shadow-sm transition hover:shadow focus-visible:outline-2 focus-visible:outline-accent sm:gap-2 sm:px-3"
+        className="flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-white px-2.5 py-2 text-sm font-bold whitespace-nowrap shadow-sm transition hover:shadow focus-visible:outline-2 focus-visible:outline-accent sm:gap-2 sm:px-3"
       >
         <Flag code={current.code} />
         <span className="hidden sm:inline">{current.label}</span>
@@ -73,7 +73,7 @@ export function LocaleSwitcher() {
                 `${prefix}${path === "/" && prefix ? "" : path}${window.location.search}`,
               );
             }}
-            className="flex cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-semibold"
+            className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-semibold"
           >
             <Flag code={l.code} />
             <span className="flex-1">{l.label}</span>
