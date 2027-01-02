@@ -13,8 +13,8 @@ test("booking A B C bottom nav, live summary, map, validation, waitlist, share U
   await expect(page.getByText(/janela de horário/).filter({ visible: true }).first()).toBeVisible();
 
   // Address click renders on map with complete-address popup. Zoom controls work.
-  await page.getByRole("button", { name: /Praia do Araçá\. Estrada do Araçá/ }).last().click();
-  await expect(page.locator("div[role=status]").filter({ hasText: "píer da Praia do Araçá, Ilha Grande, Angra dos Reis" })).toBeVisible();
+  await page.getByRole("button", { name: /Praia do Araçá\. Píer da Praia do Araçá/ }).last().click();
+  await expect(page.locator("div[role=status]").filter({ hasText: "Píer da Praia do Araçá, Ilha Grande, Angra dos Reis" })).toBeVisible();
   await page.getByRole("button", { name: "Aproximar mapa" }).click();
   await page.getByRole("button", { name: "Afastar mapa" }).click();
   // Marker click selects point and popup.
@@ -31,7 +31,7 @@ test("booking A B C bottom nav, live summary, map, validation, waitlist, share U
     const markerBox = await page.locator(`svg g[role="button"][aria-label^="${name}"]`).boundingBox();
     expect(markerBox && svgBox && markerBox.x >= svgBox.x - 1 && markerBox.x + markerBox.width <= svgBox.x + svgBox.width + 1 && markerBox.y >= svgBox.y - 1 && markerBox.y + markerBox.height <= svgBox.y + svgBox.height + 1).toBeTruthy();
   }
-  await page.locator('svg g[role="button"][aria-label^="Conceição de Jacareí"]').click();
+  await page.getByRole("button", { name: /Conceição de Jacareí\. Av\. Getúlio Vargas/ }).last().click();
   await expect(page.locator("div[role=status]").filter({ hasText: "Mangaratiba" })).toBeVisible();
 
   // Extra bag priced live, no Buscar needed, persisted in URL.
