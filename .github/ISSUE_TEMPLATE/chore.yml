@@ -46,7 +46,7 @@ body:
     attributes:
       label: Fast lane (docs/process/bug-triage.md)
       options:
-        - label: Trivial/reversível — salta grill/spec/prototype; nunca salta E2E+QA antes de preview
+        - label: Trivial/reversível — salta grill/spec/prototype; nunca salta gate local (testes + localhost + Playwright + QA) antes de abrir PR
         - label: Labels priority:*/type:*/ready|blocked aplicadas
   - type: textarea
     id: client-impact
