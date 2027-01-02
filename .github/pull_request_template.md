@@ -1,3 +1,7 @@
+<!-- Comentários neste PR e nas issues começam exatamente, na primeira linha,
+com "By muse: DEV" no papel DEV ou "By muse: GTM" no papel GTM.
+Sem título, emoji ou texto antes. Depois, linha em branco e o conteúdo. -->
+## Preview
 ## GTM workflow
 - [ ] Epic/feature issue linked, GTM impact order
 - [ ] Label type:* only. Project Roadmap #2 Status Priority Order Stage atualizados
@@ -59,4 +63,5 @@ abrir, antes de declarar pronto. Jair faz merge. -->
 - [ ] Auditoria launch consistency. Links, i18n, placeholders, feedback, footer, 404
 - [ ] Lixo de protótipo e QA antigo apagado
 - [ ] Branch deletada depois do merge (remota e local). Nunca deletar branch de PR aberto ou protótipo ativo
+- [ ] Comentários no PR e nas issues começam exatamente `By muse: DEV` ou `By muse: GTM`, conforme o papel
 - [ ] Issue que ficar Blocked no Project Roadmap #2 assigned a @jairpgjunior

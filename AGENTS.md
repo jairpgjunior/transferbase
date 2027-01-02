@@ -367,6 +367,15 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   nunca salta repro não-trivial, gate E2E+QA, labels/dependências,
   apagar lixo de protótipo (#39) nem merge pelo Jair.
 
+## Comentários GitHub. Identificação DEV ou GTM (Jair, 2 Jan 2027)
+- Todo comentário do Muse numa issue ou PR do GitHub começa exatamente,
+  na primeira linha, com `By muse: DEV` quando o papel é DEV, ou
+  `By muse: GTM` quando o papel é GTM. Sem título, emoji ou texto antes.
+- Vale para todos os comentários daqui em diante, incluindo QA, status,
+  respostas de review e comentários de bloqueio ou desbloqueio.
+- Depois da primeira linha, deixar uma linha em branco e escrever o
+  conteúdo normalmente.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

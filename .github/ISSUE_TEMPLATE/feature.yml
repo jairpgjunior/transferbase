@@ -3,6 +3,10 @@ description: Capacidade nova/melhoria (backlog por feature, não por tela; decis
 title: "[feature] "
 labels: ["type:feature"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **Comentários nesta issue:** todo comentário do Muse começa exatamente, na primeira linha, com `By muse: DEV` no papel DEV ou `By muse: GTM` no papel GTM. Sem título, emoji ou texto antes. Depois, linha em branco e o conteúdo.
   - type: textarea
     id: goal
     attributes:
