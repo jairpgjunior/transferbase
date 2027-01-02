@@ -1,38 +1,40 @@
 export type LogoVariant = "a" | "b" | "c";
 
 /**
- * Referência escolhida pelo Jair: ícone teste 2, só os dois elementos
- * superiores. Elemento inferior excluído a pedido dele em 2 Jan 2027.
- * Os dois elementos são espichados verticalmente para o conjunto ocupar
- * o tile quadrado. As variantes mudam só a altura e a espessura.
+ * Direção aprovada pelo Jair em 2 Jan 2027.
+ * Dois elementos espelhados. Em cada elemento, a base maior inferior é
+ * uma linha perfeitamente horizontal e reta, a ponta interna fica embaixo,
+ * o canto inferior externo é arredondado, a lateral externa é diagonal e
+ * o topo é curvo. O elemento direito é o espelho exato do esquerdo.
+ * As variantes mudam só escala e espaçamento central.
  */
+const LEFT_ELEMENT =
+  "M7 36 Q6 31 12 31.5 L23 34 C32 37 40 46 47 64 L22 64 Q15 64 12.5 57 L7.5 41 Q7 38.5 7 36 Z";
+
 const PATHS: Record<
   LogoVariant,
-  { upper: string; stretch: number; label: string; note: string; proportions: string }
+  { scale: number; gap: number; label: string; note: string; proportions: string }
 > = {
   a: {
-    label: "A. Quadrada equilibrada",
-    note: "Só os dois elementos superiores, espichados na vertical. Altura e respiro equilibrados no tile quadrado.",
-    proportions: "Dois elementos. Altura vertical 190%. Sem elemento inferior.",
-    stretch: 1.9,
-    upper:
-      "M13 25 Q13 21 17 22.5 L34 30 Q43 35 45.5 44.5 Q46 47 43 46.5 L22 42.5 Q13 41 13 33 Z",
+    label: "A. Fiel à aprovada",
+    note: "Dois elementos espelhados, base inferior reta e horizontal, ponta interna embaixo. Escala e respiro da imagem aprovada.",
+    proportions: "Escala 100%. Espaçamento central harmônico.",
+    scale: 1,
+    gap: 0,
   },
   b: {
-    label: "B. Alta e forte",
-    note: "Elementos mais altos e espessos, ocupando mais o quadrado. Leitura mais forte em favicon.",
-    proportions: "Dois elementos. Altura vertical 225%. Sem elemento inferior.",
-    stretch: 2.25,
-    upper:
-      "M12 24 Q12 20 16.5 21.5 L33 29 Q42 34 44.5 45 Q45 47.5 42 47 L21 43 Q12 41.5 12 32 Z",
+    label: "B. Maior e próxima",
+    note: "Mesmo shape aprovado, um pouco maior e com as pontas internas mais próximas do centro. Leitura mais forte em favicon.",
+    proportions: "Escala 105%. Pontas internas mais próximas.",
+    scale: 1.05,
+    gap: -0.8,
   },
   c: {
-    label: "C. Suave com respiro",
-    note: "Elementos um pouco mais baixos e estreitos, com mais respiro em volta. Aspecto quadrado mais leve.",
-    proportions: "Dois elementos. Altura vertical 160%. Sem elemento inferior.",
-    stretch: 1.6,
-    upper:
-      "M15 26 Q15 22 19 23.5 L34 30 Q42.5 34.5 45 42.5 Q45.5 45 42.5 44.8 L23 41.5 Q15 40 15 33 Z",
+    label: "C. Com respiro",
+    note: "Mesmo shape aprovado, um pouco menor e com mais respiro em volta e entre as pontas internas.",
+    proportions: "Escala 93%. Mais respiro lateral e central.",
+    scale: 0.93,
+    gap: 1.4,
   },
 };
 
@@ -63,18 +65,15 @@ export function LogoPrototypeMark({
       className="shrink-0"
     >
       <rect x="2" y="2" width="92" height="92" rx="22" fill={tile} />
-      <path
-        d={p.upper}
-        fill={ink}
-        data-element="upper-left"
-        transform={`translate(0 48) scale(1 ${p.stretch}) translate(0 -34)`}
-      />
-      <path
-        d={p.upper}
-        fill={ink}
-        data-element="upper-right"
-        transform={`translate(96 48) scale(-1 ${p.stretch}) translate(0 -34)`}
-      />
+      <g transform={`translate(48 48) scale(${p.scale}) translate(-48 -48)`}>
+        <path d={LEFT_ELEMENT} fill={ink} data-element="left" transform={`translate(${-p.gap} 0)`} />
+        <path
+          d={LEFT_ELEMENT}
+          fill={ink}
+          data-element="right"
+          transform={`translate(${96 + p.gap} 0) scale(-1 1)`}
+        />
+      </g>
     </svg>
   );
 }
