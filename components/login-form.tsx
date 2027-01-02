@@ -346,10 +346,12 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"form">)
             {pending === "email" ? t("sendingCode") : t("sendCode")}
           </Button>
           {googleButton}
-          <FieldDescription className="flex items-center justify-end">
-            <Link href="/" className="underline underline-offset-4">
-              {t("backHome")}
-            </Link>
+          <FieldDescription className="flex flex-wrap items-center justify-between gap-2">
+            <Link href="/" className="underline underline-offset-4">{t("backHome")}</Link>
+            <span className="flex gap-2">
+              <Link href="/info/terms" className="cursor-pointer underline underline-offset-4">{t("terms")}</Link>
+              <Link href="/info/privacy" className="cursor-pointer underline underline-offset-4">{t("privacy")}</Link>
+            </span>
           </FieldDescription>
         </Field>
       </FieldGroup>

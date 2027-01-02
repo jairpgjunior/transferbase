@@ -5,7 +5,7 @@ import { test } from "./fixtures";
  * Run: npm run test:e2e -- e2e/screenshots.spec.ts
  * Desktop project captures desktop, mobile project captures mobile.
  */
-const dir = "docs/qa/2027-01-01-login";
+const dir = "docs/qa/2027-01-01-public-site";
 
 test.describe("QA screenshots", () => {
   test.skip(({ browserName }) => browserName !== "chromium");
@@ -32,8 +32,8 @@ test.describe("QA screenshots", () => {
     await page.waitForTimeout(800);
     await page.screenshot({ path: `${dir}/landing-es-${suffix}.png`, fullPage: true });
 
-    await page.goto("/dashboard");
+    await page.goto("/s/vagalume");
     await page.waitForTimeout(800);
-    await page.screenshot({ path: `${dir}/dashboard-signed-out-${suffix}.png`, fullPage: true });
+    await page.screenshot({ path: `${dir}/public-site-${suffix}.jpg`, fullPage: true, type: "jpeg" });
   });
 });

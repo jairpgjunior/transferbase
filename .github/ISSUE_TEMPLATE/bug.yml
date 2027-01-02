@@ -48,3 +48,8 @@ body:
         - label: Reproduzido (Playwright/teste vermelho no sintoma exato) ou marcado à espera de info
         - label: Labels priority:*/type:*/ready|blocked aplicadas (blocked ⇔ Blocked by não vazio)
         - label: Sem duplicado (procurado por conceito, não só pela frase)
+  - type: textarea
+    id: client-impact
+    attributes:
+      label: Impacto no cliente
+      description: Quem ganha, dor, prioridade P0 bloqueia vender ou reservar, P1 core, P2 depois. Depends on, Blocked by relationship, Blocks.

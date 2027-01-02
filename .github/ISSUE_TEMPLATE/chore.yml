@@ -48,3 +48,8 @@ body:
       options:
         - label: Trivial/reversível — salta grill/spec/prototype; nunca salta gate local (testes + localhost + Playwright + QA) antes de abrir PR
         - label: Labels priority:*/type:*/ready|blocked aplicadas
+  - type: textarea
+    id: client-impact
+    attributes:
+      label: Impacto no cliente
+      description: Quem ganha, dor, prioridade P0 bloqueia vender ou reservar, P1 core, P2 depois. Depends on, Blocked by relationship, Blocks.

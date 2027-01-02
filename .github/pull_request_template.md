@@ -44,3 +44,10 @@ abrir, antes de declarar pronto. Jair faz merge. -->
 - [ ] Lint, typecheck, build. Comandos:
 - [ ] Consola zero erros. Esperado: sem console.error nem pageerror.
 - [ ] CI do GitHub verde (lint/typecheck/unit/build + Playwright E2E).
+
+## Workflow. Impacto no cliente
+- [ ] Discovery GTM ou dor real documentada
+- [ ] Protótipo e2e validado pelo Jair, ou fast lane justificado
+- [ ] GTM testou como cliente. Críticos corrigidos
+- [ ] Auditoria launch consistency. Links, i18n, placeholders, feedback, footer, 404
+- [ ] Lixo de protótipo e QA antigo apagado
