@@ -105,7 +105,8 @@ Previews Vercel estão esgotados. O caminho canónico de validação é localhos
    lint/typecheck/unit/build + Playwright E2E) ficar verde antes de declarar
    pronto para merge. CI vermelho corrige-se na mesma branch. O PR traz
    comandos localhost, contagens exatas, screenshots e passos manuais.
-8. **Jair faz merge.** Muse nunca faz merge dos PRs do Transferbase.
+8. **Merge com checks verdes.** PR com todos os checks verdes pode ser merged pelo DEV (regra Jair, 2 Jan 2027).
+9. **Deletar branch depois do merge.** Sempre (regra Jair, 2 Jan 2027): usar `gh pr merge --delete-branch` ou deletar a branch remota e local logo após confirmar o merge. Nunca deletar branch de PR aberto ou protótipo ativo. Limpeza de branches antigas só com PR merged confirmado e branch ancestral de `main`.
 
 ## Wayfinder + fluxo básico (Matt Pocock) + etapa final de testes
 - Esforço multi-sessão: usar `wayfinder` — mapa único no GitHub (label `wayfinder:map`) com
