@@ -3,17 +3,25 @@
 ## Resumo
 - Branch/PR: <link>
 - Resultado: <passou / falhou — o que falta>
+- Ambiente: localhost (sem preview Vercel; previews esgotados)
+- Dev server: `npm run dev -- --port 3000`
+- URL local testada: http://localhost:3000
+- GTM (teste como cliente, quando aplicável): clone
+  `~/workspace/transferbase-gtm/repo` em localhost, como operador e viajante
 
 ## Testes corridos
 | Suite | Comando | Resultado |
 |---|---|---|
-| Unit/integration (Vitest) | `pnpm test` | |
-| E2E (Playwright) | `pnpm test:e2e` | |
-| Lint | `pnpm lint` | |
-| Typecheck | `pnpm typecheck` | |
-| Build | `pnpm build` | |
+| Unit/integration (Vitest) | `npm test` | |
+| E2E (Playwright, localhost build+start) | `npm run test:e2e` | |
+| Lint | `npm run lint` | |
+| Typecheck | `npm run typecheck` | |
+| Build | `npm run build` | |
 
 Cobertura relevante: <seams cobertas; o que ficou de fora e porquê>
+
+Gate: PR só abre depois desta tabela verde em localhost; CI do GitHub verde
+depois de abrir, antes de declarar pronto. Jair faz merge.
 
 ## Features para o Jair testar (QA)
 1. <feature principal — caminho feliz, passo a passo curto>
@@ -32,11 +40,11 @@ Cobertura relevante: <seams cobertas; o que ficou de fora e porquê>
 - Screenshot julgado: <layout/copy/overflow OK ou problema>
 - Roteiro: `docs/qa/roteiro.md` seguido; dados de teste apagados: <sim>
 
-## Screenshots (obrigatório — desktop + mobile, destaque só crítico/falha)
+## Screenshots (obrigatório — desktop + mobile do localhost, destaque só crítico/falha)
 Commitar em `docs/qa/<data-ou-fatia>/` e embutir aqui via raw GitHub URL:
 ![landing desktop](https://raw.githubusercontent.com/jairpgjunior/transferbase/<sha-do-commit>/docs/qa/<fatia>/landing-pt-BR-desktop.png)
 ![landing mobile](https://raw.githubusercontent.com/jairpgjunior/transferbase/<sha-do-commit>/docs/qa/<fatia>/landing-pt-BR-mobile.png)
 <!-- repetir para login/dashboard/telas-chave da fatia -->
 
 ## Protótipo (só casos complexos)
-- Branch `prototype/<tema>`: <link> — validar antes da implementação a sério.
+- Branch `prototype/<tema>`: <link> + screenshots de localhost — validar antes da implementação a sério. Sem preview Vercel.

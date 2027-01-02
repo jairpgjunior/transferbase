@@ -74,4 +74,4 @@ Positivas, negativas, custos, o que fica mais difícil.
 
 ## Validação
 - [ ] Jair viu o ADR e aprovou (link enviado a AAAA-MM-DD)
-- [ ] Protótipo pequeno validado (se aplicável) — link da branch/preview
+- [ ] Protótipo pequeno validado em localhost (se aplicável) — link da branch + screenshots desktop/mobile; sem preview Vercel

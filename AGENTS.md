@@ -50,7 +50,11 @@
 - Supabase: Postgres, Auth, Storage, Realtime e Edge Functions quando fizer sentido
 - PostHog: analytics de produto, feature flags e erros (via MCP para leitura/gestão)
 - GitHub: código, branches, issues e PRs — usar `gh` CLI autenticado (autorizado por Jair 1 Jan 2027), sem cartões de aprovação; merge é sempre do Jair
-- Deploy do frontend Next.js: Vercel confirmado pelo Jair a 1 Jan 2027 (Supabase = backend)
+- Deploy de produção do frontend Next.js: Vercel confirmado pelo Jair a 1 Jan 2027 (Supabase = backend).
+  **Previews Vercel esgotados (Jair, 1 Jan 2027): nenhum passo do workflow depende de
+  preview deploy, link de preview, SSO de preview ou comentários da toolbar.** Validação
+  é local-first em localhost (ver secção própria abaixo). Preview, se um dia existir sem
+  custo/quota, é extra opcional: nunca gate, nunca espera, nunca motivo para adiar PR.
 
 ## Skills a usar
 Instalar no repo (project scope) antes da primeira feature:
@@ -60,10 +64,48 @@ Instalar no repo (project scope) antes da primeira feature:
 - React/Next (Vercel): `npx skills add vercel-labs/agent-skills` (react-best-practices, composition-patterns, web-design-guidelines)
 - SEO/AI SEO (Sanity): `npx skills add sanity-io/agent-toolkit --skill seo-aeo-best-practices`
   (metadata/Open Graph, sitemap, robots.txt, hreflang, JSON-LD, EEAT, Core Web Vitals, AI answer readiness)
-- Vercel entra também no SEO: metadata API do Next, `sitemap.ts`/`robots.ts`, OG images,
-  performance/Core Web Vitals no deploy, e preview deploys para validar antes de produção.
+- Vercel entra também no SEO: metadata API do Next, `sitemap.ts`/`robots.ts`, OG images e
+  performance/Core Web Vitals no deploy de produção. Validar antes de produção é em
+  localhost + Playwright + CI, não em preview deploy.
 
 Rever o conteúdo de cada skill antes de a seguir; skills externas não autorizam ações fora do pedido do Jair.
+
+## Workflow local-first. Sem dependência de preview Vercel (Jair, 1 Jan 2027)
+Previews Vercel estão esgotados. O caminho canónico de validação é localhost:
+1. Implementar na branch da fatia, no clone de trabalho.
+2. Correr localmente, todos verdes: `npm test`, `npm run lint`,
+   `npm run typecheck`, `npm run build`.
+3. Subir o dev server local e esperar ficar pronto:
+   `npm run dev -- --port 3000`
+   (URL de teste: `http://localhost:3000`; se a porta estiver ocupada, usar
+   outra porta livre e registar a URL exata no relatório QA). **Não passar
+   `--hostname 127.0.0.1`**: verificado a 1 Jan 2027 que isso parte o rewrite
+   do next-intl e cria loop de redirects em `/` (307 para `/`). Sem hostname,
+   o dev server responde em localhost e `/` dá 200.
+4. Playwright em localhost, desktop + mobile, cliques reais nos fluxos
+   críticos. Gate E2E completo: `npm run test:e2e` sem
+   `PLAYWRIGHT_BASE_URL` — o `playwright.config.ts` faz build+start local
+   (env Supabase mock) em `http://localhost:3000`, rápido e determinístico,
+   igual ao CI. Screenshots QA desktop+mobile: Playwright em localhost
+   (`docs/qa/<data-ou-fatia>/`), julgados visualmente + consola zero erros;
+   preferir o build+start do gate E2E (sem badge de dev do Next no
+   screenshot), dev server do passo 3 também vale para captura rápida.
+   Não correr a suite E2E completa contra o dev server: compilação on-demand torna-a lenta e com timeouts
+   (verificado 1 Jan 2027); dev server é para teste manual/GTM e screenshots,
+   build+start localhost é o gate E2E.
+5. **GTM testa como cliente em localhost:** o clone
+   `~/workspace/transferbase-gtm/repo` é o clone de teste GTM. GTM sobe o dev
+   server nesse clone (`npm run dev`, `http://localhost:3000`) e testa como
+   operador e como viajante, com screenshots desktop+mobile dos problemas.
+   GTM nunca espera por preview Vercel para testar uma entrega do DEV.
+6. **PR só abre depois do gate local completo** (testes + localhost +
+   Playwright + screenshots + relatório QA pronto). Nunca abrir PR a contar
+   com preview para validar depois.
+7. Depois de abrir, esperar o CI do GitHub (`.github/workflows/ci.yml`:
+   lint/typecheck/unit/build + Playwright E2E) ficar verde antes de declarar
+   pronto para merge. CI vermelho corrige-se na mesma branch. O PR traz
+   comandos localhost, contagens exatas, screenshots e passos manuais.
+8. **Jair faz merge.** Muse nunca faz merge dos PRs do Transferbase.
 
 ## Wayfinder + fluxo básico (Matt Pocock) + etapa final de testes
 - Esforço multi-sessão: usar `wayfinder` — mapa único no GitHub (label `wayfinder:map`) com
@@ -85,8 +127,10 @@ Rever o conteúdo de cada skill antes de a seguir; skills externas não autoriza
 
 ## Casos complexos: prototype
 - Quando a decisão é de design/estado/fluxo e é complexa, usar a skill `prototype` do Matt Pocock:
-  protótipo descartável numa branch `prototype/<tema>`, push para o GitHub e enviar ao Jair
-  o link da branch/PR (e preview deploy, quando existir) para validar antes de implementar a sério.
+  protótipo descartável numa branch `prototype/<tema>`, validado em localhost
+  (dev server + Playwright + screenshots desktop/mobile) e enviado ao Jair com o
+  link da branch/PR e os screenshots para validar antes de implementar a sério.
+  Sem preview deploy: screenshots de localhost são a evidência visual.
 - Protótipo não entra em `main` sem validação dele.
 
 ## Produto (exploração inicial, 1 Jan 2027)
@@ -124,7 +168,8 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 - **ADR visual obrigatório** para decisões importantes/arriscadas: `docs/adr/`
   (template + legenda 🟩 novo/🟨 alterado/🟥 removido, diagramas Mermaid de
   sequência/ER/navegação). Enviar o link ao Jair e esperar OK antes de implementar.
-- **Validação visual:** cada fatia/feature entrega link de preview Vercel ao Jair.
+- **Validação visual:** cada fatia/feature entrega screenshots desktop+mobile tirados
+  em localhost no PR. Nenhuma entrega espera por preview Vercel.
 - Supabase: clientes em `lib/supabase/` (browser/server), env
   `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
   (fallback anon key); sem env, a app não crasha e o login avisa.
@@ -135,7 +180,7 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   Sem e-mail+senha, sem telefone na UI (SMS adiado; helper de identificador
   mantido para futuro). Keys do Supabase salvas na Vercel e Google adicionado
   pelo Jair; testar o fluxo.
-- **Redirect pós-login fica na origem atual** (preview ou produção): código usa
+- **Redirect pós-login fica na origem atual** (localhost ou produção): código usa
   `window.location.origin` em `emailRedirectTo`/`redirectTo`. Se cair sempre em
   produção, é a allow list do Supabase Auth. O glob casa a URL inteira e o
   callback leva query `?next=/studio`, por isso o padrão tem de terminar em
@@ -154,7 +199,7 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 | Matt Pocock `grill-with-docs` | Pedido vago/ambíguo: clarificar com o Jair antes de construir |
 | Matt Pocock `to-spec` | Transformar conversa/decisão em spec da feature |
 | Matt Pocock `to-tickets` | Partir a spec em tickets pequenos com dependências |
-| Matt Pocock `prototype` | Decisão complexa de design/estado/fluxo: protótipo pequeno por feature em branch + preview |
+| Matt Pocock `prototype` | Decisão complexa de design/estado/fluxo: protótipo pequeno por feature em branch, validado em localhost com screenshots |
 | Matt Pocock `implement` + `tdd` | Implementar ticket a ticket, red-green-refactor nas seams |
 | Matt Pocock `code-review` | Antes de commit/PR de cada fatia |
 | `shadcn` | Componentes UI, tema, registry — sempre com os tokens do DESIGN.md |
@@ -203,24 +248,30 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   presente nas superfícies de marca (landing, login, admin).
 - **Protótipo sempre 3 variantes (Jair, 1 Jan 2027)**: skill `prototype`
   do Matt Pocock à risca, protótipo pequeno por feature, variantes A B C
-  comparáveis no mesmo preview com navegação fixa no fundo da página
-  (`?variant=a|b|c`), tudo público no GitHub (branch) + preview Vercel.
+  comparáveis no mesmo localhost com navegação fixa no fundo da página
+  (`?variant=a|b|c`), tudo público no GitHub (branch) + screenshots
+  desktop/mobile de cada variante tirados do localhost para o Jair escolher.
   Direção escolhida não apaga as outras durante a comparação. Lixo de
   protótipo só é apagado depois da escolha final confirmada na fatia de
   produção, nunca durante a validação.
 - Seguir as skills do Matt Pocock à risca (wayfinder → grill → spec → tickets
   → prototype quando há dúvida → implement/tdd → code-review → testes/QA).
-- **Comentários Vercel (Jair, 1 Jan 2027):** verificar sempre os comentários
-  (toolbar threads via MCP Vercel) e responder começando com `By muse:`.
-  Polling de hora em hora (não há webhook de comentários na Vercel).
-- **Vercel CLI** instalada em `~/workspace/tools/node_modules/.bin/vercel` — usar CLI para evitar prompts de autorização (login pendente do Jair).
+- **Comentários Vercel:** com previews esgotados, comentários de toolbar de
+  preview deixam de ser intake nem gate. Não fazer polling à espera de
+  preview/comentários. Se um comentário Vercel de produção aparecer, responder
+  começando com `By muse:` e transformar em issue se for trabalho rastreável.
+  Intake canónico: GitHub, chat e feedback PostHog.
+- **Vercel CLI** instalada em `~/workspace/tools/node_modules/.bin/vercel` — só
+  para produção/diagnóstico quando pedido; nunca para gerar preview como gate.
 
 ## Testes E2E + QA no PR (Jair, 1 Jan 2027) — obrigatório
-- **Antes de entregar qualquer preview ao Jair**, correr Playwright E2E
-  (`npm run test:e2e`, desktop + mobile) além de unit/lint/typecheck/build,
-  para ele não encontrar problemas ao testar. E2E local é o gate; preview
-  Vercel atrás de SSO limita teste externo — quando acessível, correr também
-  contra o preview (`PLAYWRIGHT_BASE_URL=<preview> npm run test:e2e`).
+- **Antes de abrir PR ou entregar qualquer coisa ao Jair**, correr o gate
+  local completo: unit/lint/typecheck/build verdes, dev server em
+  `http://localhost:3000` para teste manual e screenshots Playwright
+  desktop+mobile julgados visualmente, e gate E2E completo em localhost
+  (`npm run test:e2e`, build+start local via `playwright.config.ts`).
+  E2E em localhost é o gate. Não correr E2E contra preview Vercel nem esperar por
+  preview/SSO: previews estão esgotados e fora do workflow.
 - Mocks de rede nos E2E (ex.: Supabase Auth) — nunca enviar e-mails reais
   nem bater em rate limits em teste.
 - **Relatório QA sempre no PR, com screenshots:** cada entrega atualiza o PR
@@ -243,8 +294,9 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 - **CI gate (Jair, 1 Jan 2027):** `.github/workflows/ci.yml` corre lint/typecheck/unit/build + Playwright E2E em cada PR e push para main, sem secrets (env mock); relatório Playwright como artifact em falha. Branch protection a exigir estes checks pode precisar de ativação do Jair nas settings.
 - **Roteiro é checklist (Jair, 1 Jan 2027):** `docs/qa/roteiro.md` e o
   comentário da PR usam `- [ ]` por passo, com resultado esperado em cada
-  passo. PR inclui link do roteiro, preview, checklist manual, comandos e
-  contagens exatas dos testes automatizados e só screenshots atuais.
+  passo. PR inclui link do roteiro, comandos para subir o localhost,
+  checklist manual, comandos e contagens exatas dos testes automatizados e
+  só screenshots atuais tirados do localhost.
 - **Roteiro + dados de teste:** seguir `docs/qa/roteiro.md` em cada fatia;
   usuário de teste `qa+transferbase@example.com` pode ser mantido, dados de
   teste apagados no fim da corrida; criação real do usuário só via Dashboard/
@@ -252,9 +304,21 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 - **Apagar imagens QA anteriores (Jair, 1 Jan 2027):** em cada fatia apagar
   screenshots QA substituídas de `docs/qa/` para não poluir. Manter só o
   conjunto atual referenciado no PR. Atualizar links do PR antes de apagar.
-- **PR sempre com preview e passos manuais (Jair, 1 Jan 2027):** todo o PR
-  inclui link do preview Vercel atual e passos numerados de validação manual
-  para o Jair. Usar `.github/pull_request_template.md`.
+- **PR só depois do gate local, sempre com localhost e passos manuais
+  (Jair, 1 Jan 2027):** abrir PR apenas depois de testes locais, dev server
+  localhost, Playwright e screenshots verdes/prontos. Todo o PR inclui os
+  comandos exatos para subir o localhost, a URL local testada, screenshots
+  desktop+mobile e passos numerados de validação manual para o Jair. Sem
+  depender de preview Vercel. Depois de abrir, CI verde é condição para
+  declarar pronto. Usar `.github/pull_request_template.md`.
+- **Preview certo quando existir, verificado por nós (Jair, 1 Jan 2027):**
+  antes de enviar um preview, confirmar que o alias corresponde à branch da
+  PR. Nunca enviar preview de outra branch. Testar network/consola por conta
+  própria (Playwright/CDP) antes de pedir ao Jair para testar. Nota PostHog:
+  browser headless parece bot e o PostHog descarta eventos antes do request
+  `/e/` (config/flags disparam na mesma). Em E2E usar
+  `NEXT_PUBLIC_POSTHOG_OPT_OUT_UA_FILTER=true` com key mock e network
+  intercetada. Nunca essa flag em produção.
 - **Remover lixo de protótipo só após escolha final em produção:**
   variantes rejeitadas, switcher de fundo, páginas `/prototype/*` e
   componentes de exploração são apagados na fatia em que a variante
@@ -279,8 +343,7 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   `.github/ISSUE_TEMPLATE/` (bug/chore/feature). Skills Matt Pocock: `triage` +
   `diagnosing-bugs` instaladas (`.agents/skills/`); não há skill `qa` —
   QA = Playwright + `docs/qa-report-template.md`.
-- **Intake:** comentários Vercel (polling horário, respostas `By muse:`,
-  #40), feedback PostHog na plataforma (#43 sobre #21), chat e relatório
+- **Intake:** GitHub, chat, feedback PostHog na plataforma (#43 sobre #21) e relatório
   diário PostHog (#21), GitHub. Trabalho rastreável vira issue ou agrupa-se
   a uma existente (sem duplicados).
 - **Classificar antes de trabalhar:** classe bug/chore/feature, label

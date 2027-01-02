@@ -1,5 +1,5 @@
 name: Bug
-description: Algo está partido (intake também via comentários Vercel e feedback PostHog — ver AGENTS.md, secção Triage)
+description: Algo está partido (intake via GitHub, chat e feedback PostHog; reproduzir em localhost, sem preview Vercel)
 title: "[bug] "
 labels: ["type:bug"]
 body:
@@ -7,7 +7,7 @@ body:
     id: symptom
     attributes:
       label: Sintoma
-      description: O que acontece, onde (URL/preview, página, papel do utilizador) e desde quando.
+      description: O que acontece, onde (URL localhost/produção, página, papel do utilizador) e desde quando.
     validations:
       required: true
   - type: textarea
