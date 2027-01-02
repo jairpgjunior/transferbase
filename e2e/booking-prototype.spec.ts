@@ -17,10 +17,20 @@ test("booking A B C bottom nav, live summary, map, validation, waitlist, share U
   await expect(page.locator("div[role=status]").filter({ hasText: "Píer da Praia do Araçá, Ilha Grande, Angra dos Reis" })).toBeVisible();
   await page.getByRole("button", { name: "Aproximar mapa" }).click();
   await page.getByRole("button", { name: "Afastar mapa" }).click();
-  // Marker click selects point and popup (focused marker, route-fit markers overlap).
+  // Marker click selects point and popup.
   await page.locator('svg g[role="button"][aria-label^="Praia do Araçá"]').click();
   await expect(page.locator("div[role=status]").filter({ hasText: "Angra dos Reis" })).toBeVisible();
   await page.getByRole("button", { name: "Ver rota inteira" }).click();
+  // Switcher never overlaps the title; fit-route markers are inside the map
+  // and separated enough to click (pier vs Araçá used to overlap).
+  const switcherBox = await page.getByRole("button", { name: /Idioma/ }).boundingBox();
+  const titleBox = await page.getByRole("heading", { level: 1 }).boundingBox();
+  expect(switcherBox && titleBox && (switcherBox.x >= titleBox.x + titleBox.width || titleBox.x >= switcherBox.x + switcherBox.width || switcherBox.y >= titleBox.y + titleBox.height || titleBox.y >= switcherBox.y + switcherBox.height)).toBeTruthy();
+  const svgBox = await page.locator("svg[role=img]").boundingBox();
+  for (const name of ["Ipanema", "Conceição de Jacareí", "Praia do Araçá"]) {
+    const markerBox = await page.locator(`svg g[role="button"][aria-label^="${name}"]`).boundingBox();
+    expect(markerBox && svgBox && markerBox.x >= svgBox.x - 1 && markerBox.x + markerBox.width <= svgBox.x + svgBox.width + 1 && markerBox.y >= svgBox.y - 1 && markerBox.y + markerBox.height <= svgBox.y + svgBox.height + 1).toBeTruthy();
+  }
   await page.getByRole("button", { name: /Conceição de Jacareí\. Av\. Getúlio Vargas/ }).last().click();
   await expect(page.locator("div[role=status]").filter({ hasText: "Mangaratiba" })).toBeVisible();
 
