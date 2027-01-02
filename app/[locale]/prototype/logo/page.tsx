@@ -36,9 +36,9 @@ export default async function LogoPrototypePage({
         <h1 className="mt-2 text-4xl font-bold tracking-tight">{meta.label}</h1>
         <p className="mt-3 max-w-2xl text-lg text-[#555C69]">{meta.note}</p>
         <p className="mt-2 max-w-2xl text-[#555C69]">
-          Referência exata do ícone teste 2. Elementos superiores grandes, um à esquerda e
-          outro à direita, pontas perto do eixo central. Elemento inferior mais estreito que
-          a largura total dos superiores. As variantes mudam só o tamanho relativo.
+          Referência do ícone teste 2, só com os dois elementos superiores. O elemento de
+          baixo foi excluído. Os dois elementos estão espichados na vertical para o conjunto
+          ter aspecto quadrado. As variantes mudam altura e espessura.
         </p>
         <p className="mt-2 font-medium text-[#17191F]">{meta.proportions}</p>
 

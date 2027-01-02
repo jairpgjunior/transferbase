@@ -1,42 +1,38 @@
 export type LogoVariant = "a" | "b" | "c";
 
 /**
- * Referência exata escolhida pelo Jair: ícone teste 2.
- * Elementos superiores grandes, um à esquerda e outro à direita, pontas
- * perto do eixo central. Elemento inferior mais estreito que a largura
- * total dos superiores. As variantes mudam só o tamanho relativo dos
- * elementos, para comparar proporções harmônicas sem trocar o desenho.
+ * Referência escolhida pelo Jair: ícone teste 2, só os dois elementos
+ * superiores. Elemento inferior excluído a pedido dele em 2 Jan 2027.
+ * Os dois elementos são espichados verticalmente para o conjunto ocupar
+ * o tile quadrado. As variantes mudam só a altura e a espessura.
  */
 const PATHS: Record<
   LogoVariant,
-  { upper: string; lower: string; label: string; note: string; proportions: string }
+  { upper: string; stretch: number; label: string; note: string; proportions: string }
 > = {
   a: {
-    label: "A. Referência teste 2",
-    note: "Proporção fiel à imagem escolhida. Superiores grandes, inferior mais estreito e respiro generoso.",
-    proportions: "Superiores 100%. Inferior 71% da largura total. Respiro central 6.",
+    label: "A. Quadrada equilibrada",
+    note: "Só os dois elementos superiores, espichados na vertical. Altura e respiro equilibrados no tile quadrado.",
+    proportions: "Dois elementos. Altura vertical 190%. Sem elemento inferior.",
+    stretch: 1.9,
     upper:
       "M13 25 Q13 21 17 22.5 L34 30 Q43 35 45.5 44.5 Q46 47 43 46.5 L22 42.5 Q13 41 13 33 Z",
-    lower:
-      "M23 55 H73 L71 64 Q69.5 70 62 70 H34 Q26.5 70 25 64 Z",
   },
   b: {
-    label: "B. Equilibrada",
-    note: "Superiores um pouco menores e inferior um pouco maior. Peso visual mais repartido entre cima e baixo.",
-    proportions: "Superiores 94%. Inferior 79% da largura total. Respiro central 6.",
-    upper:
-      "M15 26 Q15 22 19 23.5 L34 30 Q42.5 34.5 45 42.5 Q45.5 45 42.5 44.8 L23 41.5 Q15 40 15 33 Z",
-    lower:
-      "M22 54 H74 L72 64 Q70.5 70.5 63 70.5 H33 Q25.5 70.5 24 64 Z",
-  },
-  c: {
-    label: "C. Superiores fortes",
-    note: "Superiores maiores e mais espessos, inferior menor. Leitura mais forte em favicon e tamanhos pequenos.",
-    proportions: "Superiores 103%. Inferior 64% da largura total. Respiro central 7.",
+    label: "B. Alta e forte",
+    note: "Elementos mais altos e espessos, ocupando mais o quadrado. Leitura mais forte em favicon.",
+    proportions: "Dois elementos. Altura vertical 225%. Sem elemento inferior.",
+    stretch: 2.25,
     upper:
       "M12 24 Q12 20 16.5 21.5 L33 29 Q42 34 44.5 45 Q45 47.5 42 47 L21 43 Q12 41.5 12 32 Z",
-    lower:
-      "M25 56 H71 L69.5 63.5 Q68 69 61 69 H35 Q28 69 26.5 63.5 Z",
+  },
+  c: {
+    label: "C. Suave com respiro",
+    note: "Elementos um pouco mais baixos e estreitos, com mais respiro em volta. Aspecto quadrado mais leve.",
+    proportions: "Dois elementos. Altura vertical 160%. Sem elemento inferior.",
+    stretch: 1.6,
+    upper:
+      "M15 26 Q15 22 19 23.5 L34 30 Q42.5 34.5 45 42.5 Q45.5 45 42.5 44.8 L23 41.5 Q15 40 15 33 Z",
   },
 };
 
@@ -67,9 +63,18 @@ export function LogoPrototypeMark({
       className="shrink-0"
     >
       <rect x="2" y="2" width="92" height="92" rx="22" fill={tile} />
-      <path d={p.upper} fill={ink} />
-      <path d={p.upper} fill={ink} transform="translate(96 0) scale(-1 1)" />
-      <path d={p.lower} fill={ink} />
+      <path
+        d={p.upper}
+        fill={ink}
+        data-element="upper-left"
+        transform={`translate(0 48) scale(1 ${p.stretch}) translate(0 -34)`}
+      />
+      <path
+        d={p.upper}
+        fill={ink}
+        data-element="upper-right"
+        transform={`translate(96 48) scale(-1 ${p.stretch}) translate(0 -34)`}
+      />
     </svg>
   );
 }
