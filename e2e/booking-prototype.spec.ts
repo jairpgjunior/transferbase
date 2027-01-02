@@ -116,6 +116,7 @@ test("mobile switcher, touch targets, full addresses, map route", async ({ page 
       return r.width > 0 && r.height > 0 && st.visibility !== "hidden" && (r.height < 44 || r.width < 44); })
     .map((el) => `${el.tagName}:${el.getAttribute("aria-label") || el.textContent?.trim().slice(0,30)}:${Math.round(el.getBoundingClientRect().width)}x${Math.round(el.getBoundingClientRect().height)}`));
   expect(small).toEqual([]);
+  await page.getByRole("button", { name: "Buscar" }).scrollIntoViewIfNeeded();
   const overlap = await page.evaluate(() => {
     const sw = document.querySelector('[data-testid="variant-switcher"]')!.getBoundingClientRect();
     const buscar = [...document.querySelectorAll("button")].find((b) => b.textContent?.trim() === "Buscar")!.getBoundingClientRect();
