@@ -16,6 +16,13 @@ describe("posthogConfig", () => {
   it("flag without key stays disabled", () => {
     expect(posthogConfig({ NEXT_PUBLIC_POSTHOG_ENABLED: "true" }).enabled).toBe(false);
   });
+  it("UA filter opt-out is off unless explicitly true (E2E only)", () => {
+    expect(posthogConfig({}).optOutUserAgentFilter).toBe(false);
+    expect(
+      posthogConfig({ NEXT_PUBLIC_POSTHOG_OPT_OUT_UA_FILTER: "true" })
+        .optOutUserAgentFilter,
+    ).toBe(true);
+  });
 });
 
 describe("sanitizeProperties", () => {
