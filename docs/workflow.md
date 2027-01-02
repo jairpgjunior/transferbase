@@ -163,3 +163,7 @@ Database design. Não existe skill Matt Pocock chamada database design no catál
 Toda entidade de utilizador liga a `auth.users` por `user_id uuid references auth.users(id)`. Email é snapshot de contacto, nunca identidade nem chave única de pessoa. Guest pode começar sem conta só se houver caminho de claim ao criar conta e ligar registos pelo email verificado.
 
 Waitlist proposto. `waitlist_entries.user_id` FK auth.users, `email_snapshot`, unique `(departure_id, user_id)`, RLS utilizador vê e cancela as próprias waitlists, operador vê waitlists das suas departures. Ver `docs/proposals/waitlist-auth-identity.md`. Nada aplicado sem validação do Jair.
+
+## Branch depois do merge
+
+Sempre deletar a branch depois do merge (regra Jair, 2 Jan 2027). Usar `gh pr merge --delete-branch` ou deletar remota e local logo após confirmar o merge. Nunca deletar branch de PR aberto ou protótipo ativo. Branches antigas só são limpas com PR merged confirmado e ancestral de `main`.
