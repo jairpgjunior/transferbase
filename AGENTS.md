@@ -404,6 +404,12 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 5. **Launch consistency sempre.** Sem links partidos, inativos em breve, i18n sem mistura, sem placeholders de template visíveis, feedback em toda ação (copiar, guardar, loading por método), footer e info reais, 404 localizada, sitemap robots, sessão persistente.
 6. **QA checklist no PR.** Preview, roteiro checklist com resultado esperado, testes exatos, screenshots só atuais, consola zero erros desktop e mobile, cliques reais nos fluxos críticos.
 
+## Workflow skills. Layers + database design (Jair, 1 Jan 2027)
+- Antes de protótipo: Layers `layers-orient` + `layers-conceptual-model` (jamiemill/layers-skills). Objetos, relações e vocabulário validados antes de ecrãs.
+- Antes de migration: database design gate com Matt Pocock `domain-modeling` + `codebase-design` + `grill-with-docs` e `supabase-postgres-best-practices`. Não há skill Matt chamada database design. Diagramas e validação do Jair antes de Supabase.
+- Identidade nunca email-only. Entidades de utilizador têm `user_id` FK `auth.users`. Email é snapshot. Waitlist: utilizador autenticado vê as próprias waitlists via RLS.
+- Detalhe em `docs/workflow.md` e proposta `docs/proposals/waitlist-auth-identity.md`.
+
 ## Security gate
 
 - CI workflows declare least-privilege `permissions:` (default `contents: read`). CodeQL Analyze actions + javascript-typescript must pass; open code-scanning alerts block merge unless triaged with written reason.
