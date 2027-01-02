@@ -49,7 +49,7 @@
 - shadcn/ui + Tailwind
 - Supabase: Postgres, Auth, Storage, Realtime e Edge Functions quando fizer sentido
 - PostHog: analytics de produto, feature flags e erros (via MCP para leitura/gestão)
-- GitHub: código, branches, issues e PRs — usar `gh` CLI autenticado (autorizado por Jair 1 Jan 2027), sem cartões de aprovação; merge é sempre do Jair
+- GitHub: código, branches, issues e PRs — usar `gh` CLI autenticado (autorizado por Jair 1 Jan 2027), sem cartões de aprovação; PR com todos os checks verdes, DEV pode fazer merge por conta própria (Jair, voz 2 Jan 2027). Revalidar checks, conflitos e comentários antes de cada merge. Conflito resolve-se na branch, retesta e só mergeia verde. Depois do merge, verificar produção e atualizar Project Roadmap #2.
 - Deploy de produção do frontend Next.js: Vercel confirmado pelo Jair a 1 Jan 2027 (Supabase = backend).
   **Previews Vercel esgotados (Jair, 1 Jan 2027): nenhum passo do workflow depende de
   preview deploy, link de preview, SSO de preview ou comentários da toolbar.** Validação
@@ -105,7 +105,7 @@ Previews Vercel estão esgotados. O caminho canónico de validação é localhos
    lint/typecheck/unit/build + Playwright E2E) ficar verde antes de declarar
    pronto para merge. CI vermelho corrige-se na mesma branch. O PR traz
    comandos localhost, contagens exatas, screenshots e passos manuais.
-8. **Jair faz merge.** Muse nunca faz merge dos PRs do Transferbase.
+8. **Merge autônomo com checks verdes.** PR com todos os checks verdes, DEV pode fazer merge por conta própria (Jair, voz 2 Jan 2027). Revalidar checks, conflitos e comentários antes de cada merge. Conflito resolve-se na branch, retesta e só mergeia verde. Depois do merge, verificar produção e atualizar Project Roadmap #2.
 
 ## Wayfinder + fluxo básico (Matt Pocock) + etapa final de testes
 - Esforço multi-sessão: usar `wayfinder` — mapa único no GitHub (label `wayfinder:map`) com
@@ -361,10 +361,10 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   Triage recomenda, não decide. Dúvida. Prototype 3 opções.
 - **Bug:** reproduzir primeiro (loop vermelho, Playwright com mocks);
   sem repro, pedir info em vez de hipotetizar. Fix em branch pequena →
-  E2E+QA com screenshots no PR (#38) → **Jair faz merge**.
+  E2E+QA com screenshots no PR (#38) → **merge DEV com todos os checks verdes**.
 - **Fast lane:** trivial/reversível salta grill/spec/prototype/ADR;
   nunca salta repro não-trivial, gate E2E+QA, labels/dependências,
-  apagar lixo de protótipo (#39) nem merge pelo Jair.
+  apagar lixo de protótipo (#39) nem merge sem todos os checks verdes.
 
 ## Comentários GitHub. Identificação DEV ou GTM (Jair, 2 Jan 2027)
 - Todo comentário do Muse numa issue ou PR do GitHub começa exatamente,
