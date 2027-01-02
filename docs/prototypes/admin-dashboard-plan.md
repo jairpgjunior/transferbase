@@ -96,9 +96,9 @@ fundo (regra DESIGN.md), dialog vira sheet de ecrã quase inteiro.
 
 ## 3 opções de protótipo (quando desbloqueado)
 
-Mesma fixture e interações; variantes comparáveis no mesmo preview
+Mesma fixture e interações; variantes comparáveis no mesmo localhost
 (ex.: `/prototype/admin?variant=a|b|c` + switcher removível), branch
-`prototype/admin-dashboard`, link GitHub + preview Vercel para o Jair
+`prototype/admin-dashboard`, link GitHub + screenshots desktop/mobile do localhost para o Jair
 escolher. Só depois da escolha a vencedora vira final e o chrome do
 protótipo (variantes rejeitadas, switcher) é apagado na mesma fatia.
 
@@ -122,7 +122,7 @@ protótipo (variantes rejeitadas, switcher) é apagado na mesma fatia.
   desktop + mobile, estados loading/vazio/erro demonstráveis (toggle mock
   ou query param removível), link de pagamento 100% mock (zero chamadas
   Stripe/Supabase reais em teste; rede mockada como em `e2e/smoke.spec.ts`).
-- Antes de entregar preview ao Jair (AGENTS.md, obrigatório):
+- Antes de abrir PR/entregar ao Jair (AGENTS.md, gate local obrigatório, sem preview Vercel):
   `npm test` (Vitest), `npm run test:e2e` (Playwright desktop+mobile),
   `npm run lint`, `npm run typecheck`, `npm run build` — tudo verde;
   E2E cobre: KPIs/capacidade renderizam da fixture, filtro de período/dia,

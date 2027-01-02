@@ -74,16 +74,16 @@ export default async function OperatorLanding({ params }: { params: Promise<{ lo
       <div className="mx-auto flex max-w-[1136px] flex-col gap-10">
         <nav className="flex flex-wrap items-center justify-between gap-3 pt-6">
           <Logo />
-          <div className="flex items-center gap-3">
+          <div className="flex flex-nowrap items-center gap-2 sm:gap-3">
             <LocaleSwitcher />
-            <Link href="/login" className="text-base font-bold hover:underline">
+            <Link href="/login" className="shrink-0 text-sm font-bold whitespace-nowrap hover:underline sm:text-base">
               {nav("signIn")}
             </Link>
           <Link
             href="/studio"
             className={cn(
               buttonVariants(),
-              "h-12 rounded-3xl bg-ink px-6 text-base font-bold text-white hover:bg-ink/90",
+              "h-11 shrink-0 rounded-3xl bg-ink px-4 text-sm font-bold whitespace-nowrap text-white hover:bg-ink/90 sm:h-12 sm:px-6 sm:text-base",
             )}
           >
             {nav("createSite")}

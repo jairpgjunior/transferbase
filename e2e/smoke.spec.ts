@@ -127,3 +127,46 @@ test.describe("español + dropdown de idiomas", () => {
     ).toBeVisible();
   });
 });
+
+test.describe("header responsive (Jair screenshot 1 Jan 2027)", () => {
+  const cases = [
+    { path: "/", signIn: "Entrar", create: "Crie seu site", label: "Português" },
+    { path: "/en", signIn: "Sign in", create: "Create your site", label: "English" },
+    { path: "/es", signIn: "Iniciar sesión", create: "Crea tu sitio", label: "Español" },
+  ];
+  for (const c of cases) {
+    test(`header one line, no overflow ${c.path}`, async ({ page }) => {
+      const errors = watchConsole(page);
+      if (page.viewportSize()!.width < 640) await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(c.path);
+      const signIn = page.getByRole("link", { name: c.signIn, exact: true });
+      const create = page.getByRole("link", { name: c.create, exact: true }).first();
+      await expect(signIn).toBeVisible();
+      await expect(create).toBeVisible();
+      const signBox = await signIn.boundingBox();
+      const createBox = await create.boundingBox();
+      expect(signBox).not.toBeNull();
+      expect(createBox).not.toBeNull();
+      // One line: a wrapped "Sign / in" would be roughly double height.
+      expect(signBox!.height).toBeLessThan(32);
+      expect(createBox!.height).toBeLessThan(56);
+      const width = page.viewportSize()!.width;
+      expect(signBox!.x + signBox!.width).toBeLessThanOrEqual(width);
+      expect(createBox!.x + createBox!.width).toBeLessThanOrEqual(width);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(1);
+      // Language selector compact flag only on mobile, label on desktop.
+      const trigger = page.getByRole("button", { name: /Idioma/ });
+      if (width < 640) {
+        await expect(trigger.getByText(c.label)).toBeHidden();
+        const tBox = await trigger.boundingBox();
+        expect(tBox!.width).toBeLessThan(80);
+      } else {
+        await expect(trigger.getByText(c.label)).toBeVisible();
+      }
+      expect(errors).toEqual([]);
+    });
+  }
+});

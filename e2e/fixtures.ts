@@ -9,6 +9,16 @@ export const CONSOLE_ALLOWLIST = [/^Failed to load resource/];
 
 export const test = base.extend<{ consoleGate: void }>({
   consoleGate: [async ({ page }, use) => {
+    // PostHog network is mocked in E2E (mock key in playwright.config).
+    // Requests still fire and are observable via page.on("request"), but
+    // nothing reaches the real project and no console noise leaks in.
+    await page.route(/posthog\.com/, (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ featureFlags: {}, sessionRecording: false }),
+      }),
+    );
     const errors: string[] = [];
     page.on("console", (m) => {
       if (m.type() === "error" && !CONSOLE_ALLOWLIST.some((r) => r.test(m.text())))

@@ -56,6 +56,20 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "eresus-codeql-heuristics": {
+      "commit": "249fa52348f7e2dca7f06d2fb9075dfcb7fbbce0",
+      "computedHash": "a125f983c4489625b40b0cd1fb865f347834b667cdbc60f662991a8c372df551",
+      "skillPath": "skills/eresus-codeql-heuristics/SKILL.md",
+      "source": "EresusSecurity/appsec-skills",
+      "sourceType": "github"
+    },
+    "eresus-pr-security-review": {
+      "commit": "249fa52348f7e2dca7f06d2fb9075dfcb7fbbce0",
+      "computedHash": "8eadb190c27ef96fd9f71876f5560eaddf116c7690b6d25b7dc98f53c501853a",
+      "skillPath": "skills/eresus-pr-security-review/SKILL.md",
+      "source": "EresusSecurity/appsec-skills",
+      "sourceType": "github"
+    },
     "git-guardrails-claude-code": {
       "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
       "computedHash": "7aa92e9d469c6cd0b24ed8accb2e4be681c44c1524d71604c06b4055b7b56482",
@@ -110,6 +124,69 @@
       "computedHash": "a29257203a34853650b57382c47021713d7124401f57e8c7c7e5347a0fbd9455",
       "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
       "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "layers-conceptual-model": {
+      "commit": "a201dc8c2011940b9d93934abb0f40c3b226c7ca",
+      "computedHash": "e9d9519b229089cecd6630b98f6e53dc4eb3d2c763e809b1183f76507ced0ccb",
+      "skillPath": "skills/layers-conceptual-model/SKILL.md",
+      "source": "jamiemill/layers-skills",
+      "sourceType": "github"
+    },
+    "layers-domain": {
+      "commit": "a201dc8c2011940b9d93934abb0f40c3b226c7ca",
+      "computedHash": "5420b7d8ec8dd150914769b62f509c69ed5fc6fb1cec78935c22e4a2916bfe61",
+      "skillPath": "skills/layers-domain/SKILL.md",
+      "source": "jamiemill/layers-skills",
+      "sourceType": "github"
+    },
+    "layers-interaction-flow": {
+      "commit": "a201dc8c2011940b9d93934abb0f40c3b226c7ca",
+      "computedHash": "f36ba7fd57ee52a5ba7436b56a54eb18dd9417b76f811553a691c15df7470ef6",
+      "skillPath": "skills/layers-interaction-flow/SKILL.md",
+      "source": "jamiemill/layers-skills",
+      "sourceType": "github"
+    },
+    "layers-intro": {
+      "commit": "a201dc8c2011940b9d93934abb0f40c3b226c7ca",
+      "computedHash": "59eef5b5d03537e91ce82c2ead618c8018a924ebb96c1c65b2dbe5b09630b524",
+      "skillPath": "skills/layers-intro/SKILL.md",
+      "source": "jamiemill/layers-skills",
+      "sourceType": "github"
+    },
+    "layers-observed-behaviour": {
+      "commit": "a201dc8c2011940b9d93934abb0f40c3b226c7ca",
+      "computedHash": "a1f8d88fe0adb0b622e40c91a9a229263b6737f0bbe06fa8fb22bca42990b754",
+      "skillPath": "skills/layers-observed-behaviour/SKILL.md",
+      "source": "jamiemill/layers-skills",
+      "sourceType": "github"
+    },
+    "layers-orient": {
+      "commit": "a201dc8c2011940b9d93934abb0f40c3b226c7ca",
+      "computedHash": "55c2a651397102f681089f94b5fd19b79f51d30941012be2560fd43fe201d7ad",
+      "skillPath": "skills/layers-orient/SKILL.md",
+      "source": "jamiemill/layers-skills",
+      "sourceType": "github"
+    },
+    "layers-product-strategy": {
+      "commit": "a201dc8c2011940b9d93934abb0f40c3b226c7ca",
+      "computedHash": "32d1f2f77b1767419f82f37244f71136898dc84ecaef4a2afc7f1a35f0aa8262",
+      "skillPath": "skills/layers-product-strategy/SKILL.md",
+      "source": "jamiemill/layers-skills",
+      "sourceType": "github"
+    },
+    "layers-surface": {
+      "commit": "a201dc8c2011940b9d93934abb0f40c3b226c7ca",
+      "computedHash": "b337f67ad17c9f2fb2a3e3fe672c58d8f60b8d156ef7bb51c3a3c8ee84965fbb",
+      "skillPath": "skills/layers-surface/SKILL.md",
+      "source": "jamiemill/layers-skills",
+      "sourceType": "github"
+    },
+    "layers-user-needs": {
+      "commit": "a201dc8c2011940b9d93934abb0f40c3b226c7ca",
+      "computedHash": "47704f1d81822055c390c6aa035be36261124da6f4381caf318f429f8bae3fa9",
+      "skillPath": "skills/layers-user-needs/SKILL.md",
+      "source": "jamiemill/layers-skills",
       "sourceType": "github"
     },
     "loop-me": {
