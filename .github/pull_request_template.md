@@ -36,3 +36,10 @@ mobile atuais apenas. Apagar imagens QA anteriores substituídas. -->
 - [ ] E2E desktop + mobile, cliques reais. Comando e contagem:
 - [ ] Lint, typecheck, build. Comandos:
 - [ ] Consola zero erros. Esperado: sem console.error nem pageerror.
+
+## Workflow. Impacto no cliente
+- [ ] Discovery GTM ou dor real documentada
+- [ ] Protótipo e2e validado pelo Jair, ou fast lane justificado
+- [ ] GTM testou como cliente. Críticos corrigidos
+- [ ] Auditoria launch consistency. Links, i18n, placeholders, feedback, footer, 404
+- [ ] Lixo de protótipo e QA antigo apagado

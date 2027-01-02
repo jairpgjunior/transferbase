@@ -201,12 +201,13 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
 - **Customizar sempre o visual** — cores, mood e motion da marca (DESIGN.md)
   em cada tela, incluindo blocks prontos do shadcn; logo (`components/logo.tsx`)
   presente nas superfícies de marca (landing, login, admin).
-- **Na dúvida, prototipar 3 opções**: skill `prototype` do Matt Pocock à risca —
-  protótipo pequeno e descartável que responde a uma pergunta, variantes
-  comparáveis no mesmo preview (ex.: `/login?variant=a|b|c` + switcher
-  removível), tudo público no GitHub (branch) + link de preview Vercel para o
-  Jair escolher. Só depois da escolha a variante vencedora vira implementação
-  final e o chrome do protótipo é removido.
+- **Protótipo sempre 3 variantes (Jair, 1 Jan 2027)**: skill `prototype`
+  do Matt Pocock à risca, protótipo pequeno por feature, variantes A B C
+  comparáveis no mesmo preview com navegação fixa no fundo da página
+  (`?variant=a|b|c`), tudo público no GitHub (branch) + preview Vercel.
+  Direção escolhida não apaga as outras durante a comparação. Lixo de
+  protótipo só é apagado depois da escolha final confirmada na fatia de
+  produção, nunca durante a validação.
 - Seguir as skills do Matt Pocock à risca (wayfinder → grill → spec → tickets
   → prototype quando há dúvida → implement/tdd → code-review → testes/QA).
 - **Comentários Vercel (Jair, 1 Jan 2027):** verificar sempre os comentários
@@ -263,10 +264,10 @@ resultados. É uma das capacidades core — não é (por agora) um monitor de po
   `/e/` (config/flags disparam na mesma). Em E2E usar
   `NEXT_PUBLIC_POSTHOG_OPT_OUT_UA_FILTER=true` com key mock e network
   intercetada. Nunca essa flag em produção.
-- **Remover sempre o lixo de protótipo após a escolha:** variantes
-  rejeitadas, switchers, páginas `/prototype/*` e componentes de exploração
-  são apagados na mesma fatia em que a variante vencedora vira final
-  (login final = variante A, 1 Jan 2027).
+- **Remover lixo de protótipo só após escolha final em produção:**
+  variantes rejeitadas, switcher de fundo, páginas `/prototype/*` e
+  componentes de exploração são apagados na fatia em que a variante
+  vencedora vira final confirmada, nunca durante a comparação A B C.
 
 ## Dependências/bloqueios nas issues (1 Jan 2027)
 - Toda a issue declara `## Depends on` / `## Blocked by` / `## Blocks` (usar `—` se
@@ -322,6 +323,33 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+- **Seed é tarefa do GTM (Jair, 1 Jan 2027).** DEV não faz seed de operadores, rotas nem drafts. Exemplo real Rio Ilha Grande vive só em fixtures de teste (`e2e/fixtures-data/`), gated por `E2E_FIXTURES=1`, nunca na base nem em produção. Ao terminar trabalho, enviar para o chat GTM testar com visão do cliente.
+- **GTM screenshots (ferramenta interna, não feature do produto):** `node scripts/gtm-screenshots.mjs <client> <url>` gera PNG desktop + mobile 390x844 por cliente e reporta overflow e touch targets <44px. Achados GTM reforçam draft privado, van+barco, total completo, janela pickup visível e políticas antes do pagamento.
+- **Locale determinístico (GTM, 1 Jan 2027):** `localeDetection: false`. Cookie nunca sobrescreve URL sem prefixo. Sem prefixo é sempre pt-BR, `/en` e `/es` explícitos. Link partilhado `/s/[slug]` abre pt-BR para todos.
+- **Seed GTM:** GTM cria conta operador de teste com alias, cria draft no Studio (site, rotas, departures) ou importa JSON pela UI do Studio quando existir, partilha link draft privado com token. DEV não faz seed nem escreve direto no Supabase sem OK do Jair. Ao terminar trabalho, enviar ao GTM para retestar com visão do cliente.
+- **Launch-ready sempre (Jair, 1 Jan 2027).** Double-check inconsistências em toda a fatia, mesmo uma feature pequena. Usuário amanhã encontra produto consistente e fiável. Checklist obrigatória antes de PR/preview: links crawl sem 404 e inativos em breve; i18n paridade pt-BR/en/es sem texto noutro idioma; copy domínio .app, moeda e exemplo do mercado atual; placeholders só onde feature não existe e interface real onde existe; footer termos privacidade contacto preço; metadata title description hreflang OG; 404 localizada com navegação; auth next locale sessão persistente; loading por método sem skeleton flash; consola zero erros desktop e mobile; diagramas, checklist QA, preview, imagens QA só atuais; enviar GTM testar visão cliente.
+- **Consistência launch-ready (GTM retest, 1 Jan 2027).** Toda URL direta plausível resolve sem 404 nu: catch-all `[locale]/[...rest]` para 404 localizada com marca e volta à home do locale; `/pt` redireciona para `/` (pt-BR default sem prefixo); `/signup` em qualquer locale redireciona login com next studio; `/terms` `/privacy` `/contact` `/pricing` redirecionam para `/info/[page]` localizada em breve; atalho `/s/[slug]/[route]` redireciona rota canónica ou 404 localizada. Footer sempre marca, copyright e links info reais, nunca botões mortos. Copy pt-BR brasileira: contato, embarque, nunca contacto/pickup visível. Antes de preview, curl nas URLs diretas en/es/pt e crawl de links internos.
+
+## Consistência launch-ready (Jair, 1 Jan 2027)
+- **Sempre pronto para lançar.** Imaginar um usuário chegando amanhã. Mesmo uma
+  feature pequena tem de ser consistente e confiável.
+- Double check de inconsistências em toda a aplicação antes de entregar:
+  copy i18n sem mistura, pontuação e setas de rota consistentes, formato de
+  preço por locale, alt de imagem exato, títulos de documento específicos por
+  página e locale, footer e links legais reais.
+- Nada visível de placeholder ou Em breve onde o destino já funciona. Info
+  pages têm conteúdo real mínimo localizado. Destino sem feature real ou é
+  removido ou fica inativo claro, nunca link quebrado.
+- Sitemap inclui páginas públicas e info em todos os locales. Robots bloqueia
+  login, studio e dashboard em todos os locales.
+
+## Workflow primeiro. Impacto no cliente (Jair, 1 Jan 2027)
+1. **Protótipo end-to-end de uma feature primeiro.** Fluxo completo clicável com exemplo real do mercado atual, 3 variantes na dúvida, preview para Jair validar. Só depois implementar a sério. Apagar lixo do protótipo após escolha.
+2. **Validação de arquitetura antes de código ou Supabase.** Páginas, secções, tabelas, campos, relações e migrations discutidos com Jair. Diagramas coloridos no PR, sequência verdadeira SVG Parte A/B, participantes específicos com referência.
+3. **Impacto no cliente prioriza backlog.** P0 bloqueia cliente vender ou viajante reservar. P1 core. P2 depois. Issues com relationships blocked_by, labels coloridas, Depends/Blocked/Blocks.
+4. **GTM testa como cliente** ao terminar cada trabalho. Seed é GTM. DEV usa fixtures de teste, nunca seed na base.
+5. **Launch consistency sempre.** Sem links partidos, inativos em breve, i18n sem mistura, sem placeholders de template visíveis, feedback em toda ação (copiar, guardar, loading por método), footer e info reais, 404 localizada, sitemap robots, sessão persistente.
+6. **QA checklist no PR.** Preview, roteiro checklist com resultado esperado, testes exatos, screenshots só atuais, consola zero erros desktop e mobile, cliques reais nos fluxos críticos.
 
 ## Security gate
 

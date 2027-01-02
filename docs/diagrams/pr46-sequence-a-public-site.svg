@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="460" viewBox="0 0 1150 460" font-family="Arial,sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="a-new" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2E7D32"/></marker><marker id="a-changed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#E65100"/></marker><marker id="a-neutral" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#555C69"/></marker><marker id="a-removed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#B02A37"/></marker></defs>
+<text x="20" y="34" font-size="21" font-weight="700">Sequência Parte A. Site público e draft</text>
+<rect x="20" y="46" width="14" height="14" fill="#C8E6C9" stroke="#2E7D32"/><text x="40" y="58" font-size="13">Novo</text>
+<rect x="160" y="46" width="14" height="14" fill="#FFE0B2" stroke="#E65100"/><text x="180" y="58" font-size="13">Alterado</text>
+<rect x="300" y="46" width="14" height="14" fill="#F8D7DA" stroke="#B02A37"/><text x="320" y="58" font-size="13">Removido</text>
+<rect x="440" y="46" width="14" height="14" fill="#E6EEF4" stroke="#555C69"/><text x="460" y="58" font-size="13">Existente</text>
+<line x1="120" y1="130" x2="120" y2="430" stroke="#555C69" stroke-width="3" stroke-dasharray="6 5"/>
+<rect x="15" y="76" width="210" height="54" rx="12" fill="#E6EEF4" stroke="#555C69" stroke-width="2"/>
+<text x="120" y="98" text-anchor="middle" font-size="12" font-weight="600">Viajante</text>
+<line x1="350" y1="130" x2="350" y2="430" stroke="#2E7D32" stroke-width="3" stroke-dasharray="6 5"/>
+<rect x="245" y="76" width="210" height="54" rx="12" fill="#C8E6C9" stroke="#2E7D32" stroke-width="2"/>
+<text x="350" y="98" text-anchor="middle" font-size="12" font-weight="600">Site público</text>
+<text x="350" y="115" text-anchor="middle" font-size="12" font-weight="600">(app/[locale]/s/[slug]/page.tsx)</text>
+<line x1="580" y1="130" x2="580" y2="430" stroke="#2E7D32" stroke-width="3" stroke-dasharray="6 5"/>
+<rect x="475" y="76" width="210" height="54" rx="12" fill="#C8E6C9" stroke="#2E7D32" stroke-width="2"/>
+<text x="580" y="98" text-anchor="middle" font-size="12" font-weight="600">getPublicSite</text>
+<text x="580" y="115" text-anchor="middle" font-size="12" font-weight="600">(lib/get-public-site.ts)</text>
+<line x1="810" y1="130" x2="810" y2="430" stroke="#E65100" stroke-width="3" stroke-dasharray="6 5"/>
+<rect x="705" y="76" width="210" height="54" rx="12" fill="#FFE0B2" stroke="#E65100" stroke-width="2"/>
+<text x="810" y="98" text-anchor="middle" font-size="12" font-weight="600">sites</text>
+<text x="810" y="115" text-anchor="middle" font-size="12" font-weight="600">(tabela sites)</text>
+<line x1="1040" y1="130" x2="1040" y2="430" stroke="#2E7D32" stroke-width="3" stroke-dasharray="6 5"/>
+<rect x="935" y="76" width="210" height="54" rx="12" fill="#C8E6C9" stroke="#2E7D32" stroke-width="2"/>
+<text x="1040" y="98" text-anchor="middle" font-size="12" font-weight="600">routes</text>
+<text x="1040" y="115" text-anchor="middle" font-size="12" font-weight="600">(tabela routes)</text>
+<rect x="115" y="157" width="10" height="36" fill="#C8E6C9" stroke="#2E7D32"/>
+<line x1="120" y1="175" x2="350" y2="175" stroke="#2E7D32" stroke-width="2.5" marker-end="url(#a-new)"/>
+<text x="235.0" y="167" text-anchor="middle" font-size="12">abre /s/vagalume</text>
+<rect x="345" y="211" width="10" height="36" fill="#C8E6C9" stroke="#2E7D32"/>
+<line x1="350" y1="229" x2="580" y2="229" stroke="#2E7D32" stroke-width="2.5" marker-end="url(#a-new)"/>
+<text x="465.0" y="221" text-anchor="middle" font-size="12">slug</text>
+<rect x="575" y="265" width="10" height="36" fill="#FFE0B2" stroke="#E65100"/>
+<line x1="580" y1="283" x2="810" y2="283" stroke="#E65100" stroke-width="2.5" marker-end="url(#a-changed)"/>
+<text x="695.0" y="275" text-anchor="middle" font-size="12">select published</text>
+<rect x="575" y="319" width="10" height="36" fill="#C8E6C9" stroke="#2E7D32"/>
+<line x1="580" y1="337" x2="1040" y2="337" stroke="#2E7D32" stroke-width="2.5" marker-end="url(#a-new)"/>
+<text x="810.0" y="329" text-anchor="middle" font-size="12">select published</text>
+<rect x="345" y="373" width="10" height="36" fill="#C8E6C9" stroke="#2E7D32"/>
+<line x1="350" y1="391" x2="120" y2="391" stroke="#2E7D32" stroke-width="2.5" marker-end="url(#a-new)"/>
+<text x="235.0" y="383" text-anchor="middle" font-size="12">rotas preço fixo</text>
+</svg>

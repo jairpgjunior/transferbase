@@ -57,3 +57,8 @@ body:
         - label: Dúvida de design/estado/fluxo → prototype 3 opções + preview para o Jair escolher; apagar lixo após escolha
         - label: Decisão importante/arriscada → ADR visual em docs/adr/ + OK do Jair antes de implementar
         - label: Labels priority:*/type:*/ready|blocked aplicadas (blocked ⇔ Blocked by não vazio)
+  - type: textarea
+    id: client-impact
+    attributes:
+      label: Impacto no cliente
+      description: Quem ganha, dor, prioridade P0 bloqueia vender ou reservar, P1 core, P2 depois. Depends on, Blocked by relationship, Blocks.

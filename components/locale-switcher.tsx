@@ -2,7 +2,6 @@
 
 import { useLocale } from "next-intl";
 import { Check, ChevronDown } from "lucide-react";
-import { usePathname, useRouter } from "@/i18n/navigation";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -51,8 +50,6 @@ const LOCALES = [
 
 export function LocaleSwitcher() {
   const locale = useLocale();
-  const pathname = usePathname();
-  const router = useRouter();
   const current = LOCALES.find((l) => l.code === locale) ?? LOCALES[0];
   return (
     <DropdownMenu>
@@ -68,7 +65,14 @@ export function LocaleSwitcher() {
         {LOCALES.map((l) => (
           <DropdownMenuItem
             key={l.code}
-            onClick={() => router.replace(pathname, { locale: l.code })}
+            onClick={() => {
+              const path =
+                window.location.pathname.replace(/^\/(en|es)(?=\/|$)/, "") || "/";
+              const prefix = l.code === "pt-BR" ? "" : `/${l.code}`;
+              window.location.assign(
+                `${prefix}${path === "/" && prefix ? "" : path}${window.location.search}`,
+              );
+            }}
             className="flex cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-semibold"
           >
             <Flag code={l.code} />

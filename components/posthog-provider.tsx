@@ -4,7 +4,7 @@
  * PostHog provider (issue #21). No-op unless enabled by env flag + key.
  * Pageviews manual, replay masked, autocapture off until consent flow.
  */
-import { useEffect, useRef } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import posthog from "posthog-js";
 import {
@@ -26,9 +26,19 @@ export function identify(userId: string, role: AnalyticsRole) {
   posthog.identify(userId, { role });
 }
 
-export function PostHogProvider({ children }: { children: React.ReactNode }) {
+function PageviewTracker() {
   const pathname = usePathname();
   const lastPath = useRef<string | null>(null);
+  useEffect(() => {
+    if (pathname && pathname !== lastPath.current) {
+      lastPath.current = pathname;
+      capture("pageview", { path: pathname });
+    }
+  }, [pathname]);
+  return null;
+}
+
+export function PostHogProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const config = posthogConfig();
@@ -49,12 +59,5 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("error", onError);
   }, []);
 
-  useEffect(() => {
-    if (pathname && pathname !== lastPath.current) {
-      lastPath.current = pathname;
-      capture("pageview", { path: pathname });
-    }
-  }, [pathname]);
-
-  return <>{children}</>;
+  return <><Suspense fallback={null}><PageviewTracker /></Suspense>{children}</>;
 }

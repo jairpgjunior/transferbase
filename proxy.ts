@@ -1,6 +1,6 @@
 import createMiddleware from "next-intl/middleware";
 import { createServerClient } from "@supabase/ssr";
-import type { NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { routing } from "./i18n/routing";
 import { supabaseEnv } from "./lib/supabase/env";
 
@@ -19,6 +19,16 @@ const intlMiddleware = createMiddleware(routing);
  * callback route handler sets the session cookies itself.
  */
 export default async function proxy(request: NextRequest) {
+  // Consistency redirects (GTM retest): /pt is pt-BR default, signup goes
+  // to login, legal shortcuts go to localized coming-soon info pages.
+  const { pathname } = request.nextUrl;
+  const redirectTo = (path: string) => NextResponse.redirect(new URL(path, request.url));
+  if (pathname === "/pt" || pathname.startsWith("/pt/")) return redirectTo(pathname.slice(3) || "/");
+  const seg = pathname.split("/").filter(Boolean);
+  const localePrefix = seg[0] === "en" || seg[0] === "es" ? `/${seg[0]}` : "";
+  const rest = localePrefix ? seg.slice(1) : seg;
+  if (rest.length === 1 && rest[0] === "signup") return redirectTo(`${localePrefix}/login?next=${encodeURIComponent(localePrefix + "/studio")}`);
+  if (rest.length === 1 && ["terms", "privacy", "contact", "pricing"].includes(rest[0])) return redirectTo(`${localePrefix}/info/${rest[0]}`);
   const response = intlMiddleware(request);
   const env = supabaseEnv();
   if (!env) return response;
